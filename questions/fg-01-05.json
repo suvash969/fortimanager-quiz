@@ -1,0 +1,1111 @@
+[
+[
+"g01-01",
+1,
+"admin",
+"Trusted hosts are configured on every administrator account. An admin logs in from an address that is not in any trusted host list. What happens?",
+[
+"The login fails",
+"The login works but read-only",
+"The login works with a warning",
+"The FortiGate asks for a token"
+],
+[
+0
+],
+"Trusted hosts restrict where an administrator may log in from. If the source address matches none of the entries the authentication fails.",
+"FG p.17"
+],
+[
+"g01-02",
+2,
+"admin",
+"Where do you enable or disable management protocols such as HTTPS, SSH and PING?",
+[
+"Per interface, under Administrative Access",
+"Globally, for the whole FortiGate",
+"Per firewall policy",
+"Per administrator profile"
+],
+[
+0
+],
+"Administrative access is configured on each interface, so you can allow management on the LAN port and block it on the WAN port.",
+"FG p.19"
+],
+[
+"g01-03",
+2,
+"vdom",
+"What does enabling VDOMs do?",
+[
+"Splits the FortiGate into multiple logical devices, each with its own security policies and routing table",
+"Adds a second HA member",
+"Duplicates the config for backup",
+"Enables virtual wire pairs"
+],
+[
+0
+],
+"Each VDOM has independent policies and routing, and by default traffic cannot pass between VDOMs without an inter-VDOM link.",
+"FG p.13"
+],
+[
+"g01-04",
+2,
+"vdom",
+"Traffic must pass from VDOM A to VDOM B on the same FortiGate. What is needed?",
+[
+"An inter-VDOM link, plus routes and firewall policies",
+"Nothing, VDOMs share a routing table",
+"A second FortiGate",
+"An HA cluster"
+],
+[
+0
+],
+"VDOMs are isolated by default. Inter-VDOM links connect them, and each VDOM still needs its own routes and policies.",
+"FG p.13"
+],
+[
+"g01-05",
+2,
+"admin",
+"An administrator keeps being logged out while testing over a long period. Which setting can raise the idle timeout for just that kind of admin?",
+[
+"Override Idle Timeout in the administrator profile",
+"The global DNS timeout",
+"The interface MTU",
+"The HA heartbeat timer"
+],
+[
+0
+],
+"The admintimeout value can be overridden per administrator profile, so the option is not set globally by mistake.",
+"FG p.16"
+],
+[
+"g01-06",
+2,
+"interface",
+"Untagged traffic on a physical interface belongs to which VLAN?",
+[
+"The native VLAN, VLAN ID 0",
+"VLAN 1 always",
+"VLAN 4094",
+"No VLAN, it is dropped"
+],
+[
+0
+],
+"Tagged frames belong to a VLAN sub-interface. Untagged frames use the native VLAN.",
+"FG p.11"
+],
+[
+"g01-07",
+2,
+"interface",
+"In a multi-VDOM setup, a physical interface and its VLAN sub-interface can be in:",
+[
+"Separate VDOMs",
+"The same VDOM only",
+"The root VDOM only",
+"Different FortiGates"
+],
+[
+0
+],
+"The physical interface and its VLAN sub-interface can be assigned to different VDOMs.",
+"FG p.11"
+],
+[
+"g01-08",
+2,
+"fortiguard",
+"What is the default FortiGuard access mode on a FortiGate?",
+[
+"Anycast",
+"Unicast to the nearest server only",
+"Manual",
+"Disabled"
+],
+[
+0
+],
+"Anycast optimises routing to FortiGuard. The FortiGate also verifies the third-party SSL certificates and OCSP stapling of FortiGuard servers.",
+"FG p.25"
+],
+[
+"g01-09",
+1,
+"admin",
+"A FortiGate needs to listen for RADIUS accounting packets for single sign-on. What do you enable?",
+[
+"The RADIUS accounting protocol on the interface",
+"SSH on the interface",
+"FMG-Access",
+"DHCP relay"
+],
+[
+0
+],
+"Use RADIUS accounting when the FortiGate must receive and process accounting packets for single sign-on authentication.",
+"FG p.19"
+],
+[
+"g01-10",
+3,
+"admin",
+"Which TWO security rating recommendations relate to administrator access?",
+[
+"Configure trusted hosts",
+"Enable two-factor authentication",
+"Rename the hostname",
+"Enable IPv6"
+],
+[
+0,
+1
+],
+"The security rating check recommends trusted hosts and two-factor authentication for administrators.",
+"FG p.402"
+],
+[
+"g02-01",
+1,
+"policy",
+"How many firewall policies are applied to a given session?",
+[
+"Only the first one that matches",
+"All that match",
+"The last one that matches",
+"Up to three"
+],
+[
+0
+],
+"Policies are evaluated top-down and only the first match applies, so position matters.",
+"FG p.44"
+],
+[
+"g02-02",
+1,
+"policy",
+"What happens to traffic that matches no firewall policy?",
+[
+"It is dropped by the implicit deny policy",
+"It is allowed",
+"It is logged only",
+"It is sent to the default route"
+],
+[
+0
+],
+"The implicit deny policy sits at the end, drops the traffic and by default does not log it.",
+"FG p.33"
+],
+[
+"g02-03",
+2,
+"policy",
+"A broad 'allow all' policy sits above a specific 'deny social media' policy for the same traffic. What is the result?",
+[
+"The traffic is allowed, because the first matching policy wins",
+"The traffic is denied",
+"The more specific policy wins",
+"Both are applied"
+],
+[
+0
+],
+"Put the more specific policies above the general ones. Order affects which traffic is blocked or allowed.",
+"FG p.44"
+],
+[
+"g02-04",
+2,
+"policy",
+"Which TWO inspection modes does FortiOS support in firewall policies and security profiles?",
+[
+"Flow-based",
+"Proxy-based",
+"Hardware-based",
+"Cloud-based"
+],
+[
+0,
+1
+],
+"Different security features are supported by each mode. You choose per profile or policy depending on your requirements.",
+"FG p.41"
+],
+[
+"g02-05",
+2,
+"policy",
+"Which feature is supported only in proxy-based inspection mode?",
+[
+"Features that modify content such as safe search enforcement",
+"IPS signatures",
+"Application control",
+"Traffic logging"
+],
+[
+0
+],
+"Flow-based inspection does not alter the traffic, so content-modifying features such as safe search enforcement are not supported there.",
+"FG p.216"
+],
+[
+"g02-06",
+2,
+"policy",
+"What does a DoS policy check?",
+[
+"Anomalous traffic patterns arriving at a FortiGate interface",
+"User login attempts",
+"Firmware integrity",
+"Route flapping"
+],
+[
+0
+],
+"A DoS policy protects against denial-of-service patterns on the ingress interface and is separate from firewall policies.",
+"FG p.34"
+],
+[
+"g02-07",
+1,
+"nat",
+"What does SNAT translate?",
+[
+"The source IP address and port",
+"The destination IP address",
+"The VLAN tag",
+"The MAC address only"
+],
+[
+0
+],
+"DNAT translates the destination address. SNAT changes the source address and source port.",
+"FG p.54"
+],
+[
+"g02-08",
+2,
+"nat",
+"'Use Outgoing Interface Address' is selected in a policy with NAT enabled. What source address do packets leave with?",
+[
+"The egress interface IP, so many internal hosts share one address (many-to-one)",
+"A unique address per host",
+"The original source",
+"The destination address"
+],
+[
+0
+],
+"FortiGate uses the egress interface address as the NAT IP, so ports are used to tell hosts apart.",
+"FG p.56"
+],
+[
+"g02-09",
+2,
+"nat",
+"Which are the IP pool types on a FortiGate?",
+[
+"Overload, one-to-one, fixed port range and port block allocation",
+"Static, dynamic, floating and hybrid",
+"Primary, secondary, tertiary and backup",
+"Source, destination, port and policy"
+],
+[
+0
+],
+"Fixed port range and port block allocation are mostly for carrier-grade NAT deployments.",
+"FG p.57"
+],
+[
+"g02-10",
+2,
+"nat",
+"In a one-to-one IP pool, how does FortiGate assign addresses?",
+[
+"First come, first served; a single internal address maps to a single pool address",
+"Randomly, with port translation",
+"Round robin across all hosts",
+"By VLAN"
+],
+[
+0
+],
+"One internal host maps to one external pool address, with no port translation sharing.",
+"FG p.58"
+],
+[
+"g02-11",
+2,
+"nat",
+"What is the default type of a VIP, and what does it do?",
+[
+"Static NAT, a one-to-one mapping that performs DNAT on traffic to the external IP",
+"Load balance, which spreads sessions",
+"Port block, for CGN",
+"Overload, many-to-one"
+],
+[
+0
+],
+"The VIP is used in the destination field of a firewall policy. FortiGate performs DNAT on ingress traffic to the VIP external address.",
+"FG p.60"
+],
+[
+"g02-12",
+3,
+"nat",
+"You publish an internal server with a VIP. Which TWO items are needed for outside users to reach it?",
+[
+"The VIP as the destination in a firewall policy from the WAN interface",
+"The VIP external IP reachable on the WAN side",
+"A static route to 0.0.0.0 on the LAN",
+"A DoS policy"
+],
+[
+0,
+1
+],
+"The VIP defines the mapping, and a policy referencing it as destination is required. Without a policy the traffic is dropped by the implicit deny.",
+"FG p.60"
+],
+[
+"g02-13",
+2,
+"policy",
+"What does a dynamic SNAT with an IP pool do?",
+[
+"Maps private addresses to the first available public address from the pool",
+"Always uses the interface IP",
+"Disables NAT",
+"Translates only destination ports"
+],
+[
+0
+],
+"Dynamic SNAT uses the pool instead of the outgoing interface address.",
+"FG p.55"
+],
+[
+"g02-14",
+3,
+"policy",
+"A new policy for guest Wi-Fi is added at the bottom of a list that already has an 'allow LAN to WAN, all services' policy that also covers the guest subnet. What do the guests experience?",
+[
+"They match the earlier broad policy, so the new policy never applies",
+"The new policy applies",
+"Both apply",
+"Traffic is dropped"
+],
+[
+0
+],
+"First match wins. Move the guest policy above the broad one.",
+"FG p.44"
+],
+[
+"g02-15",
+2,
+"policy",
+"Which statement about security profiles is correct?",
+[
+"They are applied inside a firewall policy that allows the traffic",
+"They work without a policy",
+"They replace routing",
+"They apply to the implicit deny"
+],
+[
+0
+],
+"Security profiles such as antivirus and web filter are attached to firewall policies that accept traffic.",
+"FG p.41"
+],
+[
+"g02-16",
+2,
+"policy",
+"What does 'Remember: only the first matching policy applies' imply for a policy that DENIES traffic and sits above an ALLOW?",
+[
+"Matching traffic is denied and the later allow is never checked",
+"The traffic is allowed",
+"The deny is skipped",
+"The allow wins"
+],
+[
+0
+],
+"Matching stops at the first policy that matches, whatever its action.",
+"FG p.44"
+],
+[
+"g02-17",
+3,
+"nat",
+"A client behind SNAT cannot reach a site, but a sniffer shows packets leaving with the wrong source. Which setting do you check?",
+[
+"NAT settings in the matching firewall policy (outgoing interface address or IP pool)",
+"The DHCP lease time",
+"The admin timeout",
+"The HA mode"
+],
+[
+0
+],
+"SNAT is configured in the policy that matches the traffic.",
+"FG p.55"
+],
+[
+"g02-18",
+1,
+"nat",
+"What does DNAT translate?",
+[
+"The destination IP address (and optionally port)",
+"The source IP address",
+"The MAC address",
+"The TTL"
+],
+[
+0
+],
+"DNAT is used with VIPs to publish internal servers.",
+"FG p.54"
+],
+[
+"g03-01",
+1,
+"routing",
+"FortiGate has several routes to the same destination. Which route is considered first?",
+[
+"The most specific one (longest prefix match)",
+"The oldest",
+"The one with the highest metric",
+"The first configured"
+],
+[
+0
+],
+"The best route is the most specific route. Only for duplicate routes to the same destination do distance, metric and priority act as tiebreakers.",
+"FG p.72"
+],
+[
+"g03-02",
+2,
+"routing",
+"What is the first tiebreaker for duplicate routes to the same destination?",
+[
+"Administrative distance (lowest wins)",
+"Metric",
+"Priority",
+"Interface name"
+],
+[
+0
+],
+"Distance is used first. If equal, the metric is used for dynamic routes, then priority for static routes.",
+"FG p.79"
+],
+[
+"g03-03",
+2,
+"routing",
+"Two dynamic routes to the same destination have the same distance. What decides the best one?",
+[
+"The metric, lower is preferred",
+"The priority only",
+"The age",
+"The interface speed"
+],
+[
+0
+],
+"The dynamic routing protocol installs the best route in the routing table using the metric.",
+"FG p.81"
+],
+[
+"g03-04",
+2,
+"routing",
+"What is the static route 'priority' setting used for?",
+[
+"To break a tie among static routes with the same distance and destination (lower is preferred)",
+"To prefer one protocol over another",
+"To weight ECMP",
+"To set the TTL"
+],
+[
+0
+],
+"Priority applies only to static routes and breaks ties among equal-distance duplicates.",
+"FG p.82"
+],
+[
+"g03-05",
+2,
+"routing",
+"What are ECMP routes?",
+[
+"Routes to the same destination with equal distance, metric and priority, all installed in the routing table",
+"Routes learned from BGP only",
+"Backup routes that are not installed",
+"Routes with different distances"
+],
+[
+0
+],
+"FortiGate installs all of them and load balances traffic among them.",
+"FG p.87"
+],
+[
+"g03-06",
+3,
+"routing",
+"What does the reverse path forwarding (RPF) check protect against?",
+[
+"IP spoofing, by checking there is a return path to the source in the routing table",
+"DDoS floods",
+"Route flaps",
+"VLAN hopping"
+],
+[
+0
+],
+"If FortiGate receives a packet and has no route back to its source on the arrival interface, the packet is dropped.",
+"FG p.86"
+],
+[
+"g03-07",
+3,
+"routing",
+"A host's packets arrive on port2 but the only route to its source is via port3. With RPF enabled, what happens?",
+[
+"The packet is dropped",
+"The packet is forwarded",
+"The route is changed",
+"The interface goes down"
+],
+[
+0
+],
+"The return path does not point back out the arrival interface, so the RPF check fails.",
+"FG p.86"
+],
+[
+"g03-08",
+3,
+"routing",
+"How do Internet Service Database (ISDB) routes behave in the routing table?",
+[
+"They are policy routes and take precedence over other routes",
+"They are the lowest priority",
+"They are removed after 5 minutes",
+"They are used only for IPv6"
+],
+[
+0
+],
+"Even when configured as static routes, ISDB routes are policy routes added to the policy routing table.",
+"FG p.77"
+],
+[
+"g03-09",
+2,
+"routing",
+"Which table is consulted first when both a policy route and a regular route match?",
+[
+"The policy route",
+"The static route table",
+"The BGP table",
+"The connected routes"
+],
+[
+0
+],
+"Policy routes take precedence over the regular routing table.",
+"FG p.85"
+],
+[
+"g03-10",
+3,
+"routing",
+"Two OSPF routes to the same destination have the same distance (110) and one was learned later. What does the guide say FortiGate keeps by default?",
+[
+"Whichever was learned last",
+"The one with the lowest metric always",
+"Both, as ECMP",
+"Neither"
+],
+[
+0
+],
+"With equal distance and no other tiebreaker, behaviour can vary, so the guide advises making routes distinct.",
+"FG p.80"
+],
+[
+"g03-11",
+2,
+"routing",
+"Where can you see the routing table and policy route entries in the GUI?",
+[
+"The Routing Monitor widget on the dashboard",
+"System > Firmware",
+"Log & Report",
+"User & Authentication"
+],
+[
+0
+],
+"The routing table lists best routes such as static, connected and dynamic routes. Policy routes appear separately.",
+"FG p.78"
+],
+[
+"g03-12",
+1,
+"routing",
+"Routing takes place relative to firewall policy evaluation:",
+[
+"Before it",
+"After it",
+"At the same time",
+"Only for allowed traffic"
+],
+[
+0
+],
+"Routing precedes firewall policy evaluation, which is why the egress interface is known when the policy is matched.",
+"FG p.72"
+],
+[
+"g03-13",
+2,
+"routing",
+"Which CLI command displays the routing table?",
+[
+"get router info routing-table all",
+"show system route",
+"diagnose ip route",
+"execute route print"
+],
+[
+0
+],
+"This shows the active routes. Use get router info routing-table database for all candidates.",
+"FG p.84"
+],
+[
+"g03-14",
+3,
+"routing",
+"A lower administrative distance means:",
+[
+"The route is preferred",
+"The route is less preferred",
+"The route is removed",
+"The route is policy-based"
+],
+[
+0
+],
+"The lower the distance, the higher the preference.",
+"FG p.79"
+],
+[
+"g04-01",
+1,
+"auth",
+"What is active authentication?",
+[
+"Users are prompted to enter their credentials",
+"Identity is learned in the background from another source",
+"Authentication by MAC address",
+"Authentication by IP only"
+],
+[
+0
+],
+"Local password, server-based password and two-factor authentication all use active authentication.",
+"FG p.112"
+],
+[
+"g04-02",
+1,
+"auth",
+"Which methods use passive authentication?",
+[
+"FSSO, RSSO and NTLM single sign-on",
+"Local passwords",
+"RADIUS login pages",
+"Captive portal"
+],
+[
+0
+],
+"Passive authentication determines the user identity without asking the user to enter credentials.",
+"FG p.112"
+],
+[
+"g04-03",
+2,
+"auth",
+"Which statement about active authentication is correct?",
+[
+"It requires protocols such as HTTP/HTTPS to be allowed so that users can be prompted",
+"It needs no services",
+"It only works with FSSO",
+"It only works for VPN"
+],
+[
+0
+],
+"Active authentication prompts depend on the protocol and the firewall policy.",
+"FG p.114"
+],
+[
+"g04-04",
+2,
+"auth",
+"Where is it best to enable captive portal if all users connect to one interface?",
+[
+"At the interface level",
+"In each firewall policy",
+"In the DHCP server",
+"In the VPN portal"
+],
+[
+0
+],
+"With the interface-level setting every device must authenticate before using any resource.",
+"FG p.118"
+],
+[
+"g04-05",
+3,
+"auth",
+"A policy requires both a source IP and a user group (Guest). A guest's first packet arrives without any identity. What happens with active authentication?",
+[
+"It does not match the identity-based policy, so a login prompt is triggered by the policy flow",
+"It is allowed",
+"It is dropped silently with no prompt",
+"It matches the implicit policy"
+],
+[
+0
+],
+"Policies with both IP and user look for the user group, so unauthenticated traffic does not match and the user is prompted.",
+"FG p.116"
+],
+[
+"g04-06",
+2,
+"auth",
+"Which remote server types can be used for password authentication?",
+[
+"RADIUS, TACACS+ and LDAP",
+"SNMP, NTP and DNS",
+"SMTP, IMAP and POP3",
+"ICMP and ARP"
+],
+[
+0
+],
+"Point FortiGate to the server and add the user to an appropriate group.",
+"FG p.101"
+],
+[
+"g04-07",
+2,
+"auth",
+"How does RADIUS differ from LDAP?",
+[
+"RADIUS has no directory tree structure and provides AAA services",
+"RADIUS is a directory",
+"LDAP provides accounting",
+"They are identical"
+],
+[
+0
+],
+"RADIUS is a standard protocol for authentication, authorisation and accounting. LDAP queries a directory tree.",
+"FG p.105"
+],
+[
+"g04-08",
+2,
+"auth",
+"What is the purpose of identity-based policies?",
+[
+"Apply different security profile levels to different user groups",
+"Replace routing",
+"Block ports",
+"Replace NAT"
+],
+[
+0
+],
+"They let you apply different security profile configurations to different groups.",
+"FG p.142"
+],
+[
+"g04-09",
+3,
+"auth",
+"Which TWO are examples of user identity sources?",
+[
+"Local users",
+"Remote authentication servers",
+"Interface names",
+"VLAN IDs"
+],
+[
+0,
+1
+],
+"Users can be local, or from remote servers such as RADIUS and LDAP.",
+"FG p.101"
+],
+[
+"g04-10",
+2,
+"auth",
+"What kind of authentication is two-factor?",
+[
+"Active",
+"Passive",
+"Anonymous",
+"None"
+],
+[
+0
+],
+"Two-factor authentication prompts the user for a second proof such as a token.",
+"FG p.112"
+],
+[
+"g04-11",
+3,
+"auth",
+"Passive authentication cannot obtain user details for LOCAL_SUBNET users. What happens for a policy that requires the Guest group?",
+[
+"The traffic does not match it, and with active authentication enabled the users receive login prompts",
+"Traffic is allowed",
+"The FortiGate reboots",
+"The policy is deleted"
+],
+[
+0
+],
+"If passive authentication works, traffic from users in the group matches the policy without prompts.",
+"FG p.116"
+],
+[
+"g04-12",
+2,
+"auth",
+"Which feature restricts where an administrator can log in from?",
+[
+"Trusted hosts",
+"Captive portal",
+"FSSO",
+"DoS policy"
+],
+[
+0
+],
+"This is an administrator control, unlike the user authentication methods.",
+"FG p.17"
+],
+[
+"g05-01",
+1,
+"fsso",
+"What is the recommended FSSO mode for Windows AD?",
+[
+"DC agent mode",
+"Polling mode",
+"NTLM mode",
+"Agentless mode"
+],
+[
+0
+],
+"DC agent mode is considered the recommended mode. It needs one DC agent on each domain controller plus a collector agent.",
+"FG p.127"
+],
+[
+"g05-02",
+2,
+"fsso",
+"What does a DC agent do?",
+[
+"Monitors and forwards user login events to the collector agent",
+"Authenticates users itself",
+"Replaces the domain controller",
+"Pushes policies"
+],
+[
+0
+],
+"The collector agent then passes the information to the FortiGate.",
+"FG p.127"
+],
+[
+"g05-03",
+2,
+"fsso",
+"What are the two FSSO working modes for monitoring Windows logon?",
+[
+"DC agent mode and polling mode",
+"Active and passive",
+"Push and pull",
+"Master and backup"
+],
+[
+0
+],
+"Polling mode can be collector-agent based or agentless.",
+"FG p.126"
+],
+[
+"g05-04",
+2,
+"fsso",
+"Which FSSO option does not need a collector agent and suits simple networks?",
+[
+"FortiGate agentless polling mode",
+"DC agent mode",
+"NTLM only",
+"RSSO"
+],
+[
+0
+],
+"It is intended for simple networks with a small number of users.",
+"FG p.126"
+],
+[
+"g05-05",
+3,
+"fsso",
+"In agentless polling mode, which port can you sniff to see the FortiGate polling the event viewer, and which daemon handles it?",
+[
+"Port 445, the fssod daemon",
+"Port 389, the fgfmd daemon",
+"Port 443, the ike daemon",
+"Port 53, the dnsproxy daemon"
+],
+[
+0
+],
+"FortiGate polls the event viewer for login events.",
+"FG p.155"
+],
+[
+"g05-06",
+2,
+"fsso",
+"Where is the collector agent installed?",
+[
+"On a Windows server that is a member of the domain",
+"On the FortiGate",
+"On every workstation",
+"On the DHCP server"
+],
+[
+0
+],
+"The collector gets events from DC agents and sends them to FortiGate.",
+"FG p.127"
+],
+[
+"g05-07",
+3,
+"fsso",
+"Why can service accounts cause problems with FSSO?",
+[
+"They overwrite user login events and cause identity-based policy matching problems",
+"They use too much bandwidth",
+"They block LDAP",
+"They disable DC agents"
+],
+[
+0
+],
+"Service accounts tend to overwrite user login events.",
+"FG p.143"
+],
+[
+"g05-08",
+2,
+"fsso",
+"What is the purpose of group filters in FSSO?",
+[
+"Limit the group information sent to the FortiGate and the traffic it must handle",
+"Encrypt the logins",
+"Speed up DHCP",
+"Disable NTLM"
+],
+[
+0
+],
+"Group filters also help apply different security profile levels with identity-based policies.",
+"FG p.142"
+],
+[
+"g05-09",
+3,
+"fsso",
+"Which items can be customised after installing the collector agent?",
+[
+"Monitoring, NTLM authentication and directory access options",
+"Only the IP address",
+"Only the logging",
+"Nothing"
+],
+[
+0
+],
+"The default is Standard mode, but the options can be changed after installation.",
+"FG p.139"
+],
+[
+"g05-11",
+3,
+"fsso",
+"In collector agent-based polling mode, which method is the MOST recommended according to the order on the slide?",
+[
+"The first (leftmost) method",
+"The last method",
+"None",
+"All equal"
+],
+[
+0
+],
+"The order on the slide runs from most recommended to least recommended.",
+"FG p.130"
+],
+[
+"g05-12",
+1,
+"fsso",
+"What does FSSO stand for?",
+[
+"Fortinet Single Sign-On",
+"FortiGate Secure Session Option",
+"Firewall Security Service Object",
+"Federated Server Sign-On"
+],
+[
+0
+],
+"It authenticates users passively using a directory service such as Active Directory.",
+"FG p.126"
+]
+]

@@ -1,0 +1,818 @@
+[
+[
+"g06-01",
+1,
+"ssl",
+"What are the two SSL inspection modes?",
+[
+"SSL certificate inspection and full SSL (deep) inspection",
+"Flow and proxy",
+"Active and passive",
+"Inbound and outbound"
+],
+[
+0
+],
+"With certificate inspection FortiGate does not decrypt the traffic. Deep inspection decrypts, inspects and re-encrypts.",
+"FG p.166"
+],
+[
+"g06-02",
+2,
+"ssl",
+"What does FortiGate do in SSL certificate inspection?",
+[
+"Inspects only the initial unencrypted handshake, using the SNI to learn the server name, and does not decrypt the content",
+"Decrypts everything",
+"Blocks all HTTPS",
+"Replaces the certificate"
+],
+[
+0
+],
+"The SNI from the client hello tells FortiGate the hostname, which is validated against the certificate.",
+"FG p.166"
+],
+[
+"g06-03",
+2,
+"ssl",
+"What does FortiGate do in full SSL (deep) inspection?",
+[
+"Impersonates the recipient of the SSL session, decrypts and inspects the content, then re-encrypts it",
+"Only reads the SNI",
+"Passes traffic through unchanged",
+"Terminates the user's VPN"
+],
+[
+0
+],
+"This is how it can find threats in encrypted content, at the cost of certificate warnings unless the CA is trusted.",
+"FG p.168"
+],
+[
+"g06-04",
+2,
+"ssl",
+"Which SSL inspection profile do you need for antivirus or IPS to inspect HTTPS content?",
+[
+"A deep-inspection profile",
+"A certificate-inspection profile",
+"No SSL profile",
+"Either, they are the same"
+],
+[
+0
+],
+"For web filter or application control on HTTPS, certificate inspection or deep inspection is needed. AV and IPS need deep inspection.",
+"FG p.175"
+],
+[
+"g06-05",
+2,
+"ssl",
+"Users see certificate warnings with deep inspection. What is the correct fix?",
+[
+"Import the FortiGate CA certificate into the browsers or operating systems of the users",
+"Disable HTTPS",
+"Turn off the firewall policy",
+"Reboot the FortiGate"
+],
+[
+0
+],
+"Not all browsers use the same certificate store. Firefox, for example, uses its own repository.",
+"FG p.180"
+],
+[
+"g06-06",
+3,
+"ssl",
+"You use an SSL proxy certificate signed by a private CA. What must still be done?",
+[
+"Import the private CA certificate into all the browsers",
+"Nothing",
+"Install the CA on the DHCP server",
+"Disable SNI"
+],
+[
+0
+],
+"If you use a certificate signed by a subordinate CA, the entire chain must also be trusted.",
+"FG p.176"
+],
+[
+"g06-07",
+2,
+"cert",
+"What does a certificate revocation list (CRL) contain?",
+[
+"Certificates signed by valid CAs that should no longer be trusted",
+"All valid certificates",
+"Private keys",
+"User passwords"
+],
+[
+0
+],
+"A certificate cannot be recalled, so the CRL lists those that must no longer be trusted.",
+"FG p.183"
+],
+[
+"g06-08",
+3,
+"cert",
+"What does the 'Pending' status next to a certificate in the Local Certificate section indicate?",
+[
+"A certificate signing request (CSR) has been generated and the signed certificate has not been imported yet",
+"The certificate expired",
+"The CA is down",
+"The certificate is revoked"
+],
+[
+0
+],
+"When you generate a CSR the key file is created and stored on the FortiGate. You import the signed certificate later.",
+"FG p.184"
+],
+[
+"g06-09",
+3,
+"cert",
+"FortiGate displays CRLs only if:",
+[
+"The corresponding CA certificate is imported into the certificate store",
+"The CRL is under 1 MB",
+"A VPN is configured",
+"HA is enabled"
+],
+[
+0
+],
+"FortiGate can download CRLs and check certificate serial numbers against them.",
+"FG p.184"
+],
+[
+"g06-10",
+3,
+"ssl",
+"Why use a restrictive firewall policy if you only want certificate inspection for a few sites while others use deep inspection?",
+[
+"The policy must match only those sites precisely, because the profile applies to everything the policy matches",
+"It speeds up routing",
+"It disables logging",
+"It is required for NAT"
+],
+[
+0
+],
+"Be careful when defining the policy: it must be specific enough to match only the intended sites.",
+"FG p.189"
+],
+[
+"g07-01",
+1,
+"av",
+"Which inspection modes can antivirus use?",
+[
+"Flow-based or proxy-based",
+"Cloud or local",
+"Active or passive",
+"Primary or backup"
+],
+[
+0
+],
+"Antivirus downloads its virus signature databases from FortiGuard servers.",
+"FG p.194"
+],
+[
+"g07-02",
+2,
+"av",
+"In flow-based antivirus, how does FortiGate deal with the last packet of a file?",
+[
+"It caches and holds it, the IPS engine assembles the file, and the AV engine scans it",
+"It forwards it immediately",
+"It drops it",
+"It sends it to FortiSandbox only"
+],
+[
+0
+],
+"If the scan finds a virus the held packet is not released.",
+"FG p.195"
+],
+[
+"g07-03",
+2,
+"av",
+"Which two steps are needed to configure flow-based antivirus?",
+[
+"Create an AntiVirus profile with inspected protocols and the action, then apply it to the firewall policy",
+"Enable HA, then reboot",
+"Create a VIP, then a route",
+"Import a CA, then a CRL"
+],
+[
+0
+],
+"The profile defines the inspected protocols and what happens to an infected file.",
+"FG p.196"
+],
+[
+"g07-08",
+2,
+"av",
+"Which component handles flow-based antivirus scanning in FortiOS?",
+[
+"The IPS engine together with the antivirus engine",
+"The routing daemon",
+"The DHCP daemon",
+"fgfmd"
+],
+[
+0
+],
+"The IPS engine is responsible for IPS, application control, flow-based antivirus, web filtering and email filtering.",
+"FG p.239"
+],
+[
+"g07-04",
+2,
+"av",
+"Which statement about acceleration for IPS and flow-based inspection is correct?",
+[
+"A special data path redirects traffic to the IPS engine; this acceleration does not apply to proxy-based inspection",
+"It applies to proxy-based inspection only",
+"It is disabled by default for all traffic",
+"It needs HA"
+],
+[
+0
+],
+"Proxy-based inspection cannot use that accelerated path.",
+"FG p.201"
+],
+[
+"g07-05",
+3,
+"av",
+"Which statement about HTTPS and antivirus is correct?",
+[
+"Without deep inspection, antivirus cannot scan the encrypted content",
+"Antivirus always scans HTTPS",
+"HTTPS is scanned by the SNI",
+"Only proxy mode scans HTTPS"
+],
+[
+0
+],
+"Use a deep-inspection SSL profile for antivirus control.",
+"FG p.175"
+],
+[
+"g07-06",
+1,
+"av",
+"Where does FortiGate get antivirus signatures from?",
+[
+"FortiGuard servers",
+"FortiAnalyzer",
+"The ISP",
+"FortiManager only"
+],
+[
+0
+],
+"FortiManager can act as a local FortiGuard server in closed networks.",
+"FG p.194"
+],
+[
+"g07-07",
+2,
+"av",
+"Flow-based inspection compared with proxy-based generally gives:",
+[
+"Faster response for users and a smaller feature set for content-modifying options",
+"Slower response and more features",
+"No logging",
+"Only HTTPS support"
+],
+[
+0
+],
+"The traffic is not altered in flow mode, so features that modify content are not supported.",
+"FG p.216"
+],
+[
+"g08-01",
+1,
+"webfilter",
+"What does FortiGuard category filtering do?",
+[
+"Blocks or allows by the category a website is rated with, rather than by individual sites",
+"Blocks by IP only",
+"Scans files for viruses",
+"Encrypts traffic"
+],
+[
+0
+],
+"FortiGuard rates websites into categories and the profile has an action per category.",
+"FG p.221"
+],
+[
+"g08-02",
+2,
+"webfilter",
+"What is the order of web filter inspection when several features are enabled?",
+[
+"Static URL filter, then FortiGuard category filtering, then advanced filters",
+"FortiGuard categories, then static URL filter, then advanced",
+"Advanced filters first",
+"All at the same time"
+],
+[
+0
+],
+"For each step, if there is no match, FortiGate moves to the next check that is enabled.",
+"FG p.230"
+],
+[
+"g08-03",
+2,
+"webfilter",
+"How is a static URL filter evaluated?",
+[
+"The entries are checked top to bottom against the visited site, and the first match applies its action",
+"Alphabetically",
+"Bottom to top",
+"Randomly"
+],
+[
+0
+],
+"It provides finer granularity than categories.",
+"FG p.229"
+],
+[
+"g08-04",
+3,
+"webfilter",
+"A static URL filter entry uses the 'exempt' action. What does it do?",
+[
+"Bypasses all the subsequent security checks",
+"Only skips the web filter",
+"Blocks the site",
+"Logs only"
+],
+[
+0
+],
+"Application control occurs before web filtering, so an app control block can still apply.",
+"FG p.258"
+],
+[
+"g08-05",
+2,
+"webfilter",
+"In flow-based web filtering over HTTPS without deep inspection, how does FortiGate obtain the site name to rate it?",
+[
+"From the SNI if present, otherwise from the CN field of the certificate",
+"From DNS only",
+"From the user agent",
+"From the URL path"
+],
+[
+0
+],
+"FortiGate inspects only the initial unencrypted SSL handshake in that case.",
+"FG p.217"
+],
+[
+"g08-06",
+2,
+"webfilter",
+"Which web filter feature is NOT supported in flow-based mode?",
+[
+"Safe search enforcement",
+"Category filtering",
+"Static URL filtering",
+"Logging"
+],
+[
+0
+],
+"Features that modify content, such as safe search, need proxy-based inspection.",
+"FG p.216"
+],
+[
+"g08-07",
+3,
+"webfilter",
+"Application control allows a site but the web filter blocks it. What happens?",
+[
+"The web filter can still block it, because application control occurs before web filtering and 'allow' does not bypass later checks",
+"The site is allowed",
+"The traffic is dropped silently",
+"The profiles conflict and both are ignored"
+],
+[
+0
+],
+"Only an exempt action in the static URL filter bypasses all later security checks.",
+"FG p.258"
+],
+[
+"g08-08",
+2,
+"webfilter",
+"Which command lists the FortiGuard servers FortiGate can use for category filtering, with weight and RTT?",
+[
+"diagnose debug rating",
+"get webfilter status",
+"execute fortiguard-log",
+"diagnose sys fgd list"
+],
+[
+0
+],
+"Category filtering needs a live connection to FortiGuard. The list shows Weight (time-zone difference, to avoid remote servers), RTT, flags, requests and lost requests.",
+"FG p.231"
+],
+[
+"g08-09",
+2,
+"webfilter",
+"In the FortiGuard rating server list, what do the flags D, I, T and F mean?",
+[
+"D: IP from DNS; I: contract server contacted; T: being timed; F: failed",
+"D: down; I: idle; T: timeout; F: full",
+"D: default; I: internal; T: trusted; F: filtered",
+"D: denied; I: invalid; T: tunnelled; F: forwarded"
+],
+[
+0
+],
+"The flags tell you how each server address was learned and whether it has failed.",
+"FG p.231"
+],
+[
+"g08-10",
+2,
+"webfilter",
+"Which are the typical features of FortiGuard category filtering in the profile?",
+[
+"An action per category: allow, block, monitor and so on",
+"IPS signatures per category",
+"A VPN per category",
+"A route per category"
+],
+[
+0
+],
+"Categories give broader control than individual URLs.",
+"FG p.221"
+],
+[
+"g09-01",
+1,
+"ips",
+"Which component runs IPS and protocol decoders as well as application control?",
+[
+"The IPS engine",
+"The routing engine",
+"The DHCP server",
+"The HA daemon"
+],
+[
+0
+],
+"The engine also handles flow-based antivirus, web filtering and email filtering.",
+"FG p.239"
+],
+[
+"g09-02",
+2,
+"ips",
+"In an IPS sensor how are filters and signatures evaluated?",
+[
+"Top to bottom, and the first match applies; the engine skips the rest",
+"All are applied",
+"Bottom to top",
+"Alphabetically"
+],
+[
+0
+],
+"Position the most likely matching filters or signatures at the top and avoid too many filters.",
+"FG p.243"
+],
+[
+"g09-03",
+2,
+"ips",
+"Which are the actions available for Botnet and C&C protection in the IPS profile?",
+[
+"Disable, block and monitor",
+"Allow, deny and drop",
+"Quarantine, reset and ban",
+"Pass and log"
+],
+[
+0
+],
+"Botnet scanning is enabled in the IPS profile applied by the firewall policy.",
+"FG p.246"
+],
+[
+"g09-04",
+2,
+"appctrl",
+"How is the FortiGuard application control signature database organised?",
+[
+"Hierarchically, so you can inspect sub-applications with more granularity",
+"As a flat list",
+"By IP address",
+"By port"
+],
+[
+0
+],
+"New signatures appear in the signature list after FortiGate downloads a package.",
+"FG p.251"
+],
+[
+"g09-05",
+2,
+"appctrl",
+"What does the 'Unknown Applications' category contain?",
+[
+"Traffic that cannot be matched to any application control signature",
+"Blocked applications",
+"VPN traffic",
+"Encrypted traffic"
+],
+[
+0
+],
+"You can set an action per category or for all.",
+"FG p.253"
+],
+[
+"g09-06",
+2,
+"appctrl",
+"What are application overrides used for?",
+[
+"Controlling specific applications with an action different from their category",
+"Overriding routing",
+"Changing the NAT",
+"Rebooting the engine"
+],
+[
+0
+],
+"They give flexibility to treat one application differently from its category action.",
+"FG p.253"
+],
+[
+"g09-07",
+3,
+"appctrl",
+"An app control profile allows an application but users report the website is blocked. Which other feature is the likely cause?",
+[
+"The web filter, since application control is applied before web filtering and an allow does not exempt the traffic",
+"The routing table",
+"The DHCP server",
+"The admin profile"
+],
+[
+0
+],
+"Static URL filtering has its own exempt action that bypasses later checks.",
+"FG p.258"
+],
+[
+"g09-08",
+2,
+"ips",
+"Which statement about IPS acceleration is correct?",
+[
+"It applies to flow-based inspection, not proxy-based",
+"It applies to proxy-based only",
+"It is always enabled",
+"It needs a VDOM"
+],
+[
+0
+],
+"A special data path redirects traffic to and from the IPS engine.",
+"FG p.201"
+],
+[
+"g09-09",
+3,
+"ips",
+"To use IPS or application control on HTTPS you should:",
+[
+"Use an SSL inspection profile that decrypts, ideally deep inspection for IPS",
+"Disable SSL",
+"Use only NAT",
+"Use a DoS policy"
+],
+[
+0
+],
+"Certificate inspection is enough for application control and web filter, but IPS and antivirus need deep inspection.",
+"FG p.175"
+],
+[
+"g09-10",
+2,
+"ips",
+"Where do you apply an IPS sensor?",
+[
+"In a firewall policy that allows the traffic",
+"In the routing table",
+"On the interface",
+"In the VPN portal"
+],
+[
+0
+],
+"Security profiles are attached to policies.",
+"FG p.239"
+],
+[
+"g09-11",
+3,
+"ips",
+"Which statement correctly separates a DoS policy from firewall-policy security profiles?",
+[
+"A DoS policy checks for anomalous traffic patterns arriving at an interface",
+"A DoS policy is a type of antivirus profile",
+"A DoS policy is applied only to VPN",
+"A DoS policy replaces the routing table"
+],
+[
+0
+],
+"DoS policies look for anomalous patterns in traffic arriving at an interface. IPS sensors and other profiles inspect traffic that a firewall policy accepts.",
+"FG p.34"
+],
+[
+"g10-01",
+1,
+"sslvpn",
+"Which SSL VPN mode needs only a web browser?",
+[
+"Web mode",
+"Tunnel mode",
+"Both",
+"Neither"
+],
+[
+0
+],
+"Web mode supports a limited number of protocols. The guide concentrates on tunnel mode.",
+"FG p.268"
+],
+[
+"g10-02",
+2,
+"sslvpn",
+"What does tunnel mode require on the client, and what does it add?",
+[
+"FortiClient, which adds a virtual network adapter (fortissl)",
+"Only a browser",
+"A hardware token",
+"Nothing"
+],
+[
+0
+],
+"Tunnel mode gives IP-level connectivity, so almost any application can be used.",
+"FG p.269"
+],
+[
+"g10-03",
+2,
+"sslvpn",
+"What happens to the client's traffic when split tunneling is disabled?",
+[
+"All IP traffic, including internet traffic, goes through the SSL VPN tunnel to FortiGate",
+"Only the internal subnet is tunnelled",
+"No traffic is tunnelled",
+"Only DNS is tunnelled"
+],
+[
+0
+],
+"With split tunneling only the destinations you define are sent through the tunnel.",
+"FG p.274"
+],
+[
+"g10-04",
+3,
+"sslvpn",
+"In tunnel mode, which two split tunneling options exist?",
+[
+"Enabled Based on Policy Destination and Enabled for Trusted Destination",
+"Per user and per group",
+"Static and dynamic",
+"IPv4 and IPv6"
+],
+[
+0
+],
+"With policy destination the addresses in the SSL VPN firewall policies define what is tunnelled.",
+"FG p.276"
+],
+[
+"g10-05",
+2,
+"sslvpn",
+"What is an SSL VPN portal?",
+[
+"A page with tools and resource links for users, and in tunnel mode the split tunneling settings",
+"A routing protocol",
+"A certificate",
+"A backup tool"
+],
+[
+0
+],
+"If web mode is enabled you can customise the portal and bookmarks.",
+"FG p.276"
+],
+[
+"g10-06",
+3,
+"sslvpn",
+"A FortiGate can act as an SSL VPN client. Why is that useful?",
+[
+"It gives IP-level connectivity and allows hub-and-spoke between FortiGates, avoiding issues caused by intermediate devices",
+"It replaces IPsec",
+"It adds a firewall",
+"It enables HA"
+],
+[
+0
+],
+"The client FortiGate connects with TLS and authenticates with credentials and a certificate.",
+"FG p.272"
+],
+[
+"g10-07",
+3,
+"sslvpn",
+"Which command must you run before the SSL VPN debug commands will show output?",
+[
+"diagnose debug enable",
+"execute reboot",
+"get system status",
+"diagnose sniffer"
+],
+[
+0
+],
+"Also check the SSL VPN logs on FortiClient.",
+"FG p.290"
+],
+[
+"g10-08",
+2,
+"sslvpn",
+"Which traffic does tunnel mode carry, compared with web mode?",
+[
+"Any IP application via the virtual adapter",
+"Only web pages",
+"Only email",
+"Only RDP"
+],
+[
+0
+],
+"Web mode supports a limited set of protocols through the browser.",
+"FG p.269"
+],
+[
+"g10-09",
+2,
+"sslvpn",
+"Where do the destination addresses used for split tunneling come from when 'Based on Policy Destination' is selected?",
+[
+"The SSL VPN firewall policies",
+"The routing table",
+"DHCP",
+"The portal logo"
+],
+[
+0
+],
+"Only those destinations are routed to the server.",
+"FG p.272"
+]
+]

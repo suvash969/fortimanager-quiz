@@ -1,6 +1,6 @@
 # FortiManager Daily Quiz
 
-A phone/desktop quiz (installable web app) for the FortiManager 7.6 Administrator course.
+A phone/desktop quiz (installable web app) for the FortiManager 7.6 Administrator course and the FortiGate 7.4 Administrator course.
 About 30 minutes a day, every answer explained, and a results code that tunes the next day's questions.
 
 ## Use it
@@ -12,14 +12,14 @@ About 30 minutes a day, every answer explained, and a results code that tunes th
 Progress is stored only on your device (browser storage).
 
 ## How the question sets work
-- `questions/NN.json`: question packs (one per course chapter). `tools/build.py` checks them and writes `questions/bank.json`.
+- `questions/NN.json` (FortiManager, ids like `04-12`) and `questions/fg-*.json` (FortiGate, ids like `g11-05`): question packs. `tools/build.py` checks them and writes `questions/bank.json`.
 - `sets/day-NN.json`: the daily sets, listed in `sets/index.json`.
 - `tools/make_set.py`: builds a set from the bank (difficulty mix, chapters, favoured topics, questions to repeat).
 - `tools/analyse.py`: reads a results code and shows accuracy by chapter, level and topic, the wrong answers, and the questions to repeat.
 
 ```
 python tools/build.py
-python tools/make_set.py --id day-02 --title "Day 2" --n 60 --mix 1:15,2:55,3:30 --prefer 02-39,04-26
+python tools/make_set.py --subject fg --id day-02 --title "Day 2" --n 60 --mix 1:15,2:55,3:30 --prefer 02-39,04-26
 python tools/analyse.py results.txt
 ```
 

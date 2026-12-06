@@ -3,7 +3,8 @@
 
 Pack row format (compact):
   [id, difficulty(1-3), tag, question, options[], answer_indexes[], explanation, page]
-The chapter is the part of the id before the dash ("02-14" -> chapter "02").
+The chapter is the part of the id before the dash ("02-14" -> FortiManager chapter "02";
+"g11-05" -> FortiGate chapter "g11").
 More than one answer index means a "choose N" question.
 """
 import glob, json, os, sys, re
@@ -20,7 +21,7 @@ for path in sorted(glob.glob(os.path.join(qdir, "*.json"))):
         if len(r) != 8:
             errors.append(f"{path}: row has {len(r)} fields: {str(r)[:60]}"); continue
         qid, d, tag, q, opts, ans, exp, page = r
-        if not re.fullmatch(r"\d{2}-\d{2,3}", qid): errors.append(f"{qid}: bad id")
+        if not re.fullmatch(r"g?\d{2}-\d{2,3}", qid): errors.append(f"{qid}: bad id")
         if qid in seen: errors.append(f"{qid}: duplicate id")
         seen.add(qid)
         if d not in (1, 2, 3): errors.append(f"{qid}: bad difficulty")

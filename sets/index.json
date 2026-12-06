@@ -4,5 +4,11 @@
   "title": "Day 1: level check",
   "file": "sets/day-01.json",
   "count": 60
+ },
+ {
+  "id": "fg-day-01",
+  "title": "FortiGate level check",
+  "file": "sets/fg-day-01.json",
+  "count": 60
  }
 ]

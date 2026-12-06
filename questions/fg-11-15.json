@@ -1,0 +1,1211 @@
+[
+[
+"g11-01",
+1,
+"ipsec",
+"Which UDP ports does IKE use by default?",
+[
+"UDP 500, and UDP 4500 when NAT-T is used",
+"TCP 500 and TCP 4500",
+"UDP 443",
+"UDP 1701"
+],
+[
+0
+],
+"IKE negotiates the tunnel on UDP 500. With NAT traversal enabled in a NAT scenario it uses UDP 4500.",
+"FG p.299"
+],
+[
+"g11-02",
+2,
+"ipsec",
+"What does IKE phase 1 build, and what does phase 2 build?",
+[
+"Phase 1 builds the IKE SA (a secure channel); phase 2 builds the IPsec SAs that carry the traffic",
+"Phase 1 builds the IPsec SA; phase 2 the IKE SA",
+"Both build the same SA",
+"Phase 1 builds the route; phase 2 the policy"
+],
+[
+0
+],
+"The IKE SA is bidirectional and is used to negotiate the IPsec SAs.",
+"FG p.301"
+],
+[
+"g11-03",
+2,
+"ipsec",
+"How do the peers authenticate each other in phase 1?",
+[
+"With a pre-shared key or digital signatures (certificates)",
+"With a username and password",
+"With the serial number",
+"With the MAC address"
+],
+[
+0
+],
+"The authentication method is part of the phase 1 settings and must be compatible on both sides.",
+"FG p.310"
+],
+[
+"g11-04",
+2,
+"ipsec",
+"Which statement about IKEv1 and IKEv2 is correct?",
+[
+"IKEv2 has a single exchange mode and needs fewer messages; main and aggressive modes do not apply to it",
+"IKEv2 uses main and aggressive modes",
+"IKEv1 is newer",
+"They are identical"
+],
+[
+0
+],
+"Both support NAT-T, but IKEv2 does it natively and IKEv1 as an extension.",
+"FG p.300"
+],
+[
+"g11-05",
+2,
+"ipsec",
+"Which IKEv1 mode is considered more secure with a pre-shared key, and why?",
+[
+"Main mode, because the pre-shared key hash is exchanged encrypted",
+"Aggressive mode, because it is faster",
+"Both equal",
+"Neither, PSK is always insecure"
+],
+[
+0
+],
+"In aggressive mode the hash is exchanged unencrypted.",
+"FG p.319"
+],
+[
+"g11-06",
+3,
+"ipsec",
+"Which combination does the guide describe for IKEv1 when you identify peers by peer ID only?",
+[
+"Aggressive mode with a pre-shared key, or main mode with certificate signature authentication",
+"Main mode with a PSK only",
+"Aggressive mode with certificates only",
+"IKEv2 only"
+],
+[
+0
+],
+"IKEv2 also lets the responder choose a subset of the traffic the initiator proposes.",
+"FG p.300"
+],
+[
+"g11-07",
+2,
+"ipsec",
+"What is the default DPD mode on FortiGate?",
+[
+"On Demand",
+"On Idle",
+"Disabled",
+"Always"
+],
+[
+0
+],
+"There are three DPD modes. On Demand scales better than On Idle.",
+"FG p.317"
+],
+[
+"g11-08",
+3,
+"ipsec",
+"What does the On Idle DPD mode do, and what is its drawback?",
+[
+"Sends probes when no traffic is seen; it can be very resource intensive with many tunnels",
+"Sends probes only when traffic flows",
+"Never sends probes",
+"Sends probes every second"
+],
+[
+0
+],
+"An idle tunnel does not necessarily mean the tunnel is dead.",
+"FG p.317"
+],
+[
+"g11-09",
+3,
+"ipsec",
+"DPD is set to Disabled. What can FortiGate do?",
+[
+"Reply to DPD probes it receives, but it never sends them and cannot detect a dead tunnel",
+"Send probes and reply",
+"Neither",
+"Detect dead tunnels by ICMP"
+],
+[
+0
+],
+"The remote peer could still fail and the tunnel stay up locally until it times out.",
+"FG p.317"
+],
+[
+"g11-10",
+2,
+"ipsec",
+"Which type of IPsec VPN is legacy and not recommended for new deployments?",
+[
+"Policy-based",
+"Route-based",
+"Hub-and-spoke",
+"Dial-up"
+],
+[
+0
+],
+"Policy-based is supported only for backward compatibility.",
+"FG p.327"
+],
+[
+"g11-11",
+2,
+"ipsec",
+"How does FortiGate choose which phase 2 to use for outgoing traffic?",
+[
+"By the phase 2 (quick mode) selector that matches the traffic",
+"By the first phase 2 created",
+"By the lowest name",
+"By the peer"
+],
+[
+0
+],
+"If packets do not match the quick mode selectors, FortiGate drops them.",
+"FG p.322"
+],
+[
+"g11-12",
+3,
+"ipsec",
+"The tunnel is up, but traffic does not pass. Which TWO causes are suggested by the guide?",
+[
+"One peer is routing traffic incorrectly",
+"The packets do not match the quick mode selectors",
+"The pre-shared key is wrong",
+"The IKE version differs"
+],
+[
+0,
+1
+],
+"A wrong key or IKE mismatch would stop the tunnel coming up at all. Use the debug flow to see where packets are dropped.",
+"FG p.339"
+],
+[
+"g11-13",
+2,
+"ipsec",
+"Which command shows traffic counters, negotiated selectors and the encryption and keys for active IPsec tunnels?",
+[
+"get vpn ipsec tunnel details",
+"get router info bgp",
+"diagnose sniffer packet",
+"get system status"
+],
+[
+0
+],
+"It is a quick check of what was actually negotiated.",
+"FG p.337"
+],
+[
+"g11-14",
+2,
+"ipsec",
+"In a topology with five FortiGates in a full mesh, how many tunnels does each FortiGate need?",
+[
+"Four",
+"Five",
+"Ten",
+"Twenty"
+],
+[
+0
+],
+"Each location connects to every other location. For five devices that is four tunnels per device (20 tunnel ends in total).",
+"FG p.304"
+],
+[
+"g11-15",
+2,
+"ipsec",
+"What is a drawback of a hub-and-spoke topology compared with a full mesh?",
+[
+"Spoke-to-spoke traffic passes through the hub, adding latency and using HQ bandwidth",
+"It needs more tunnels",
+"It cannot use dynamic routing",
+"It cannot use NAT"
+],
+[
+0
+],
+"Hub-and-spoke is simpler and cheaper, but all traffic goes via the hub.",
+"FG p.303"
+],
+[
+"g11-16",
+3,
+"ipsec",
+"What does ADVPN do?",
+[
+"Lets spokes build direct shortcut tunnels to each other, negotiated with the help of the hub",
+"Replaces the hub",
+"Disables IPsec",
+"Adds a second phase 1"
+],
+[
+0
+],
+"On the hub you enable the auto discovery sender, which sends a shortcut offer to the spoke.",
+"FG p.312"
+],
+[
+"g11-17",
+3,
+"ipsec",
+"When would you disable 'Add route' in the advanced phase 1 settings?",
+[
+"When you run a dynamic routing protocol over IPsec and do not want automatic static routes",
+"When using NAT",
+"When using IKEv2",
+"When using DPD"
+],
+[
+0
+],
+"By default FortiGate adds a static route automatically for the tunnel.",
+"FG p.312"
+],
+[
+"g11-18",
+2,
+"ipsec",
+"What can forward error correction (FEC) do on a tunnel, and what is the cost?",
+[
+"Reduce retransmissions on noisy links, at the expense of more bandwidth",
+"Speed up IKE",
+"Encrypt the PSK",
+"Reduce CPU only"
+],
+[
+0
+],
+"It is only supported when IPsec hardware offloading is disabled.",
+"FG p.312"
+],
+[
+"g11-19",
+3,
+"ipsec",
+"Phase 1 on both sides must agree on which settings, at minimum?",
+[
+"IKE version, encryption and authentication proposals, DH group and the authentication credentials",
+"Only the tunnel name",
+"Only the interface IP",
+"Only the VDOM"
+],
+[
+0
+],
+"At least one matching combination of encryption and authentication must exist in the proposals.",
+"FG p.320"
+],
+[
+"g11-20",
+3,
+"ipsec",
+"The tunnel never comes up. A packet capture shows IKE packets on UDP 500 leaving but nothing coming back. What is the most useful next step?",
+[
+"Check the peer, the routes and any firewall in between allow UDP 500 and 4500, then run IKE debug on both ends",
+"Change the DPD mode",
+"Add a VIP",
+"Reboot the HA cluster"
+],
+[
+0
+],
+"Check reachability first, then use the IKE debug (diagnose debug application ike -1 with a filter) to see where the negotiation stops.",
+"FG p.296"
+],
+[
+"g11-21",
+2,
+"ipsec",
+"Which command gives a brief summary of all IPsec tunnels and their status?",
+[
+"get vpn ipsec tunnel summary",
+"get router info ospf",
+"diagnose sys session list",
+"show vpn all"
+],
+[
+0
+],
+"For more detail use diagnose vpn tunnel list.",
+"FG p.337"
+],
+[
+"g11-22",
+3,
+"ipsec",
+"You can set a custom IKE port. Which statement is correct?",
+[
+"The same custom setting applies to both IKE and IKE NAT-T, and the peers must agree or the tunnel setup fails",
+"IKE and NAT-T always use 500",
+"Only NAT-T can be changed",
+"It cannot be changed"
+],
+[
+0
+],
+"The default ports are UDP 500 and UDP 4500.",
+"FG p.296"
+],
+[
+"g12-01",
+1,
+"sdwan",
+"What are SD-WAN members?",
+[
+"Existing physical or logical interfaces selected to be part of SD-WAN",
+"Remote FortiGates",
+"VLAN IDs",
+"Firewall policies"
+],
+[
+0
+],
+"Members are also known as links. FortiGate then steers traffic across them.",
+"FG p.351"
+],
+[
+"g12-02",
+2,
+"sdwan",
+"Why use SD-WAN zones?",
+[
+"To group members that need a similar set of firewall policies, avoiding duplicate policies",
+"To speed up NAT",
+"To store logs",
+"To separate VDOMs"
+],
+[
+0
+],
+"Usually underlays and overlays are grouped separately.",
+"FG p.353"
+],
+[
+"g12-03",
+2,
+"sdwan",
+"Can you use an individual member of an SD-WAN zone as an interface in a firewall policy?",
+[
+"No, you must use the zone",
+"Yes, always",
+"Only for IPv6",
+"Only for the first member"
+],
+[
+0
+],
+"Firewall policies reference the SD-WAN zones, so one policy covers all members.",
+"FG p.359"
+],
+[
+"g12-04",
+2,
+"sdwan",
+"What is the implicit SD-WAN rule?",
+[
+"The rule used when no user-defined rule matches; traffic is routed by the regular routing process",
+"The first user rule",
+"A rule that drops traffic",
+"A rule for IPv6 only"
+],
+[
+0
+],
+"By default the implicit rule load balances traffic across the members.",
+"FG p.349"
+],
+[
+"g12-05",
+2,
+"sdwan",
+"What is the SD-WAN performance SLA used for?",
+[
+"To monitor member health and the performance criteria such as latency, jitter and packet loss",
+"To assign IP addresses",
+"To encrypt traffic",
+"To change routes in BGP"
+],
+[
+0
+],
+"It can use probes or passive measurement. SLA targets are used by some rule strategies.",
+"FG p.354"
+],
+[
+"g12-06",
+3,
+"sdwan",
+"What are the three link monitoring detection modes?",
+[
+"Active, Passive and Prefer Passive",
+"On Demand, On Idle and Disabled",
+"Local, remote and cloud",
+"Fast, normal and slow"
+],
+[
+0
+],
+"Active sends probes. Passive measures traffic on selected policies. Prefer Passive uses passive and only probes if there is no traffic.",
+"FG p.355"
+],
+[
+"g12-07",
+3,
+"sdwan",
+"How many servers can you specify as beacons in a health check, and why?",
+[
+"Up to two, to guard against the server being at fault rather than the link",
+"Up to ten",
+"One only",
+"None"
+],
+[
+0
+],
+"If one server fails but the other responds, the link is not blamed.",
+"FG p.355"
+],
+[
+"g12-08",
+2,
+"sdwan",
+"Which are the three SD-WAN rule strategies?",
+[
+"Manual, Best Quality and Lowest Cost (SLA)",
+"Primary, backup and load",
+"Active, passive and standby",
+"Fast, cheap and good"
+],
+[
+0
+],
+"Manual follows the configuration order and ignores member metrics. The others consider member metrics.",
+"FG p.356"
+],
+[
+"g12-09",
+3,
+"sdwan",
+"Lowest Cost (SLA) strategy: several members meet the SLA target. How does FortiGate choose?",
+[
+"By member cost, then by configuration order as tiebreakers",
+"By lowest latency",
+"Randomly",
+"By interface name"
+],
+[
+0
+],
+"The preferred member must also be alive and have a valid route to the destination.",
+"FG p.356"
+],
+[
+"g12-10",
+3,
+"sdwan",
+"For all SD-WAN strategies, what must be true of a preferred member by default?",
+[
+"It has a valid route to the destination",
+"It has the lowest latency",
+"It is the first interface",
+"It is in the root VDOM"
+],
+[
+0
+],
+"If it has no valid route FortiGate checks the next member in the list.",
+"FG p.356"
+],
+[
+"g12-11",
+2,
+"sdwan",
+"Which SD-WAN rule strategy ignores member performance metrics?",
+[
+"Manual",
+"Best Quality",
+"Lowest Cost (SLA)",
+"All of them"
+],
+[
+0
+],
+"Manual prefers members by configuration order only.",
+"FG p.356"
+],
+[
+"g12-12",
+3,
+"sdwan",
+"You look at a session's details and no SD-WAN rule fields appear. What does that mean?",
+[
+"The session matched the implicit rule and was handled by normal routing",
+"The session is encrypted",
+"The member is down",
+"SD-WAN is disabled"
+],
+[
+0
+],
+"Sessions steered by a user rule show the rule ID in use.",
+"FG p.368"
+],
+[
+"g12-13",
+3,
+"sdwan",
+"Policy route and SD-WAN: which command correlates SD-WAN rule IDs with the debug flow output?",
+[
+"diagnose firewall proute list",
+"get router info sdwan",
+"diagnose sys ha status",
+"get system session"
+],
+[
+0
+],
+"The ID in the proute output matches the ID displayed in the debug flow when a packet matches a rule.",
+"FG p.367"
+],
+[
+"g12-14",
+2,
+"sdwan",
+"Which type of members is typically grouped as an SD-WAN 'overlay'?",
+[
+"IPsec tunnels",
+"LAN ports",
+"The HA heartbeat",
+"Loopback only"
+],
+[
+0
+],
+"Underlays are the physical ISP links. Overlays are the VPN tunnels over them.",
+"FG p.353"
+],
+[
+"g12-15",
+2,
+"sdwan",
+"A performance SLA with Passive mode needs which setting on the firewall policy?",
+[
+"passive-wan-health-measurement enabled on the policies whose traffic is measured",
+"A VIP",
+"A DoS policy",
+"Trusted hosts"
+],
+[
+0
+],
+"FortiGate uses session information from traffic on those selected policies.",
+"FG p.355"
+],
+[
+"g13-01",
+1,
+"fabric",
+"Which FortiGate is the main component of the Security Fabric, usually at the network edge?",
+[
+"The root FortiGate",
+"A downstream FortiGate",
+"Any FortiGate",
+"FortiManager"
+],
+[
+0
+],
+"A FortiGate operating in NAT mode can have the role of root or downstream.",
+"FG p.386"
+],
+[
+"g13-02",
+2,
+"fabric",
+"When setting up a new Security Fabric, what must you enable on the root FortiGate first?",
+[
+"Security Fabric Connection on the interfaces facing downstream FortiGates",
+"HA",
+"IPsec",
+"SD-WAN"
+],
+[
+0
+],
+"Then you enable the Security Fabric settings and set the root.",
+"FG p.388"
+],
+[
+"g13-03",
+2,
+"fabric",
+"In which direction are objects such as addresses, services and schedules synchronised in the Security Fabric?",
+[
+"From the root FortiGate to the downstream FortiGates",
+"From downstream to root",
+"Both ways",
+"Not at all"
+],
+[
+0
+],
+"The synchronisation is enabled by default.",
+"FG p.390"
+],
+[
+"g13-04",
+3,
+"fabric",
+"A downstream FortiGate should not take part in object synchronisation. What do you set on it?",
+[
+"configuration-sync local",
+"fabric-object-unification local",
+"HA override",
+"trusted-host"
+],
+[
+0
+],
+"fabric-object-unification (set to local) is available only on the root and stops global objects being synchronised to downstream devices.",
+"FG p.390"
+],
+[
+"g13-05",
+2,
+"fabric",
+"What does an automation stitch do?",
+[
+"Pairs a trigger with one or more actions",
+"Joins two VDOMs",
+"Merges two HA clusters",
+"Compresses logs"
+],
+[
+0
+],
+"Stitches can be set up for any device in the Security Fabric, but the Fabric is not required to use them.",
+"FG p.396"
+],
+[
+"g13-06",
+2,
+"fabric",
+"Security rating needs which of the following?",
+[
+"A security rating licence",
+"An HA cluster",
+"FortiManager",
+"A VDOM"
+],
+[
+0
+],
+"The service checks best practices such as passwords and gives recommendations.",
+"FG p.400"
+],
+[
+"g13-07",
+2,
+"fabric",
+"What is the Security Fabric Connection (FortiTelemetry) protocol used for?",
+[
+"Managing FortiClient and the Security Fabric, not administrative access",
+"Backups",
+"SSL VPN",
+"Routing"
+],
+[
+0
+],
+"CAPWAP is for FortiAP, FortiSwitch and FortiExtender managed by FortiGate.",
+"FG p.19"
+],
+[
+"g13-08",
+3,
+"fabric",
+"Which statement about the FMG-Access protocol is correct?",
+[
+"It is used by FortiManager to manage the FortiGate over FGFM",
+"It manages FortiAPs",
+"It is for SSL VPN",
+"It enables SNMP"
+],
+[
+0
+],
+"It is an interface setting like HTTPS or SSH, with the FortiGate as destination.",
+"FG p.19"
+],
+[
+"g14-01",
+1,
+"ha",
+"How does the cluster elect a primary when HA override is disabled (the default)?",
+[
+"Monitored interfaces up, then HA uptime (by at least 5 minutes), then priority, then highest serial number",
+"Priority first, then uptime",
+"Serial number first",
+"Random"
+],
+[
+0
+],
+"The election stops at the first criterion that selects a primary.",
+"FG p.414"
+],
+[
+"g14-02",
+2,
+"ha",
+"With override disabled, the primary has the highest priority but a secondary has the highest HA uptime by more than five minutes. Which becomes primary after an election?",
+[
+"The one with the higher HA uptime",
+"The one with the highest priority",
+"The one with the lowest serial",
+"Neither"
+],
+[
+0
+],
+"With override disabled HA uptime has precedence over priority.",
+"FG p.414"
+],
+[
+"g14-03",
+3,
+"ha",
+"How can you manually force a failover to a secondary when override is disabled?",
+[
+"Reset the HA uptime of the primary with diagnose sys ha reset-uptime",
+"Change the hostname",
+"Reboot FortiManager",
+"Disable the heartbeat on the secondary"
+],
+[
+0
+],
+"The command resets the HA uptime to 0, not the system uptime. A failed monitored interface or a reboot also resets it.",
+"FG p.414"
+],
+[
+"g14-04",
+2,
+"ha",
+"Which HA operation modes exist?",
+[
+"Active-passive and active-active",
+"Primary-primary",
+"Standalone and cluster",
+"Hot and cold"
+],
+[
+0
+],
+"In active-active the primary can distribute supported sessions to secondaries.",
+"FG p.410"
+],
+[
+"g14-05",
+2,
+"ha",
+"What must match on every HA member?",
+[
+"Group ID, group name, password and heartbeat interface settings",
+"Hostname",
+"Device priority",
+"Interface IPs"
+],
+[
+0
+],
+"Try to put heartbeat interfaces in the same broadcast domain, or connect two-member clusters directly.",
+"FG p.413"
+],
+[
+"g14-06",
+3,
+"ha",
+"Which settings are NOT synchronised between HA members?",
+[
+"HA override, device priority, host name and the reserved management interface settings",
+"Firewall policies",
+"Routes",
+"Objects"
+],
+[
+0
+],
+"Licences (except FortiToken), cache and GUI dashboard widgets are also not synchronised.",
+"FG p.423"
+],
+[
+"g14-07",
+2,
+"ha",
+"What does session synchronisation do by default?",
+[
+"Synchronises TCP firewall sessions that are not subject to proxy-based inspection",
+"Syncs all sessions",
+"Syncs UDP only",
+"Syncs nothing"
+],
+[
+0
+],
+"Without it, applications must restart their connections after a failover.",
+"FG p.424"
+],
+[
+"g14-08",
+3,
+"ha",
+"After an HA failover, what happens to IPsec and SSL VPN?",
+[
+"IPsec SAs are synchronised so tunnels continue (sessions need session sync); SSL VPN users must reconnect",
+"Both continue seamlessly",
+"Both must be rebuilt",
+"Neither is affected"
+],
+[
+0
+],
+"You must also enable session synchronisation for the new primary to resume IPsec sessions.",
+"FG p.425"
+],
+[
+"g14-09",
+2,
+"ha",
+"What are the two most common types of failover?",
+[
+"Device failover and link failover",
+"Memory failover and disk failover",
+"Power and fan",
+"DNS and DHCP"
+],
+[
+0
+],
+"Device failover happens when secondaries stop receiving hello packets. Link failover is a monitored interface going down.",
+"FG p.426"
+],
+[
+"g14-10",
+3,
+"ha",
+"In HA, why does the cluster use virtual MAC addresses?",
+[
+"So that after a failover the new primary uses the same MACs and traffic is forwarded correctly; it sends gratuitous ARP",
+"To hide the serial number",
+"To speed up NAT",
+"To encrypt the heartbeat"
+],
+[
+0
+],
+"The HA group ID and interface index feed into the virtual MAC. A reserved management interface keeps its own MAC.",
+"FG p.430"
+],
+[
+"g14-11",
+3,
+"ha",
+"Memory-based failover: thresholds 70% for 30 seconds. After a memory failover, how long must the same member wait before another memory-based failover?",
+[
+"At least 20 minutes",
+"30 seconds",
+"5 minutes",
+"1 hour"
+],
+[
+0
+],
+"During the election a secondary becomes primary only if its memory usage is lower than the threshold.",
+"FG p.429"
+],
+[
+"g14-12",
+2,
+"ha",
+"How are heartbeat IP addresses assigned?",
+[
+"Automatically by FGCP from the serial number; 169.254.0.1 goes to the highest serial number",
+"Manually in the GUI",
+"From DHCP",
+"From the primary's LAN subnet"
+],
+[
+0
+],
+"169.254.0.2 goes to the next device.",
+"FG p.418"
+],
+[
+"g14-13",
+2,
+"ha",
+"In a cluster that is in sync, where can you make configuration changes?",
+[
+"On any member, but making them on the primary is recommended",
+"Only on the primary",
+"Only on a secondary",
+"Only through FortiManager"
+],
+[
+0
+],
+"Recommended on the primary to avoid losing changes if there are synchronisation problems.",
+"FG p.417"
+],
+[
+"g14-14",
+3,
+"ha",
+"A new FortiGate joins a cluster and its configuration checksum does not match the primary's. What happens?",
+[
+"The primary uploads its complete configuration to the new secondary",
+"The secondary uploads to the primary",
+"Both reboot",
+"Nothing"
+],
+[
+0
+],
+"After that, HA uses incremental synchronisations.",
+"FG p.420"
+],
+[
+"g15-01",
+1,
+"debug",
+"What are the four steps of the debug flow?",
+[
+"Define a filter, enable debug output, start the trace, stop the trace",
+"Reboot, filter, trace, stop",
+"Enable HA, filter, trace, log",
+"Capture, replay, save, delete"
+],
+[
+0
+],
+"The debug flow shows step by step how the CPU handles each packet.",
+"FG p.451"
+],
+[
+"g15-02",
+2,
+"debug",
+"What does the debug flow output tell you for the first packet (SYN) of a session?",
+[
+"The arrival interface and addresses, the session creation, the route and next hop, the policy ID that matched and how SNAT is applied",
+"Only the policy name",
+"Only the MAC address",
+"Only the routing protocol"
+],
+[
+0
+],
+"It is the best tool to see why traffic is dropped or which policy allows it.",
+"FG p.452"
+],
+[
+"g15-03",
+2,
+"debug",
+"Which command shows details of a session?",
+[
+"diagnose sys session list",
+"get router info routing-table",
+"diagnose debug rating",
+"get system arp"
+],
+[
+0
+],
+"Use diagnose sys session filter to select the sessions first.",
+"FG p.368"
+],
+[
+"g15-04",
+2,
+"debug",
+"In `diagnose sniffer packet any 'host 8.8.8.8' 4 0 l`, what does verbosity level 4 print?",
+[
+"Packet headers with the interface name",
+"Only counts",
+"Full packet data in hex",
+"Nothing"
+],
+[
+0
+],
+"The last items set the packet count (0 = unlimited) and the timestamp format.",
+""
+],
+[
+"g15-05",
+3,
+"debug",
+"The debug flow for a dropped packet ends with 'Denied by forward policy check (policy 0)'. What does policy 0 mean?",
+[
+"The traffic matched no firewall policy and was dropped by the implicit deny",
+"The traffic matched policy ID 0 with a deny action",
+"The route is missing",
+"The VPN is down"
+],
+[
+0
+],
+"Policy 0 is the implicit deny policy. Check the policy order and the interfaces, addresses and service in your policies.",
+"FG p.33"
+],
+[
+"g15-06",
+3,
+"debug",
+"Traffic enters a FortiGate but the debug flow shows 'reverse path check fail, drop'. Which fix is most likely?",
+[
+"Fix the routing so the source subnet is reachable out the arrival interface, or adjust the RPF check",
+"Edit the firewall policy",
+"Change DNS",
+"Reboot"
+],
+[
+0
+],
+"RPF drops packets when there is no return path to the source on the arrival interface.",
+"FG p.86"
+],
+[
+"g15-07",
+2,
+"debug",
+"The tunnel is up but traffic does not pass. Which tool does the guide suggest to see if a peer drops or misroutes packets?",
+[
+"The debug flow",
+"The routing monitor only",
+"A reboot",
+"A new certificate"
+],
+[
+0
+],
+"One of the peers may be dropping packets or routing traffic incorrectly.",
+"FG p.339"
+],
+[
+"g15-08",
+2,
+"debug",
+"Which output field does the policy route list ID match?",
+[
+"The ID in the debug flow when a packet matches a rule",
+"The session ID",
+"The VPN name",
+"The HA ID"
+],
+[
+0
+],
+"Run diagnose firewall proute list to see the rules and the outgoing interface list.",
+"FG p.367"
+],
+[
+"g15-09",
+2,
+"debug",
+"Which command checks the connection to FortiGuard servers for category-based web filtering?",
+[
+"diagnose debug rating",
+"get system status",
+"execute ping",
+"diagnose sniffer"
+],
+[
+0
+],
+"It lists the servers with weight, RTT, flags, requests and losses.",
+"FG p.231"
+],
+[
+"g15-10",
+3,
+"debug",
+"Which TWO diagnostic steps help when an SSL VPN user cannot connect?",
+[
+"Run the SSL VPN debug commands after diagnose debug enable",
+"Check the SSL VPN debug logs on FortiClient",
+"Reset the HA uptime",
+"Delete the CA"
+],
+[
+0,
+1
+],
+"Both the FortiGate and the client side give clues.",
+"FG p.290"
+],
+[
+"g15-11",
+2,
+"debug",
+"The debug flow shows traffic leaving through an unexpected egress interface. What do you check first?",
+[
+"The routing table, and the policy routes, for the destination",
+"The DNS server",
+"The screensaver timeout",
+"The VLAN priority"
+],
+[
+0
+],
+"Routing happens before policy evaluation, and policy routes take precedence over the regular routing table.",
+"FG p.85"
+],
+[
+"g15-12",
+3,
+"debug",
+"In the GUI routing monitor you run a lookup and it matches a policy route. What does the GUI do?",
+[
+"It redirects you to the policy route page and highlights the matching policy route",
+"It deletes the route",
+"It reboots the FortiGate",
+"It shows nothing"
+],
+[
+0
+],
+"The lookup considers both routing table and policy table entries.",
+"FG p.85"
+]
+]

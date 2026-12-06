@@ -1,5 +1,5 @@
 // FMG Quiz service worker: network-first so new question sets arrive, cached copy when offline.
-const CACHE = "fmg-quiz-v1";
+const CACHE = "fmg-quiz-v2";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./questions/bank.json", "./sets/index.json",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"];
 

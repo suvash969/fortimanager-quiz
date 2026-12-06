@@ -21,6 +21,7 @@ ap.add_argument("--note", default="")
 ap.add_argument("--n", type=int, default=60)
 ap.add_argument("--mix", default="1:20,2:50,3:30", help="difficulty:percent, e.g. 1:20,2:50,3:30")
 ap.add_argument("--chapters", default="")
+ap.add_argument("--subject", choices=["fmg","fg"], help="limit to FortiManager (fmg) or FortiGate (fg) chapters")
 ap.add_argument("--tags", default="", help="tags to favour")
 ap.add_argument("--prefer", default="", help="ids that must be in the set (e.g. questions answered wrongly)")
 ap.add_argument("--repeat", action="store_true")
@@ -38,7 +39,7 @@ prefer = [i for i in a.prefer.split(",") if i]
 for i in prefer:
     if i not in byid: sys.exit(f"unknown id {i}")
 
-pool = [b for b in bank if (not chap or b["c"] in chap) and (a.repeat or b["id"] not in used) and b["id"] not in prefer]
+pool = [b for b in bank if (not a.subject or (b["c"].startswith("g") == (a.subject == "fg"))) and (not chap or b["c"] in chap) and (a.repeat or b["id"] not in used) and b["id"] not in prefer]
 rnd.shuffle(pool)
 pool.sort(key=lambda b: 0 if b["tag"] in tags else 1)  # stable: favoured tags first
 
