@@ -1,4 +1,4 @@
-# FortiManager Daily Quiz
+# Fortinet Quiz
 
 A phone/desktop quiz (installable web app) for the FortiManager 7.6 Administrator course and the FortiGate 7.4 Administrator course.
 About 30 minutes a day, every answer explained, and a results code that tunes the next day's questions.

@@ -1,7 +1,7 @@
 {
-  "name": "FortiManager Daily Quiz",
-  "short_name": "FMG Quiz",
-  "description": "A 30-minute daily FortiManager 7.6 quiz with explanations and adaptive question sets.",
+  "name": "Fortinet Quiz",
+  "short_name": "Fortinet Quiz",
+  "description": "A 30-minute daily Fortinet quiz (FortiGate and FortiManager) with explanations and adaptive question sets.",
   "id": "./",
   "start_url": "./?source=pwa",
   "scope": "./",
