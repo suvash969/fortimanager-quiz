@@ -1,0 +1,553 @@
+[
+ [
+  "01-01",
+  1,
+  "basics",
+  "What is the factory default IP address of FortiManager port1?",
+  [
+   "192.168.1.99/24",
+   "192.168.0.1/24",
+   "10.0.0.1/24",
+   "192.168.1.1/24"
+  ],
+  [
+   0
+  ],
+  "Port1 is the management port at 192.168.1.99/24.",
+  "p.19"
+ ],
+ [
+  "01-02",
+  1,
+  "basics",
+  "What are the factory default FortiManager login details?",
+  [
+   "admin with a blank password (you must set one)",
+   "admin / fortinet",
+   "root / admin",
+   "No default account"
+  ],
+  [
+   0
+  ],
+  "Username admin, blank password. You are prompted to set a new one.",
+  "p.19"
+ ],
+ [
+  "01-03",
+  1,
+  "basics",
+  "Which protocols are enabled for admin access on port1 by default?",
+  [
+   "HTTPS and SSH",
+   "HTTP and Telnet",
+   "HTTPS only",
+   "SSH only"
+  ],
+  [
+   0
+  ],
+  "HTTPS and SSH are enabled for management on port1.",
+  "p.19"
+ ],
+ [
+  "01-04",
+  1,
+  "ports",
+  "Which TCP port does FortiManager use for FGFM to a FortiGate over IPv4?",
+  [
+   "TCP 541",
+   "TCP 514",
+   "TCP 8900",
+   "TCP 22"
+  ],
+  [
+   0
+  ],
+  "FGFM uses TCP 541 (IPv4) and TCP 542 (IPv6).",
+  "p.17"
+ ],
+ [
+  "01-05",
+  2,
+  "ports",
+  "Which port does FortiManager use for FGFM over IPv6?",
+  [
+   "TCP 542",
+   "TCP 541",
+   "TCP 541 and 542 both",
+   "UDP 541"
+  ],
+  [
+   0
+  ],
+  "TCP 542 for IPv6.",
+  "p.17"
+ ],
+ [
+  "01-06",
+  2,
+  "ports",
+  "Which port carries FortiManager AV and IPS push updates?",
+  [
+   "UDP 9443",
+   "TCP 9443",
+   "UDP 53",
+   "TCP 8800"
+  ],
+  [
+   0
+  ],
+  "UDP 9443, an outgoing port.",
+  "p.17"
+ ],
+ [
+  "01-07",
+  2,
+  "ports",
+  "Which ports are used for web filter and email filter queries from FortiGates and FortiClient to a local FDS?",
+  [
+   "TCP 8900 and TCP 443",
+   "TCP 8800 and UDP 53",
+   "UDP 8889 only",
+   "TCP 541 and TCP 542"
+  ],
+  [
+   0
+  ],
+  "TCP 8900 and TCP 443. TCP 8800 and 443 are for registration and licence validation.",
+  "p.17"
+ ],
+ [
+  "01-08",
+  1,
+  "ports",
+  "Which are the default standard management ports on FortiManager? (Choose 3)",
+  [
+   "HTTP 80",
+   "HTTPS 443",
+   "SSH 22",
+   "Telnet 23",
+   "RDP 3389"
+  ],
+  [
+   0,
+   1,
+   2
+  ],
+  "HTTP 80, HTTPS 443, SSH 22.",
+  "p.17"
+ ],
+ [
+  "01-09",
+  1,
+  "design",
+  "Where should FortiManager be deployed?",
+  [
+   "In a protected private network, behind a firewall",
+   "Directly on the internet",
+   "In the DMZ with all ports open",
+   "Only at the branch"
+  ],
+  [
+   0
+  ],
+  "Open only the necessary ports on the firewall.",
+  "p.16"
+ ],
+ [
+  "01-10",
+  2,
+  "design",
+  "Remote FortiGates must reach a FortiManager behind your perimeter firewall. What do you configure on the firewall?",
+  [
+   "A virtual IP for FortiManager with only the needed ports allowed",
+   "Disable the firewall",
+   "A static route only",
+   "NAT on the FortiManager itself"
+  ],
+  [
+   0
+  ],
+  "Create a VIP and allow only relevant ports.",
+  "p.16"
+ ],
+ [
+  "01-11",
+  2,
+  "security",
+  "What is the range for the FortiManager minimum password length, and the default?",
+  [
+   "8 to 32, default 8",
+   "6 to 16, default 6",
+   "12 to 64, default 12",
+   "1 to 8, default 1"
+  ],
+  [
+   0
+  ],
+  "Min length 8 to 32 and defaults to 8.",
+  "p.18"
+ ],
+ [
+  "01-12",
+  1,
+  "security",
+  "Which management methods does Fortinet recommend?",
+  [
+   "HTTPS for the GUI and SSH for the CLI",
+   "HTTP and Telnet",
+   "HTTP and SSH",
+   "SNMP only"
+  ],
+  [
+   0
+  ],
+  "Use secure protocols, even on a private network.",
+  "p.18"
+ ],
+ [
+  "01-13",
+  2,
+  "wizard",
+  "Which Setup wizard step must you complete before you can access FortiManager?",
+  [
+   "Register and enable SSO with FortiCare",
+   "Upgrade the firmware",
+   "Change the hostname",
+   "Create an ADOM"
+  ],
+  [
+   0
+  ],
+  "In a closed network you upload an entitlement file instead.",
+  "p.20"
+ ],
+ [
+  "01-14",
+  2,
+  "wizard",
+  "Which are the actions in the FortiManager Setup wizard? (Choose 3)",
+  [
+   "Register and enable SSO with FortiCare",
+   "Set a hostname",
+   "Change the password",
+   "Create a policy package",
+   "Add a managed FortiGate"
+  ],
+  [
+   0,
+   1,
+   2
+  ],
+  "The wizard also offers a firmware upgrade.",
+  "p.20"
+ ],
+ [
+  "01-15",
+  2,
+  "network",
+  "Where do you configure interface IP, admin protocols and service access?",
+  [
+   "System Settings > Network",
+   "Device Manager",
+   "Policy & Objects",
+   "FortiGuard"
+  ],
+  [
+   0
+  ],
+  "The Network page covers interface, admin access, DNS and gateway.",
+  "p.21"
+ ],
+ [
+  "01-16",
+  2,
+  "network",
+  "On which interface is FortiGuard service access enabled by default?",
+  [
+   "port1 only",
+   "All interfaces",
+   "None",
+   "The HA interface"
+  ],
+  [
+   0
+  ],
+  "Enabled on port1, disabled on other ports.",
+  "p.21"
+ ],
+ [
+  "01-17",
+  1,
+  "adom",
+  "Are ADOMs enabled by default?",
+  [
+   "No, a Super_User must enable them",
+   "Yes",
+   "Only on VM",
+   "Only in HA"
+  ],
+  [
+   0
+  ],
+  "They can be enabled or disabled only by a Super_User.",
+  "p.22"
+ ],
+ [
+  "01-18",
+  2,
+  "adom",
+  "Which CLI enables ADOMs?",
+  [
+   "config system global, set adom-status enable",
+   "config system admin, set adom enable",
+   "execute adom enable",
+   "config dvm adom, set status on"
+  ],
+  [
+   0
+  ],
+  "Under config system global.",
+  "p.22"
+ ],
+ [
+  "01-19",
+  1,
+  "adom",
+  "What happens when you change the ADOM mode in the GUI?",
+  [
+   "You are logged out and the GUI reinitialises",
+   "Nothing",
+   "The unit reboots",
+   "All devices are deleted"
+  ],
+  [
+   0
+  ],
+  "Log in again and choose an ADOM.",
+  "p.22"
+ ],
+ [
+  "01-20",
+  2,
+  "adom",
+  "Which FortiManager does NOT support ADOMs?",
+  [
+   "FortiManager Cloud",
+   "FortiManager VM",
+   "Hardware FortiManager",
+   "FortiManager in HA"
+  ],
+  [
+   0
+  ],
+  "Limitation of FortiManager Cloud.",
+  "p.22"
+ ],
+ [
+  "01-21",
+  2,
+  "adom",
+  "You create an ADOM to hold FortiGates. Which ADOM type do you select, and what is the exception to matching the device type?",
+  [
+   "FortiGate; the Fabric type can hold several device types",
+   "Fabric only; FortiGate type is not allowed",
+   "FortiGate; there is no exception",
+   "Any type; it does not matter"
+  ],
+  [
+   0
+  ],
+  "The type must match, except Fabric.",
+  "p.23"
+ ],
+ [
+  "01-22",
+  2,
+  "adom",
+  "Which Central Management options are selected by default in a new ADOM?",
+  [
+   "FortiAP and FortiSwitch",
+   "VPN only",
+   "VPN and FortiAP",
+   "None"
+  ],
+  [
+   0
+  ],
+  "VPN is optional and you can add it.",
+  "p.23"
+ ],
+ [
+  "01-23",
+  2,
+  "faz",
+  "You have a high volume of logs. What is the recommended solution?",
+  [
+   "Add and manage a FortiAnalyzer from FortiManager",
+   "Enable FortiAnalyzer features on FortiManager",
+   "Disable logging",
+   "Use HA"
+  ],
+  [
+   0
+  ],
+  "Logs are stored on FortiAnalyzer, not FortiManager.",
+  "p.11"
+ ],
+ [
+  "01-24",
+  3,
+  "faz",
+  "What do you lose once FortiAnalyzer features are enabled on FortiManager? (Choose 2)",
+  [
+   "Adding a FortiAnalyzer to FortiManager",
+   "FortiManager HA",
+   "ADOM support",
+   "FGFM"
+  ],
+  [
+   0,
+   1
+  ],
+  "You cannot add a FortiAnalyzer and cannot enable HA.",
+  "p.12"
+ ],
+ [
+  "01-25",
+  3,
+  "faz",
+  "What is the log rate limit of FortiManager with FortiAnalyzer features enabled?",
+  [
+   "About 150 logs per second",
+   "About 15000 logs per second",
+   "Unlimited",
+   "500 logs per hour"
+  ],
+  [
+   0
+  ],
+  "Licensing is not stackable either.",
+  "p.12"
+ ],
+ [
+  "01-26",
+  3,
+  "faz",
+  "Which feature cannot be used while FortiManager manages a FortiAnalyzer?",
+  [
+   "Advanced ADOM mode",
+   "Normal ADOM mode",
+   "Scripting",
+   "FGFM"
+  ],
+  [
+   0
+  ],
+  "Advanced ADOM mode is blocked.",
+  "p.11"
+ ],
+ [
+  "01-27",
+  2,
+  "usecase",
+  "Which model suits many sites with common policies, phone-home provisioning and shared objects?",
+  [
+   "Retail or large enterprise",
+   "MSSP",
+   "Closed network",
+   "Standalone"
+  ],
+  [
+   0
+  ],
+  "Often one ADOM with many devices and one policy package.",
+  "p.27"
+ ],
+ [
+  "01-28",
+  2,
+  "usecase",
+  "In an MSSP, how are customers usually separated?",
+  [
+   "Dedicated ADOM(s) per customer",
+   "A dedicated FortiManager each",
+   "One policy package",
+   "One VDOM for all"
+  ],
+  [
+   0
+  ],
+  "ADOMs can separate customers; they usually share few objects.",
+  "p.28"
+ ],
+ [
+  "01-29",
+  2,
+  "closed",
+  "In a closed network cascade mode, how do other FortiManagers get packages?",
+  [
+   "Directly from the FortiManager connected to the internet",
+   "By manual import",
+   "From FortiGuard",
+   "They cannot"
+  ],
+  [
+   0
+  ],
+  "In cascade mode they download from the main FortiManager.",
+  "p.30"
+ ],
+ [
+  "01-30",
+  2,
+  "closed",
+  "In air gap mode, how do the other FortiManagers get packages?",
+  [
+   "Exported from the internet-connected one and imported",
+   "Downloaded directly",
+   "From FortiGuard",
+   "From FortiGates"
+  ],
+  [
+   0
+  ],
+  "There is no connection, so export and import.",
+  "p.30"
+ ],
+ [
+  "01-31",
+  2,
+  "basics",
+  "What is the main benefit of FortiManager as a local FDN?",
+  [
+   "Less network delay and internet bandwidth use",
+   "Local active directory",
+   "More FortiGate licences",
+   "Faster GUI"
+  ],
+  [
+   0
+  ],
+  "It also helps closed networks.",
+  "p.13"
+ ],
+ [
+  "01-32",
+  1,
+  "basics",
+  "What does FGFM stand for in practice?",
+  [
+   "FortiGate-FortiManager communication protocol",
+   "FortiGuard feed manager",
+   "Fabric gateway",
+   "FortiGate firmware manager"
+  ],
+  [
+   0
+  ],
+  "The protocol FortiManager uses to manage FortiGates.",
+  "p.9"
+ ]
+]

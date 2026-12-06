@@ -140,6 +140,7 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--code);color:
   <div class="row" id="cSubj"></div>
   <input class="search" id="cSearch" type="search" placeholder="Search commands or what they do" aria-label="Search commands" autocomplete="off">
   <div class="row" id="cGroups"></div>
+  <div class="row" id="cTopics"></div>
   <p class="small muted" id="cNote"></p>
   <div id="cList"></div>
 </section>
@@ -154,7 +155,7 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--code);color:
 
 <script>
 "use strict";
-const CHAP = {"02":"Administration & ADOMs","03":"Device registration","04":"Device config & install","05":"Policies & objects","06":"Global ADOM & Fabric","07":"Troubleshooting","08":"HA & FortiGuard",
+const CHAP = {"01":"Intro & initial setup","02":"Administration & ADOMs","03":"Device registration","04":"Device config & install","05":"Policies & objects","06":"Global ADOM & Fabric","07":"Troubleshooting","08":"HA & FortiGuard",
  "g01":"System & network","g02":"Firewall policy & NAT","g03":"Routing","g04":"Firewall authentication","g05":"FSSO","g06":"Certificates & SSL inspection","g07":"Antivirus","g08":"Web filtering","g09":"IPS & application control","g10":"SSL VPN","g11":"IPsec VPN","g12":"SD-WAN","g13":"Security Fabric","g14":"High availability","g15":"Diagnostics & troubleshooting"};
 const chapName = (c) => c[0] === "g" ? "FortiGate ch " + c.slice(1) : "FortiManager ch " + c;
 const KEY = "fmgquiz.v1";
@@ -356,7 +357,7 @@ function renderStats(){
 /* ---------- commands tab ---------- */
 const CMD_FILES = {fortigate: "commands/fortigate.json", fortimanager: "commands/fortimanager.json"};
 const CMD_NAMES = {fortigate: "FortiGate", fortimanager: "FortiManager"};
-const cmdData = {}, cmdSel = {subj: state.cmdSubj || "fortigate", grp: "all", q: ""};
+const cmdData = {}, cmdSel = {subj: state.cmdSubj || "fortigate", grp: "all", top: "all", q: ""};
 document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => b.dataset.tab === "cmds" ? renderCmds() : renderHome());
 $("#toStats2").onclick = renderStats;
 $("#cSearch").oninput = (e) => { cmdSel.q = e.target.value.trim().toLowerCase(); drawCmds(); };
@@ -364,7 +365,7 @@ $("#cSearch").oninput = (e) => { cmdSel.q = e.target.value.trim().toLowerCase();
 async function renderCmds(){
   show("cmds");
   $("#cSubj").innerHTML = Object.keys(CMD_FILES).map(k => `<button class="chip" aria-pressed="${cmdSel.subj === k}" data-subj="${k}">${CMD_NAMES[k]}</button>`).join("");
-  document.querySelectorAll("[data-subj]").forEach(b => b.onclick = () => { cmdSel.subj = b.dataset.subj; cmdSel.grp = "all"; state.cmdSubj = cmdSel.subj; save(); renderCmds(); });
+  document.querySelectorAll("[data-subj]").forEach(b => b.onclick = () => { cmdSel.subj = b.dataset.subj; cmdSel.grp = "all"; cmdSel.top = "all"; state.cmdSubj = cmdSel.subj; save(); renderCmds(); });
   if (!cmdData[cmdSel.subj]) {
     $("#cList").innerHTML = "<p class='muted'>Loading…</p>";
     try { cmdData[cmdSel.subj] = await fetch(CMD_FILES[cmdSel.subj]).then(r => { if (!r.ok) throw 0; return r.json(); }); }
@@ -374,7 +375,10 @@ async function renderCmds(){
 }
 function drawCmds(){
   const d = cmdData[cmdSel.subj]; if (!d) return;
-  const hit = (c) => !cmdSel.q || c.c.toLowerCase().includes(cmdSel.q) || c.d.toLowerCase().includes(cmdSel.q);
+  const hit = (c) => (cmdSel.top === "all" || c.t === cmdSel.top) && (!cmdSel.q || c.c.toLowerCase().includes(cmdSel.q) || c.d.toLowerCase().includes(cmdSel.q) || (c.t || "").toLowerCase().includes(cmdSel.q));
+  const tops = d.topics || [];
+  $("#cTopics").innerHTML = tops.length ? ["all", ...tops].map(t => `<button class="chip" aria-pressed="${cmdSel.top === t}" data-top="${esc(t)}">${t === "all" ? "All topics" : esc(t)}</button>`).join("") : "";
+  document.querySelectorAll("[data-top]").forEach(b => b.onclick = () => { cmdSel.top = b.dataset.top; drawCmds(); });
   const total = d.groups.reduce((n, g) => n + g.cmds.length, 0);
   $("#cGroups").innerHTML = [["all", "All", total], ...d.groups.map(g => [g.id, g.id, g.cmds.length])].map(([id, n, k]) =>
     `<button class="chip" aria-pressed="${cmdSel.grp === id}" data-grp="${id}">${n} · ${k}</button>`).join("");
@@ -383,7 +387,7 @@ function drawCmds(){
   const out = d.groups.filter(g => cmdSel.grp === "all" || g.id === cmdSel.grp).map(g => {
     const list = g.cmds.filter(hit); if (!list.length) return "";
     return `<div class="ghead"><h2 style="margin:0">${esc(g.title)}</h2><span class="small muted">${list.length}</span></div>` + list.map(c =>
-      `<div class="card cmdcard"><button class="cmd" data-copy="${esc(c.c)}" aria-label="Copy command">${esc(c.c)}</button><p class="small">${esc(c.d)}${c.p ? ` <span class="muted">(book ${esc(c.p)})</span>` : ""}</p></div>`).join("");
+      `<div class="card cmdcard"><button class="cmd" data-copy="${esc(c.c)}" aria-label="Copy command">${esc(c.c)}</button><p class="small">${c.t ? `<span class="tag">${esc(c.t)}</span>` : ""}${esc(c.d)}${c.p ? ` <span class="muted">(book ${esc(c.p)})</span>` : ""}</p></div>`).join("");
   }).join("");
   $("#cList").innerHTML = out || "<p class='muted'>No commands match that search.</p>";
   document.querySelectorAll("[data-copy]").forEach(b => b.onclick = async () => {
