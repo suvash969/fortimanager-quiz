@@ -1,0 +1,32 @@
+# FortiManager Daily Quiz
+
+A phone/desktop quiz (installable web app) for the FortiManager 7.6 Administrator course.
+About 30 minutes a day, every answer explained, and a results code that tunes the next day's questions.
+
+## Use it
+1. Open the app URL in your browser. Install it: **Add to Home Screen** (iPhone Safari) or the **Install** button (Chrome/Edge).
+2. Tap **Start 30-minute session**. Pick an answer, tap **Check**, read the explanation, tap **Next**.
+   Tick **I'm guessing** when you are not sure (a lucky guess is still a weak spot).
+3. After a session tap **Copy new results** and paste the code into the chat. It starts with `FMGQ1:`.
+
+Progress is stored only on your device (browser storage).
+
+## How the question sets work
+- `questions/NN.json`: question packs (one per course chapter). `tools/build.py` checks them and writes `questions/bank.json`.
+- `sets/day-NN.json`: the daily sets, listed in `sets/index.json`.
+- `tools/make_set.py`: builds a set from the bank (difficulty mix, chapters, favoured topics, questions to repeat).
+- `tools/analyse.py`: reads a results code and shows accuracy by chapter, level and topic, the wrong answers, and the questions to repeat.
+
+```
+python tools/build.py
+python tools/make_set.py --id day-02 --title "Day 2" --n 60 --mix 1:15,2:55,3:30 --prefer 02-39,04-26
+python tools/analyse.py results.txt
+```
+
+After adding questions or sets, bump `CACHE` in `sw.js` and push to `main`.
+
+## Question format
+Each row is `[id, level 1-3, topic, question, options, correct option numbers, explanation, book page]`.
+More than one correct number means a "choose N" question. Options are shuffled when shown.
+
+*Questions are written in my own words as a study aid. They are not official Fortinet exam questions.*

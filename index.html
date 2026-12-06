@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FortiManager Daily Quiz</title>
+<meta name="description" content="A 30-minute daily FortiManager 7.6 quiz with explanations, and a results code that tunes tomorrow's questions.">
+<meta name="theme-color" content="#b3261e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FMG Quiz">
+<style>
+:root{
+  --bg:#f6f4f2; --card:#fff; --ink:#1f2933; --muted:#5b6770; --line:#e0dad5;
+  --red:#b3261e; --red-d:#8a1c16; --red-s:#fbe9e7; --btn:#b3261e; --btn-d:#8a1c16;
+  --ok:#1e7a3a; --ok-s:#e3f4e8; --bad:#b3261e; --bad-s:#fbe9e7; --gold:#9a6700; --gold-s:#fff3d1;
+  --sel:#1b5fa8; --sel-s:#e4effb; --code:#1e2530; --code-i:#e8edf2;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#14100f; --card:#1f1a19; --ink:#efe9e6; --muted:#a79d98; --line:#3a312f;
+  --red:#ef6a5f; --red-d:#c9473d; --red-s:#3a1f1c; --btn:#c2362c; --btn-d:#e8786d;
+  --ok:#5bcf82; --ok-s:#183324; --bad:#ef6a5f; --bad-s:#3a1f1c; --gold:#f0b94a; --gold-s:#3a2d12;
+  --sel:#6db0f0; --sel-s:#172a3f; --code:#0d0b0b; --code-i:#e4dedb; color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.5 system-ui,"Segoe UI",Roboto,sans-serif;padding:0 max(14px,env(safe-area-inset-left)) 40px max(14px,env(safe-area-inset-right));padding-top:env(safe-area-inset-top)}
+.wrap{max-width:640px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+h1{font-size:1.35rem;margin:0}
+h2{font-size:1.1rem;margin:22px 0 8px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0 6px}
+.muted{color:var(--muted)} .small{font-size:.85rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.btn{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:10px 16px;font-weight:700}
+.btn.primary{background:var(--btn);border-color:var(--btn-d);color:#fff}
+.btn.big{width:100%;padding:14px;font-size:1.05rem}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.link{border:none;background:none;color:var(--sel);padding:6px 4px;text-decoration:underline}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;font-size:.88rem;font-weight:600}
+.chip[aria-pressed=true]{background:var(--sel-s);border-color:var(--sel);color:var(--sel)}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;border-radius:6px;padding:1px 8px;background:var(--red-s);color:var(--red);margin-right:6px}
+.tag.d1{background:var(--ok-s);color:var(--ok)} .tag.d2{background:var(--gold-s);color:var(--gold)} .tag.d3{background:var(--bad-s);color:var(--bad)}
+.bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--ok)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+td,th{text-align:left;padding:5px 6px;border-bottom:1px solid var(--line)} td.n,th.n{text-align:right}
+code{font:.88em Consolas,"Courier New",monospace;background:var(--code);color:var(--code-i);padding:1px 5px;border-radius:4px}
+/* quiz */
+.qtop{position:sticky;top:env(safe-area-inset-top);background:var(--bg);padding:10px 0;z-index:3;border-bottom:1px solid var(--line)}
+.timer{font:700 1.2rem Consolas,monospace} .timer.low{color:var(--bad)}
+.qtext{font-size:1.05rem;font-weight:600;margin:10px 0 6px}
+.opt{display:flex;gap:10px;width:100%;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:10px;padding:11px 12px;margin:8px 0}
+.opt .k{flex:none;width:1.6em;height:1.6em;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:.8rem}
+.opt[aria-pressed=true]{border-color:var(--sel);background:var(--sel-s)} .opt[aria-pressed=true] .k{border-color:var(--sel);color:var(--sel)}
+.opt.right{border-color:var(--ok);background:var(--ok-s)} .opt.wrong{border-color:var(--bad);background:var(--bad-s)}
+.opt.missed{border-style:dashed;border-color:var(--ok)}
+.fb{border-left:5px solid var(--ok);background:var(--ok-s);padding:10px 12px;border-radius:8px;margin:12px 0}
+.fb.bad{border-left-color:var(--bad);background:var(--bad-s)}
+pre.code{white-space:pre-wrap;word-break:break-all;background:var(--code);color:var(--code-i);padding:10px;border-radius:8px;font:.8rem Consolas,monospace;max-height:9em;overflow:auto}
+.big-num{font-size:2.4rem;font-weight:800;line-height:1}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:9;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HOME -->
+<section id="home">
+  <div class="top"><h1>FortiManager Daily Quiz</h1><button class="btn link" id="toStats">My results</button></div>
+  <p class="muted small" id="streak"></p>
+
+  <div class="card" id="today"></div>
+
+  <h2>Other sets</h2>
+  <div id="sets"></div>
+
+  <h2>Free practice</h2>
+  <div class="card">
+    <p class="small muted" style="margin-top:0">Pick chapters, level and what to draw from. Answers are saved in your results too.</p>
+    <div class="row" id="chChips"></div>
+    <div class="row" style="margin-top:8px" id="dChips"></div>
+    <div class="row" style="margin-top:8px" id="mChips"></div>
+    <div class="row" style="margin-top:12px">
+      <label class="small">Questions <select id="pCount"><option>20</option><option selected>40</option><option>60</option><option>100</option></select></label>
+      <label class="small"><input type="checkbox" id="pTimer" checked> 30-minute timer</label>
+    </div>
+    <button class="btn primary big" id="pStart" style="margin-top:12px">Start practice</button>
+    <p class="small muted" id="pInfo"></p>
+  </div>
+
+  <h2>Send results to Claude</h2>
+  <div class="card">
+    <p class="small muted" style="margin-top:0">After a session, copy the results code and paste it into the chat. It lists every question you answered, what you picked, the time taken and whether you were guessing, so tomorrow's set can target your weak spots.</p>
+    <div class="row"><button class="btn primary" id="copyNew">Copy new results</button><button class="btn" id="copyAll">Copy everything</button></div>
+    <p class="small muted" id="exportInfo"></p>
+  </div>
+  <p class="small muted">Everything is stored only on this device. Data is never sent anywhere unless you paste the code yourself.</p>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" hidden>
+  <div class="qtop">
+    <div class="row" style="justify-content:space-between">
+      <div><b id="qProg">1 / 60</b> <span class="muted small" id="qSet"></span></div>
+      <div class="row"><span class="timer" id="timer">30:00</span><button class="btn" id="pause">Pause</button></div>
+    </div>
+    <div class="bar" style="margin-top:8px"><i id="qBar" style="width:0"></i></div>
+  </div>
+  <div id="qBody"></div>
+  <div class="row" style="margin-top:14px;justify-content:space-between">
+    <button class="btn link" id="finish">Finish now</button>
+    <div class="row">
+      <label class="small"><input type="checkbox" id="guess"> I'm guessing</label>
+      <button class="btn primary" id="check" disabled>Check</button>
+      <button class="btn primary" id="next" hidden>Next</button>
+    </div>
+  </div>
+</section>
+
+<!-- RESULT -->
+<section id="result" hidden></section>
+
+<!-- STATS -->
+<section id="stats" hidden></section>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+"use strict";
+const CHAP = {"02":"Administration & ADOMs","03":"Device registration","04":"Device config & install","05":"Policies & objects","06":"Global ADOM & Fabric","07":"Troubleshooting","08":"HA & FortiGuard"};
+const KEY = "fmgquiz.v1";
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = (t) => esc(t).replace(/`([^`]+)`/g, "<code>$1</code>");
+const show = (id) => { for (const s of ["home","quiz","result","stats"]) $("#"+s).hidden = s !== id; window.scrollTo(0,0); };
+
+let bank = [], byId = {}, index = [], state = load(), S = null /* live session */;
+
+function load(){
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 1) return s; } catch(e){}
+  return {v:1, answers:[], sessions:[], attempt:{}, exported:0, sel:{ch:[],d:[],mode:"unseen"}};
+}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){ toast("Could not save: storage is full or blocked"); } }
+function toast(m){ const t = $("#toast"); t.textContent = m; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => t.hidden = true, 2600); }
+const sidKey = (sid) => { const n = state.attempt[sid] || 1; return n > 1 ? sid+"#"+n : sid; };
+const pct = (a,b) => b ? Math.round(100*a/b) : 0;
+
+/* ---------- boot ---------- */
+async function boot(){
+  try {
+    const [b, i] = await Promise.all([fetch("questions/bank.json").then(r => r.json()), fetch("sets/index.json").then(r => r.json())]);
+    bank = b; byId = Object.fromEntries(b.map(q => [q.id, q])); index = i;
+  } catch(e){
+    $("#today").innerHTML = "<b>Could not load the questions.</b><p class='muted small'>Open the app once while online. After that it works offline.</p>";
+    return;
+  }
+  renderHome();
+}
+
+/* ---------- home ---------- */
+async function setIds(entry){ if (!entry.ids) entry.ids = (await fetch(entry.file).then(r => r.json())).ids; return entry.ids; }
+function answeredIn(sid){ const k = sidKey(sid), seen = new Set(); for (const r of state.answers) if (r[5] === k) seen.add(r[0]); return seen; }
+
+async function renderHome(){
+  show("home");
+  const days = new Set(state.sessions.map(s => new Date(s.ts).toDateString()));
+  let streak = 0; for (let d = new Date(); days.has(d.toDateString()); d.setDate(d.getDate()-1)) streak++;
+  $("#streak").textContent = state.sessions.length ? `${streak} day streak · ${state.answers.length} questions answered in total` : "Welcome. Start with Day 1: it is a level check across all chapters.";
+
+  for (const e of index) await setIds(e);
+  let cur = index.find(e => answeredIn(e.id).size < e.ids.length) || index[index.length-1];
+  const done = answeredIn(cur.id).size, total = cur.ids.length, complete = done >= total;
+  $("#today").innerHTML = `<div class="small muted">${index.indexOf(cur) < index.length-1 || !complete ? "Today's set" : "Latest set (finished)"}</div>
+    <h2 style="margin:2px 0">${esc(cur.title)}</h2>
+    <p class="small muted" style="margin:2px 0 10px">${esc(cur.note || "")}</p>
+    <div class="bar"><i style="width:${pct(done,total)}%"></i></div>
+    <p class="small muted">${done} of ${total} answered · about 30 minutes</p>
+    <button class="btn primary big" id="goToday">${complete ? "Retake this set" : done ? "Continue" : "Start 30-minute session"}</button>`;
+  $("#goToday").onclick = () => startSet(cur, complete);
+
+  $("#sets").innerHTML = index.filter(e => e !== cur).map(e => {
+    const d = answeredIn(e.id).size;
+    return `<div class="card row" style="justify-content:space-between"><div><b>${esc(e.title)}</b><div class="small muted">${d} / ${e.ids.length} answered</div></div>
+      <button class="btn" data-set="${e.id}">${d >= e.ids.length ? "Retake" : d ? "Continue" : "Start"}</button></div>`;
+  }).join("") || "<p class='muted small'>No other sets yet. New sets arrive when you send results and the app is updated.</p>";
+  document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => { const e = index.find(x => x.id === b.dataset.set); startSet(e, answeredIn(e.id).size >= e.ids.length); });
+
+  const chs = Object.keys(CHAP);
+  $("#chChips").innerHTML = chs.map(c => `<button class="chip" aria-pressed="${state.sel.ch.includes(c)}" data-ch="${c}">${c} ${CHAP[c]}</button>`).join("");
+  $("#dChips").innerHTML = [[1,"Basic"],[2,"Intermediate"],[3,"Hard"]].map(([d,n]) => `<button class="chip" aria-pressed="${state.sel.d.includes(d)}" data-d="${d}">${n}</button>`).join("");
+  $("#mChips").innerHTML = [["unseen","Not yet answered"],["missed","Ones I got wrong"],["all","Anything"]].map(([m,n]) => `<button class="chip" aria-pressed="${state.sel.mode===m}" data-m="${m}">${n}</button>`).join("");
+  document.querySelectorAll("[data-ch]").forEach(b => b.onclick = () => { toggle(state.sel.ch, b.dataset.ch); save(); renderHome(); });
+  document.querySelectorAll("[data-d]").forEach(b => b.onclick = () => { toggle(state.sel.d, +b.dataset.d); save(); renderHome(); });
+  document.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { state.sel.mode = b.dataset.m; save(); renderHome(); });
+  $("#pInfo").textContent = `${practicePool().length} questions match`;
+  const unsent = state.answers.length - state.exported;
+  $("#exportInfo").textContent = unsent ? `${unsent} answers not yet sent.` : (state.answers.length ? "Everything has been copied." : "Nothing to send yet.");
+}
+const toggle = (arr, v) => { const i = arr.indexOf(v); i < 0 ? arr.push(v) : arr.splice(i, 1); };
+
+function practicePool(){
+  const last = {}; for (const r of state.answers) last[r[0]] = r[1];
+  return bank.filter(q => (!state.sel.ch.length || state.sel.ch.includes(q.c)) && (!state.sel.d.length || state.sel.d.includes(q.d)) &&
+    (state.sel.mode === "all" || (state.sel.mode === "unseen" ? !(q.id in last) : last[q.id] === 0)));
+}
+
+/* ---------- session ---------- */
+async function startSet(entry, retake){
+  if (retake) { state.attempt[entry.id] = (state.attempt[entry.id] || 1) + 1; save(); }
+  const ids = await setIds(entry), seen = answeredIn(entry.id);
+  begin({sid: entry.id, title: entry.title, queue: ids.filter(i => !seen.has(i)).map(i => byId[i]).filter(Boolean), total: ids.length, offset: seen.size, timed: true});
+}
+$("#pStart").onclick = () => {
+  const pool = practicePool().sort(() => Math.random() - .5).slice(0, +$("#pCount").value);
+  if (!pool.length) return toast("No questions match. Loosen the filters.");
+  begin({sid: "practice", title: "Practice", queue: pool, total: pool.length, offset: 0, timed: $("#pTimer").checked});
+};
+
+function begin(cfg){
+  S = Object.assign({i:0, ok:0, n:0, wrong:[], startedAt:Date.now(), left: cfg.timed ? 1800 : null, paused:false, done:false, checked:false, qStart:0, tick:null}, cfg);
+  if (!S.queue.length) return toast("Nothing left in this set.");
+  show("quiz"); $("#qSet").textContent = "· " + S.title;
+  $("#timer").hidden = !S.timed; $("#pause").hidden = !S.timed;
+  clearInterval(S.tick);
+  S.tick = setInterval(() => {
+    if (S.paused || S.left === null) return;
+    S.left--; drawTimer();
+    if (S.left <= 0) end("Time is up. Nice work.");
+  }, 1000);
+  drawTimer(); ask();
+}
+function drawTimer(){ if (S.left === null) return; const m = Math.floor(S.left/60), s = S.left%60; const t = $("#timer"); t.textContent = `${m}:${String(s).padStart(2,"0")}`; t.classList.toggle("low", S.left < 120); }
+
+function ask(){
+  const q = S.queue[S.i]; S.checked = false; S.pick = new Set(); S.qStart = Date.now();
+  S.order = q.o.map((_, k) => k).sort(() => Math.random() - .5);
+  $("#qProg").textContent = `${S.offset + S.i + 1} / ${S.total}`;
+  $("#qBar").style.width = pct(S.offset + S.i, S.total) + "%";
+  $("#guess").checked = false; $("#check").hidden = false; $("#check").disabled = true; $("#next").hidden = true;
+  const multi = q.a.length > 1;
+  $("#qBody").innerHTML = `<div class="qtext"><span class="tag d${q.d}">${["","Basic","Intermediate","Hard"][q.d]}</span><span class="tag">${esc(q.tag)}</span><span class="small muted">Ch ${q.c}</span></div>
+    <div class="qtext">${fmt(q.q)}</div>
+    ${multi ? `<p class="small muted" style="margin:2px 0">Choose ${q.a.length}.</p>` : ""}
+    <div id="opts">${S.order.map((k, n) => `<button class="opt" aria-pressed="false" data-k="${k}"><span class="k">${"ABCDEF"[n]}</span><span>${fmt(q.o[k])}</span></button>`).join("")}</div>
+    <div id="fb"></div>`;
+  document.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+    if (S.checked) return;
+    const k = +b.dataset.k;
+    if (multi) { toggleSet(S.pick, k); } else { S.pick = new Set([k]); }
+    document.querySelectorAll(".opt").forEach(o => o.setAttribute("aria-pressed", S.pick.has(+o.dataset.k)));
+    $("#check").disabled = S.pick.size === 0;
+  });
+}
+const toggleSet = (s, v) => s.has(v) ? s.delete(v) : s.add(v);
+
+$("#check").onclick = () => {
+  if (!S || S.checked || !S.pick.size) return;
+  const q = S.queue[S.i], ms = Date.now() - S.qStart, right = new Set(q.a);
+  const ok = right.size === S.pick.size && [...right].every(k => S.pick.has(k)) ? 1 : 0;
+  S.checked = true; S.n++; S.ok += ok;
+  state.answers.push([q.id, ok, [...S.pick].sort(), ms, $("#guess").checked ? 1 : 0, sidKey(S.sid), Date.now()]);
+  if (!ok) S.wrong.push({q, pick: [...S.pick]});
+  save();
+  document.querySelectorAll(".opt").forEach(o => {
+    const k = +o.dataset.k; o.disabled = true; o.setAttribute("aria-pressed", "false");
+    if (right.has(k) && S.pick.has(k)) o.classList.add("right");
+    else if (S.pick.has(k)) o.classList.add("wrong");
+    else if (right.has(k)) o.classList.add("missed");
+  });
+  $("#fb").innerHTML = `<div class="fb ${ok ? "" : "bad"}"><b>${ok ? "✓ Correct" : "✗ Not quite"}</b>${ok ? "" : " (the right answer is outlined in green)"}<br>${fmt(q.e)}<div class="small muted" style="margin-top:4px">Book ${esc(q.p)}</div></div>`;
+  $("#check").hidden = true; $("#next").hidden = false; $("#next").focus();
+};
+$("#next").onclick = () => { S.i++; S.i >= S.queue.length ? end("Set finished. Well done.") : ask(); };
+$("#pause").onclick = () => { S.paused = !S.paused; $("#pause").textContent = S.paused ? "Resume" : "Pause"; $("#qBody").style.visibility = S.paused ? "hidden" : "visible"; };
+$("#finish").onclick = () => { if (!S || confirm("Finish now? Answers you have already checked are saved.")) end("Session ended."); };
+document.addEventListener("keydown", (e) => {
+  if (!S || $("#quiz").hidden || e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+  const n = "abcdef".indexOf(e.key.toLowerCase()) >= 0 ? "abcdef".indexOf(e.key.toLowerCase()) : (+e.key ? +e.key - 1 : -1);
+  if (!S.checked && n >= 0 && n < S.order.length) document.querySelectorAll(".opt")[n].click();
+  if (e.key === "Enter") { S.checked ? $("#next").click() : (!$("#check").disabled && $("#check").click()); }
+});
+
+function end(msg){
+  clearInterval(S.tick);
+  const secs = Math.round((Date.now() - S.startedAt)/1000);
+  if (S.n) { state.sessions.push({sid: sidKey(S.sid), ts: Date.now(), secs, n: S.n, ok: S.ok}); save(); }
+  renderResult(msg, secs);
+}
+
+/* ---------- result ---------- */
+function renderResult(msg, secs){
+  const by = {};
+  for (const r of state.answers.slice(-S.n || undefined)) { if (!S.n) break; const q = byId[r[0]]; if (!q) continue; (by[q.c] = by[q.c] || [0,0]); by[q.c][0]++; by[q.c][1] += r[1]; }
+  $("#result").innerHTML = `<div class="top"><h1>${esc(msg)}</h1></div>
+    <div class="card row" style="justify-content:space-around;text-align:center">
+      <div><div class="big-num">${S.n ? pct(S.ok, S.n) : 0}%</div><div class="small muted">${S.ok} of ${S.n} right</div></div>
+      <div><div class="big-num">${Math.floor(secs/60)}m</div><div class="small muted">${S.n ? Math.round(secs/S.n) : 0}s per question</div></div></div>
+    ${Object.keys(by).length ? `<div class="card"><b>This session by chapter</b><table>${Object.keys(by).sort().map(c => `<tr><td>${c} ${CHAP[c]}</td><td class="n">${by[c][1]}/${by[c][0]}</td><td style="width:30%"><div class="bar"><i style="width:${pct(by[c][1],by[c][0])}%"></i></div></td></tr>`).join("")}</table></div>` : ""}
+    <div class="card"><b>Send this to Claude</b><p class="small muted">Copy the results code and paste it in the chat so tomorrow's set can be built from today's answers.</p>
+      <div class="row"><button class="btn primary" id="rCopy">Copy new results</button><button class="btn" id="rHome">Back to home</button></div></div>
+    ${S.wrong.length ? `<h2>Review: ${S.wrong.length} to learn from</h2>` + S.wrong.map(w => `<div class="card"><div class="small"><span class="tag">${esc(w.q.tag)}</span>${w.q.id}</div><div class="qtext">${fmt(w.q.q)}</div>
+      <div class="small"><b>You said:</b> ${w.pick.map(k => fmt(w.q.o[k])).join("; ")}</div><div class="small" style="color:var(--ok)"><b>Right answer:</b> ${w.q.a.map(k => fmt(w.q.o[k])).join("; ")}</div>
+      <p class="small muted" style="margin-bottom:0">${fmt(w.q.e)} (Book ${esc(w.q.p)})</p></div>`).join("") : ""}`;
+  show("result");
+  $("#rCopy").onclick = () => copyCode(false); $("#rHome").onclick = renderHome;
+}
+
+/* ---------- stats ---------- */
+$("#toStats").onclick = renderStats;
+function renderStats(){
+  const A = state.answers, by = (key) => { const g = {}; for (const r of A) { const q = byId[r[0]]; if (!q) continue; const k = key(q); (g[k] = g[k] || [0,0,0,0]); g[k][0]++; g[k][1] += r[1]; g[k][2] += r[3]; g[k][3] += r[4]; } return g; };
+  const row = (name, v) => `<tr><td>${name}</td><td class="n">${v[0]}</td><td class="n"><b>${pct(v[1],v[0])}%</b></td><td class="n">${Math.round(v[2]/v[0]/1000)}s</td><td class="n">${v[3]}</td></tr>`;
+  const head = "<tr><th></th><th class='n'>Done</th><th class='n'>Right</th><th class='n'>Avg</th><th class='n'>Guess</th></tr>";
+  const ch = by(q => q.c), di = by(q => q.d), tg = by(q => q.tag);
+  const weak = Object.entries(tg).filter(([k,v]) => v[0] >= 3).sort((a,b) => pct(a[1][1],a[1][0]) - pct(b[1][1],b[1][0])).slice(0, 8);
+  $("#stats").innerHTML = `<div class="top"><h1>My results</h1><button class="btn link" id="sBack">Back</button></div>
+    ${A.length ? `<div class="card"><b>${A.length}</b> answered · <b>${pct(A.reduce((s,r) => s + r[1], 0), A.length)}%</b> right · ${state.sessions.length} sessions</div>
+    <div class="card"><b>By chapter</b><table>${head}${Object.keys(ch).sort().map(c => row(c + " " + CHAP[c], ch[c])).join("")}</table></div>
+    <div class="card"><b>By level</b><table>${head}${Object.keys(di).sort().map(d => row(["","Basic","Intermediate","Hard"][d], di[d])).join("")}</table></div>
+    <div class="card"><b>Weakest topics</b> <span class="small muted">(3 or more answered)</span><table>${head}${weak.map(([k,v]) => row(esc(k), v)).join("")}</table></div>` : "<p class='muted'>No answers yet.</p>"}
+    <div class="card"><div class="row"><button class="btn primary" id="sNew">Copy new results</button><button class="btn" id="sAll">Copy everything</button><button class="btn" id="sReset">Erase my data</button></div></div>`;
+  show("stats");
+  $("#sBack").onclick = renderHome; $("#sNew").onclick = () => copyCode(false); $("#sAll").onclick = () => copyCode(true);
+  $("#sReset").onclick = () => { if (confirm("Erase all answers and history on this device? This cannot be undone.")) { state = {v:1, answers:[], sessions:[], attempt:{}, exported:0, sel:{ch:[],d:[],mode:"unseen"}}; save(); renderHome(); } };
+}
+
+/* ---------- export ---------- */
+function makeCode(all){
+  const rows = all ? state.answers : state.answers.slice(state.exported);
+  const payload = {v:1, app:"fmg-quiz", ts: Date.now(), answers: rows, sessions: state.sessions};
+  return "FMGQ1:" + btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+}
+async function copyCode(all){
+  if (!state.answers.length) return toast("Nothing to copy yet. Answer some questions first.");
+  const code = makeCode(all);
+  try { await navigator.clipboard.writeText(code); toast("Copied. Paste it into the chat."); }
+  catch(e){
+    const box = document.createElement("div"); box.className = "card";
+    box.innerHTML = "<b>Copy this code</b><p class='small muted'>Your browser blocked automatic copying. Press and hold the text, select all, copy.</p><pre class='code' id='codeBox'></pre>";
+    (all || !$("#result").hidden ? ($("#result").hidden ? $("#stats") : $("#result")) : $("#home")).prepend(box);
+    $("#codeBox").textContent = code; getSelection().selectAllChildren($("#codeBox"));
+  }
+  if (!all) { state.exported = state.answers.length; save(); }
+}
+$("#copyNew").onclick = () => copyCode(false); $("#copyAll").onclick = () => copyCode(true);
+
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+boot();
+</script>
+</body>
+</html>
