@@ -1,14 +1,20 @@
 [
  {
-  "id": "day-01",
-  "title": "Day 1: level check",
-  "file": "sets/day-01.json",
+  "id": "fmg-level-check",
+  "title": "FortiManager level check",
+  "file": "sets/fmg-level-check.json",
   "count": 60
  },
  {
   "id": "fg-day-01",
   "title": "FortiGate level check",
   "file": "sets/fg-day-01.json",
+  "count": 60
+ },
+ {
+  "id": "day-01",
+  "title": "FortiManager warm-up (second set)",
+  "file": "sets/day-01.json",
   "count": 60
  }
 ]

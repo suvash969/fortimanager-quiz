@@ -64,6 +64,15 @@ code{font:.88em Consolas,"Courier New",monospace;background:var(--code);color:va
 .fb.bad{border-left-color:var(--bad);background:var(--bad-s)}
 pre.code{white-space:pre-wrap;word-break:break-all;background:var(--code);color:var(--code-i);padding:10px;border-radius:8px;font:.8rem Consolas,monospace;max-height:9em;overflow:auto}
 .big-num{font-size:2.4rem;font-weight:800;line-height:1}
+/* tabs + commands */
+.tabs{display:flex;gap:6px;margin:4px 0 8px;border-bottom:1px solid var(--line)}
+.tab{flex:1;border:none;background:none;padding:10px 4px;font-weight:700;border-bottom:3px solid transparent;color:var(--muted)}
+.tab[aria-selected=true]{color:var(--red);border-bottom-color:var(--red)}
+.search{width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;margin:8px 0}
+.cmd{display:block;width:100%;text-align:left;white-space:pre-wrap;word-break:break-word;background:var(--code);color:var(--code-i);font:.85rem/1.45 Consolas,"Courier New",monospace;padding:9px 11px;border:none;border-radius:8px}
+.cmdcard{padding:10px 12px;margin:8px 0}
+.cmdcard p{margin:6px 0 0}
+.ghead{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 4px}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:9;font-weight:600}
 </style>
 </head>
@@ -73,6 +82,7 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--code);color:
 <!-- HOME -->
 <section id="home">
   <div class="top"><h1>Fortinet Quiz</h1><button class="btn link" id="toStats">My results</button></div>
+  <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true" data-tab="quiz">Quiz</button><button class="tab" role="tab" aria-selected="false" data-tab="cmds">Commands</button></div>
   <p class="muted small" id="streak"></p>
 
   <div class="card" id="today"></div>
@@ -123,6 +133,17 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--code);color:
   </div>
 </section>
 
+<!-- COMMANDS -->
+<section id="cmds" hidden>
+  <div class="top"><h1>Fortinet Quiz</h1><button class="btn link" id="toStats2">My results</button></div>
+  <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="false" data-tab="quiz">Quiz</button><button class="tab" role="tab" aria-selected="true" data-tab="cmds">Commands</button></div>
+  <div class="row" id="cSubj"></div>
+  <input class="search" id="cSearch" type="search" placeholder="Search commands or what they do" aria-label="Search commands" autocomplete="off">
+  <div class="row" id="cGroups"></div>
+  <p class="small muted" id="cNote"></p>
+  <div id="cList"></div>
+</section>
+
 <!-- RESULT -->
 <section id="result" hidden></section>
 
@@ -140,7 +161,7 @@ const KEY = "fmgquiz.v1";
 const $ = (s) => document.querySelector(s);
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmt = (t) => esc(t).replace(/`([^`]+)`/g, "<code>$1</code>");
-const show = (id) => { for (const s of ["home","quiz","result","stats"]) $("#"+s).hidden = s !== id; window.scrollTo(0,0); };
+const show = (id) => { for (const s of ["home","quiz","result","stats","cmds"]) $("#"+s).hidden = s !== id; window.scrollTo(0,0); };
 
 let bank = [], byId = {}, index = [], state = load(), S = null /* live session */;
 
@@ -173,7 +194,7 @@ async function renderHome(){
   show("home");
   const days = new Set(state.sessions.map(s => new Date(s.ts).toDateString()));
   let streak = 0; for (let d = new Date(); days.has(d.toDateString()); d.setDate(d.getDate()-1)) streak++;
-  $("#streak").textContent = state.sessions.length ? `${streak} day streak · ${state.answers.length} questions answered in total` : "Welcome. Start with Day 1: it is a level check across all chapters.";
+  $("#streak").textContent = state.sessions.length ? `${streak} day streak · ${state.answers.length} questions answered in total` : "Welcome. Start with the FortiManager level check (or the FortiGate one). The Commands tab has a CLI cheat sheet for both.";
 
   for (const e of index) await setIds(e);
   let cur = index.find(e => answeredIn(e.id).size < e.ids.length) || index[index.length-1];
@@ -330,6 +351,44 @@ function renderStats(){
   show("stats");
   $("#sBack").onclick = renderHome; $("#sNew").onclick = () => copyCode(false); $("#sAll").onclick = () => copyCode(true);
   $("#sReset").onclick = () => { if (confirm("Erase all answers and history on this device? This cannot be undone.")) { state = {v:1, answers:[], sessions:[], attempt:{}, exported:0, sel:{ch:[],d:[],mode:"unseen"}}; save(); renderHome(); } };
+}
+
+/* ---------- commands tab ---------- */
+const CMD_FILES = {fortigate: "commands/fortigate.json", fortimanager: "commands/fortimanager.json"};
+const CMD_NAMES = {fortigate: "FortiGate", fortimanager: "FortiManager"};
+const cmdData = {}, cmdSel = {subj: state.cmdSubj || "fortigate", grp: "all", q: ""};
+document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => b.dataset.tab === "cmds" ? renderCmds() : renderHome());
+$("#toStats2").onclick = renderStats;
+$("#cSearch").oninput = (e) => { cmdSel.q = e.target.value.trim().toLowerCase(); drawCmds(); };
+
+async function renderCmds(){
+  show("cmds");
+  $("#cSubj").innerHTML = Object.keys(CMD_FILES).map(k => `<button class="chip" aria-pressed="${cmdSel.subj === k}" data-subj="${k}">${CMD_NAMES[k]}</button>`).join("");
+  document.querySelectorAll("[data-subj]").forEach(b => b.onclick = () => { cmdSel.subj = b.dataset.subj; cmdSel.grp = "all"; state.cmdSubj = cmdSel.subj; save(); renderCmds(); });
+  if (!cmdData[cmdSel.subj]) {
+    $("#cList").innerHTML = "<p class='muted'>Loading…</p>";
+    try { cmdData[cmdSel.subj] = await fetch(CMD_FILES[cmdSel.subj]).then(r => { if (!r.ok) throw 0; return r.json(); }); }
+    catch(e){ $("#cList").innerHTML = "<div class='card'><b>Could not load the commands.</b><p class='muted small'>Open the Commands tab once while online. After that it works offline.</p></div>"; return; }
+  }
+  drawCmds();
+}
+function drawCmds(){
+  const d = cmdData[cmdSel.subj]; if (!d) return;
+  const hit = (c) => !cmdSel.q || c.c.toLowerCase().includes(cmdSel.q) || c.d.toLowerCase().includes(cmdSel.q);
+  const total = d.groups.reduce((n, g) => n + g.cmds.length, 0);
+  $("#cGroups").innerHTML = [["all", "All", total], ...d.groups.map(g => [g.id, g.id, g.cmds.length])].map(([id, n, k]) =>
+    `<button class="chip" aria-pressed="${cmdSel.grp === id}" data-grp="${id}">${n} · ${k}</button>`).join("");
+  document.querySelectorAll("[data-grp]").forEach(b => b.onclick = () => { cmdSel.grp = b.dataset.grp; drawCmds(); });
+  $("#cNote").textContent = d.note + " Tap a command to copy it.";
+  const out = d.groups.filter(g => cmdSel.grp === "all" || g.id === cmdSel.grp).map(g => {
+    const list = g.cmds.filter(hit); if (!list.length) return "";
+    return `<div class="ghead"><h2 style="margin:0">${esc(g.title)}</h2><span class="small muted">${list.length}</span></div>` + list.map(c =>
+      `<div class="card cmdcard"><button class="cmd" data-copy="${esc(c.c)}" aria-label="Copy command">${esc(c.c)}</button><p class="small">${esc(c.d)}${c.p ? ` <span class="muted">(book ${esc(c.p)})</span>` : ""}</p></div>`).join("");
+  }).join("");
+  $("#cList").innerHTML = out || "<p class='muted'>No commands match that search.</p>";
+  document.querySelectorAll("[data-copy]").forEach(b => b.onclick = async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); toast("Copied"); } catch(e){ getSelection().selectAllChildren(b); toast("Select and copy the text"); }
+  });
 }
 
 /* ---------- export ---------- */

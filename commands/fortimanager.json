@@ -1,0 +1,375 @@
+{
+ "subject": "FortiManager",
+ "note": "Run on the FortiManager CLI unless it says otherwise. Page numbers are from the FortiManager 7.6 Administrator Study Guide.",
+ "groups": [
+  {
+   "id": "execute",
+   "title": "execute: do something (actions and maintenance)",
+   "cmds": [
+    {
+     "c": "execute ping <host>",
+     "d": "Test reachability, for example the FortiGuard server name.",
+     "p": "p.303"
+    },
+    {
+     "c": "execute top",
+     "d": "Live list of processes by CPU and memory.",
+     "p": "p.241"
+    },
+    {
+     "c": "execute iotop",
+     "d": "Processes causing heavy disk I/O. Press < or > to change the sort column.",
+     "p": "p.242"
+    },
+    {
+     "c": "execute shutdown",
+     "d": "Graceful shutdown. Use it before powering off to protect the databases.",
+     "p": "p.248"
+    },
+    {
+     "c": "execute reset all-settings",
+     "d": "Factory reset. Erases the config including IPs, then reboots.",
+     "p": "p.70"
+    },
+    {
+     "c": "execute reset all-except-ip",
+     "d": "Reset everything except IP addresses and routing, so you stay reachable.",
+     "p": "p.70"
+    },
+    {
+     "c": "execute format disk",
+     "d": "Delete all databases and logs and repartition the disk. Type ? for the options on your model.",
+     "p": "p.70"
+    },
+    {
+     "c": "execute migrate all-settings <ftp|scp|sftp> <ip:port> <filepath> <user> <password> [<ssh-cert>] [<cryptpasswd>]",
+     "d": "Import a backup taken from another FortiManager. Run it on the second unit.",
+     "p": "p.68"
+    },
+    {
+     "c": "execute fmprofile export-profile <ADOM> <profile-id> <file>",
+     "d": "Export a system template (a profile) so it can be reused in another ADOM.",
+     "p": "p.79"
+    },
+    {
+     "c": "execute fmprofile import-profile <ADOM> <profile-id> <path>",
+     "d": "Import an exported system template. Both ADOMs should run the same firmware.",
+     "p": "p.79"
+    },
+    {
+     "c": "execute device replace sn <devname> <serial>",
+     "d": "RMA: record the replacement FortiGate's serial against the old device name.",
+     "p": "p.235"
+    },
+    {
+     "c": "execute device replace pw <devname> <password>",
+     "d": "Change the stored password for a managed device.",
+     "p": "p.235"
+    },
+    {
+     "c": "execute fgfm reclaim-dev-tunnel [devname]",
+     "d": "Reclaim the management tunnel for one device, or for all if no name is given.",
+     "p": "p.235"
+    },
+    {
+     "c": "execute fmpolicy copy-adom-object <adom> <category> <key> <device> <vdom>",
+     "d": "Copy an ADOM object. The course uses it to bring objects across after moving a device.",
+     "p": "p.190"
+    },
+    {
+     "c": "execute fmpolicy print-device-database <ADOM> <device> <output>",
+     "d": "Print the full device config held on FortiManager (15,000+ lines).",
+     "p": "p.256"
+    },
+    {
+     "c": "execute fmpolicy print-adom-database <adom> <output>",
+     "d": "Print the whole ADOM database to a file.",
+     "p": "p.257"
+    },
+    {
+     "c": "execute fmpolicy print-adom-package <adom> <template_name> <package_name> <category_name> <object_name> [<output>]",
+     "d": "Print the policies in one policy package, to compare with the device database.",
+     "p": "p.257"
+    },
+    {
+     "c": "execute fmpolicy print-adom-object <adom> <category>",
+     "d": "Print the objects of one category in an ADOM.",
+     "p": "p.257"
+    },
+    {
+     "c": "execute fmpolicy upload-print-log [ftp|scp|sftp] <server> <port> <path> <user> <passwd>",
+     "d": "Upload printed output to an FTP, SFTP or SCP server (not HTTP). Port 0 means the protocol default.",
+     "p": "p.256"
+    }
+   ]
+  },
+  {
+   "id": "get",
+   "title": "get: read the current state",
+   "cmds": [
+    {
+     "c": "get system status",
+     "d": "Version, serial, ADOM and HA status, and whether Offline Mode is on.",
+     "p": "p.239"
+    },
+    {
+     "c": "get system global",
+     "d": "Global settings, including whether workspace-mode is disabled (default) or on.",
+     "p": "p.49"
+    },
+    {
+     "c": "get system performance",
+     "d": "CPU, memory, hard disk and flash usage. Check the Used row.",
+     "p": "p.240"
+    },
+    {
+     "c": "get fmupdate publicnetwork",
+     "d": "Is communication with the public FortiGuard network enabled? Look for status: enable.",
+     "p": "p.303"
+    },
+    {
+     "c": "get fmupdate service",
+     "d": "Are avips, query-antispam and query-webfilter enabled?",
+     "p": "p.303"
+    }
+   ]
+  },
+  {
+   "id": "config",
+   "title": "config: change settings",
+   "cmds": [
+    {
+     "c": "config system global\n  set workspace-mode normal\nend",
+     "d": "Turn on workspace locking for all ADOMs. Other values: per-adom, workflow.",
+     "p": "p.50"
+    },
+    {
+     "c": "config system global\n  set workspace-mode workflow\nend",
+     "d": "Turn on workflow mode: locking plus approval. This ends every management session.",
+     "p": "p.197"
+    },
+    {
+     "c": "config system admin setting\n  set allow_register enable\nend",
+     "d": "Let unregistered devices register themselves. Default is disable.",
+     "p": "p.95"
+    },
+    {
+     "c": "config system admin setting\n  set auto-update disable\nend",
+     "d": "Stop FortiManager recording local FortiGate changes. Default is enable.",
+     "p": "p.136"
+    },
+    {
+     "c": "config system admin setting\n  set show_tcl_script enable\nend",
+     "d": "Show Tcl scripts in the GUI. Tcl uses SSH, not FGFM.",
+     "p": "p.142"
+    },
+    {
+     "c": "config system admin setting\n  set show_schedule_script enable\nend",
+     "d": "Allow scheduled scripts in the GUI.",
+     "p": "p.145"
+    },
+    {
+     "c": "config system admin setting\n  set mgmt-addr <NATed IP>\n  set mgmt-fqdn <fqdn>\nend",
+     "d": "When FortiManager is behind NAT: tell FortiGates its NATed address during discovery.",
+     "p": "p.228"
+    },
+    {
+     "c": "config system dm\n  set fgfm-sock-timeout 360\n  set fgfm_keepalive_itvl 120\nend",
+     "d": "Idle timeout before the FGFM tunnel drops, and the keepalive interval. The course says the FortiGate sends the keepalives. Both values shown are the defaults.",
+     "p": "p.231"
+    },
+    {
+     "c": "config system dm\n  set rollback-allow-reboot enable\nend",
+     "d": "Let a FortiGate reboot to recover its old config if an install cuts off management. Default disable.",
+     "p": "p.233"
+    },
+    {
+     "c": "config fmupdate service\n  set avips enable\nend",
+     "d": "Turn on the antivirus and IPS update service.",
+     "p": "p.290"
+    },
+    {
+     "c": "config fmupdate fds-setting\n  set system-support-fgt 7.4 7.2\nend",
+     "d": "Choose which FortiGate versions FortiManager downloads packages for.",
+     "p": "p.290"
+    }
+   ]
+  },
+  {
+   "id": "diagnose",
+   "title": "diagnose: investigate and debug",
+   "cmds": [
+    {
+     "c": "diagnose dvm device list",
+     "d": "All managed and unregistered devices with the STATUS line (dev-db, conf, cond, conn, pkg).",
+     "p": "p.116"
+    },
+    {
+     "c": "diagnose fgfm session-list",
+     "d": "Status and uptime of every FGFM tunnel, with the 169.254.x.x addresses.",
+     "p": "p.118"
+    },
+    {
+     "c": "diagnose dvm proc list",
+     "d": "Running processes and pending tasks. A stuck task blocks the others.",
+     "p": "p.244"
+    },
+    {
+     "c": "diagnose dvm task repair",
+     "d": "Repair the task database and keep data where possible. FortiManager restarts.",
+     "p": "p.244"
+    },
+    {
+     "c": "diagnose dvm task reset",
+     "d": "Erase all tasks and task history. FortiManager restarts. Try repair first.",
+     "p": "p.244"
+    },
+    {
+     "c": "diagnose dvm lockinfo",
+     "d": "Show the database lock states (pending read/write, reserved, shared).",
+     "p": "p.244"
+    },
+    {
+     "c": "diagnose dvm check-integrity",
+     "d": "Check and correct the device manager databases. Back up first.",
+     "p": "p.249"
+    },
+    {
+     "c": "diagnose cdb check adom-integrity [adom]",
+     "d": "Check and repair the specified ADOM's database. Back up first.",
+     "p": "p.250"
+    },
+    {
+     "c": "diagnose cdb check adom-revision",
+     "d": "Check ADOM revision database integrity.",
+     "p": "p.249"
+    },
+    {
+     "c": "diagnose cdb check policy-packages",
+     "d": "Verify dynamic mappings and remove invalid ones.",
+     "p": "p.250"
+    },
+    {
+     "c": "diagnose cdb check update-devinfo logdisk-size|sslvpn-flag ...",
+     "d": "Update stored device info (log disk size, or the SSL VPN flag for a device). Press ? for the options.",
+     "p": "p.250"
+    },
+    {
+     "c": "diagnose cdb upgrade check objcfg-integrity",
+     "d": "Check object config database integrity and whether an upgrade and repair is needed.",
+     "p": "p.250"
+    },
+    {
+     "c": "diagnose cdb upgrade check reference-integrity",
+     "d": "Check the reference table integrity.",
+     "p": "p.250"
+    },
+    {
+     "c": "diagnose system print df -h",
+     "d": "Mounted file systems and free space. /var holds FortiManager databases.",
+     "p": "p.243"
+    },
+    {
+     "c": "diagnose system print partitions",
+     "d": "Disk layout and status.",
+     "p": "p.239"
+    },
+    {
+     "c": "diagnose debug enable",
+     "d": "Send debug output to your SSH or Telnet session.",
+     "p": "p.245"
+    },
+    {
+     "c": "diagnose debug timestamp enable",
+     "d": "Add timestamps to debug output.",
+     "p": "p.245"
+    },
+    {
+     "c": "diagnose debug info",
+     "d": "Show which debugs are on. Check this before enabling another.",
+     "p": "p.245"
+    },
+    {
+     "c": "diagnose debug reset",
+     "d": "Switch all debugs off. Do this when you finish.",
+     "p": "p.245"
+    },
+    {
+     "c": "diagnose debug application dmapi 255",
+     "d": "Device-level operations: registration, deletion, refresh, auto-updates, resync.",
+     "p": "p.245"
+    },
+    {
+     "c": "diagnose debug application securityconsole 255",
+     "d": "ADOM-to-device database copy and policy package import.",
+     "p": "p.245"
+    },
+    {
+     "c": "diagnose debug application depmanager 255",
+     "d": "Registration and install processes, including scripts run directly on devices.",
+     "p": "p.245"
+    },
+    {
+     "c": "diagnose debug dpm conf-trace enable",
+     "d": "Extra trace for the deployment manager (used with depmanager).",
+     "p": "p.245"
+    },
+    {
+     "c": "diagnose debug application fgfmsd 255 <deviceName>",
+     "d": "Watch the FGFM conversation on FortiManager, including the checksum compare.",
+     "p": "p.232"
+    },
+    {
+     "c": "diagnose debug crashlog read",
+     "d": "Read the crash logs.",
+     "p": "p.239"
+    },
+    {
+     "c": "diagnose debug klog read",
+     "d": "Read the kernel logs. Useful if FortiManager runs out of memory.",
+     "p": "p.239"
+    },
+    {
+     "c": "diagnose sniffer packet <interface> <filter> <verbose> <count> <timestamp>",
+     "d": "Packet capture, for example to see whether TCP 541 traffic arrives.",
+     "p": "p.239"
+    },
+    {
+     "c": "diagnose sys fsck harddisk",
+     "d": "Check and repair the file system after a power failure, then reboot. Back up first.",
+     "p": "p.247"
+    },
+    {
+     "c": "diagnose sys admin-session list",
+     "d": "List admin sessions. Find a stuck one holding an ADOM lock.",
+     "p": "p.203"
+    },
+    {
+     "c": "diagnose sys admin-session kill <session_id>",
+     "d": "Kill a session. The ADOM it locked is unlocked immediately.",
+     "p": "p.203"
+    },
+    {
+     "c": "diagnose test deploymanager reloadconf <devid>",
+     "d": "Show where a failed reload breaks (revision history to device-level DB).",
+     "p": "p.262"
+    },
+    {
+     "c": "diagnose fmupdate view-serverlist [fds|fgd]",
+     "d": "Upstream FortiGuard servers in use and the Server Override Mode (Loose or Strict).",
+     "p": "p.298"
+    },
+    {
+     "c": "diagnose fmupdate update-status [fds|fct|fgd]",
+     "d": "Current UpullStat: Connected, Syncing, Synced or Out-of-sync.",
+     "p": "p.299"
+    },
+    {
+     "c": "diagnose fmupdate dbcontract",
+     "d": "Contract info for each FortiGate. 99 means expired or trial.",
+     "p": "p.304"
+    }
+   ]
+  }
+ ]
+}

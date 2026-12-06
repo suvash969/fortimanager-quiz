@@ -9,6 +9,8 @@ About 30 minutes a day, every answer explained, and a results code that tunes th
    Tick **I'm guessing** when you are not sure (a lucky guess is still a weak spot).
 3. After a session tap **Copy new results** and paste the code into the chat. It starts with `FMGQ1:`.
 
+The **Commands** tab is a CLI cheat sheet for FortiGate and FortiManager, ordered execute, get, show, config, diagnose, with a one-line explanation for each. Tap a command to copy it.
+
 Progress is stored only on your device (browser storage).
 
 ## How the question sets work

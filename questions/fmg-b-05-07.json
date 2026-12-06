@@ -1,0 +1,1232 @@
+[
+ [
+  "05-41",
+  2,
+  "package",
+  "You clone a policy package, add a rule and change a shared address object. Later you go back to the old package. What happens?",
+  [
+   "Only the added rule is gone; the object change stays",
+   "Both the rule and the object change are undone",
+   "The object change is undone only",
+   "Nothing changes"
+  ],
+  [
+   0
+  ],
+  "Objects live in one common DB with one current value. To back out both, use ADOM revisions.",
+  "p.158"
+ ],
+ [
+  "05-42",
+  2,
+  "package",
+  "How many policy packages can be active on one device or VDOM?",
+  [
+   "One",
+   "Two",
+   "As many as you assign",
+   "One per interface"
+  ],
+  [
+   0
+  ],
+  "Several packages may share an installation target, but only one is active per device or VDOM.",
+  "p.162"
+ ],
+ [
+  "05-43",
+  2,
+  "package",
+  "Where can you see which policy package is active on a device?",
+  [
+   "Device Manager > Policy Package Status column",
+   "System Settings > Task Monitor",
+   "FortiGuard > Packages",
+   "Log View"
+  ],
+  [
+   0
+  ],
+  "The active package is shown in the Policy Package Status column in Device Manager.",
+  "p.162"
+ ],
+ [
+  "05-44",
+  2,
+  "package",
+  "What does Install On let you do?",
+  [
+   "Set an installation target per rule so some devices get exceptions inside a shared package",
+   "Install on a schedule",
+   "Install on a FortiGuard server",
+   "Install in Backup mode"
+  ],
+  [
+   0
+  ],
+  "Install On is a per-rule installation target, avoiding multiple near-identical packages.",
+  "p.163"
+ ],
+ [
+  "05-45",
+  2,
+  "dynamic",
+  "The address object LAN has default 10.0.0.0/8. BR1 has a mapping of 172.20.1.0/24 and HQ has none. What does HQ use?",
+  [
+   "The default 10.0.0.0/8",
+   "Nothing, it fails",
+   "172.20.1.0/24",
+   "The last mapping created"
+  ],
+  [
+   0
+  ],
+  "Devices without a dynamic mapping use the default value.",
+  "p.164"
+ ],
+ [
+  "05-46",
+  3,
+  "dynamic",
+  "Which object types can have a dynamic mapping? (Choose 3)",
+  [
+   "Addresses",
+   "Interfaces",
+   "Virtual IPs",
+   "Admin profiles",
+   "FortiGuard packages"
+  ],
+  [
+   0,
+   1,
+   2
+  ],
+  "Addresses, interfaces, virtual IPs and IP pools can have per-device mappings.",
+  "p.164"
+ ],
+ [
+  "05-47",
+  2,
+  "interface",
+  "Per-device and per-platform interface mappings both exist. Which has higher priority?",
+  [
+   "Per-device",
+   "Per-platform",
+   "Whichever is newer",
+   "They are equal"
+  ],
+  [
+   0
+  ],
+  "Per-device mappings have higher priority than per-platform mappings.",
+  "p.165"
+ ],
+ [
+  "05-48",
+  2,
+  "interface",
+  "In the interface mapping step, you rename port2 to WAN. What does the FortiGate show?",
+  [
+   "port2",
+   "WAN",
+   "Both",
+   "Neither"
+  ],
+  [
+   0
+  ],
+  "FortiManager shows the normalized name. The FortiGate keeps showing its physical port name.",
+  "p.180"
+ ],
+ [
+  "05-49",
+  2,
+  "objects",
+  "You try to delete an object that is in use. What does FortiManager do?",
+  [
+   "Lets you delete it but warns it is referenced; Where Used shows the references",
+   "Blocks the delete always",
+   "Deletes silently",
+   "Moves it to the Global ADOM"
+  ],
+  [
+   0
+  ],
+  "FortiManager warns. Change the references first or you create empty (null) objects.",
+  "p.167"
+ ],
+ [
+  "05-50",
+  2,
+  "objects",
+  "Which tool finds objects with identical values such as FTP, FTP_GET and FTP_PUT custom services?",
+  [
+   "Find Duplicate Objects",
+   "Find Unused Objects",
+   "Policy Check",
+   "Where Used"
+  ],
+  [
+   0
+  ],
+  "Find Duplicate Objects finds identical values and lets you merge them.",
+  "p.168"
+ ],
+ [
+  "05-51",
+  2,
+  "check",
+  "Which Policy Check finding means an object is used but never defined, such as 'none'?",
+  [
+   "Orphaning",
+   "Shadowing",
+   "Overlap",
+   "Duplication"
+  ],
+  [
+   0
+  ],
+  "Orphaning is a used object with no definition.",
+  "p.169"
+ ],
+ [
+  "05-52",
+  2,
+  "check",
+  "Does Policy Check change your configuration?",
+  [
+   "No, it only gives recommendations",
+   "Yes, it fixes issues",
+   "Only for duplicates",
+   "Only in workflow mode"
+  ],
+  [
+   0
+  ],
+  "Policy Check makes no changes.",
+  "p.169"
+ ],
+ [
+  "05-53",
+  2,
+  "meta",
+  "Which is true about meta fields?",
+  [
+   "They are comments, not config, and cannot be used as variables in scripts or templates",
+   "They can be used as $variables in scripts",
+   "They are only for policies",
+   "They are created in the Global ADOM only"
+  ],
+  [
+   0
+  ],
+  "Use ADOM-level metadata variables when you need a variable.",
+  "p.170"
+ ],
+ [
+  "05-54",
+  2,
+  "meta",
+  "How do you reference an ADOM-level metadata variable in a firewall address?",
+  [
+   "Type $ and pick the variable",
+   "Type # and pick it",
+   "Type @ and pick it",
+   "Use the CLI only"
+  ],
+  [
+   0
+  ],
+  "Type $ in a supported field to list variables (magnifying glass).",
+  "p.171"
+ ],
+ [
+  "05-55",
+  2,
+  "pkgstatus",
+  "Package status is Out-of-sync. What is the fix?",
+  [
+   "Retrieve then import policies",
+   "Install only",
+   "Re-register",
+   "Revert the ADOM"
+  ],
+  [
+   0
+  ],
+  "Out-of-sync means the device has local changes or a failed partial install. Retrieve, then import.",
+  "p.177"
+ ],
+ [
+  "05-56",
+  2,
+  "pkgstatus",
+  "In diagnose dvm device list you see pkg: modified and conf: in sync. What changed?",
+  [
+   "Only the policy package",
+   "Only device settings",
+   "Both",
+   "Neither"
+  ],
+  [
+   0
+  ],
+  "Only the policy package was modified, not the device-level settings.",
+  "p.175"
+ ],
+ [
+  "05-57",
+  3,
+  "import",
+  "You import only some policies from a device. What happens to the others at the next install?",
+  [
+   "They are deleted on the FortiGate",
+   "They stay",
+   "They are moved to a new package",
+   "They are disabled"
+  ],
+  [
+   0
+  ],
+  "FortiManager does not have them in the package, so they are removed.",
+  "p.179"
+ ],
+ [
+  "05-58",
+  2,
+  "import",
+  "Why is importing all objects from many devices a problem?",
+  [
+   "It fills the ADOM DB with unused objects",
+   "It deletes policies",
+   "It disables HA",
+   "It breaks FGFM"
+  ],
+  [
+   0
+  ],
+  "Choose deliberately: policy-dependent objects or all objects.",
+  "p.179"
+ ],
+ [
+  "05-59",
+  2,
+  "import",
+  "Where do you download the import report, and in which format?",
+  [
+   "On the Import Device page, as TXT",
+   "In System Settings, as PDF",
+   "In FortiGuard, as CSV",
+   "In the Task Monitor only"
+  ],
+  [
+   0
+  ],
+  "Download Import Report is on the Import Device page. It is TXT. Best practice is to download it.",
+  "p.181"
+ ],
+ [
+  "05-60",
+  2,
+  "wizard",
+  "What is the main benefit of Re-install Policy?",
+  [
+   "Pushing a policy with fewer steps for a quick change",
+   "Installing without a preview",
+   "Installing to all ADOMs",
+   "Importing a device"
+  ],
+  [
+   0
+  ],
+  "It skips the wizard because the target and package are already chosen.",
+  "p.185"
+ ],
+ [
+  "05-61",
+  2,
+  "wizard",
+  "When is Re-install Policy unavailable?",
+  [
+   "When the status is Never Installed",
+   "When the device is in HA",
+   "When Tcl is on",
+   "When the ADOM is locked"
+  ],
+  [
+   0
+  ],
+  "It needs a first policy installation to exist.",
+  "p.185"
+ ],
+ [
+  "05-62",
+  3,
+  "revision",
+  "What do ADOM revisions snapshot?",
+  [
+   "Policy packages, objects and VPN settings in the ADOM",
+   "Device-specific settings only",
+   "FortiGuard packages",
+   "The task list"
+  ],
+  [
+   0
+  ],
+  "ADOM revisions are not device-specific changes.",
+  "p.189"
+ ],
+ [
+  "05-63",
+  3,
+  "revision",
+  "You revert an ADOM revision. What do you lose?",
+  [
+   "All policy packages and object changes made after that revision",
+   "Only the last policy",
+   "The device DB",
+   "Nothing"
+  ],
+  [
+   0
+  ],
+  "Reverting loses every change made after that revision.",
+  "p.189"
+ ],
+ [
+  "05-64",
+  2,
+  "move",
+  "A device is moved to another ADOM. What happens to its policies and objects?",
+  [
+   "They do not move with it",
+   "They move automatically",
+   "Only used objects move",
+   "Only the package moves"
+  ],
+  [
+   0
+  ],
+  "Neither used nor unused objects nor shared packages move. Import a package afterwards.",
+  "p.190"
+ ],
+ [
+  "05-65",
+  3,
+  "move",
+  "Which command copies unused objects between ADOMs after moving a device?",
+  [
+   "execute fmpolicy copy-adom-object",
+   "execute adom copy",
+   "diagnose cdb copy",
+   "execute device move"
+  ],
+  [
+   0
+  ],
+  "execute fmpolicy copy-adom-object copies unused objects.",
+  "p.190"
+ ],
+ [
+  "05-66",
+  3,
+  "move",
+  "VPN Manager config after moving a device to another ADOM:",
+  [
+   "Does not move; reconfigure VPNs on the managed device",
+   "Moves automatically",
+   "Moves only in workflow mode",
+   "Is deleted from the device"
+  ],
+  [
+   0
+  ],
+  "Config of manager panes such as VPN Manager does not move.",
+  "p.190"
+ ],
+ [
+  "05-67",
+  2,
+  "lock",
+  "What does locking an ADOM do to your own device and package locks inside it?",
+  [
+   "Removes them automatically",
+   "Keeps them",
+   "Doubles them",
+   "Escalates them to admins"
+  ],
+  [
+   0
+  ],
+  "Locking an ADOM removes your own locks on devices and policy packages inside it.",
+  "p.195"
+ ],
+ [
+  "05-68",
+  2,
+  "lock",
+  "Which lock lets several admins work on separate packages in the same ADOM at once?",
+  [
+   "Policy package lock",
+   "ADOM lock",
+   "Workflow",
+   "Device lock only"
+  ],
+  [
+   0
+  ],
+  "A policy package lock leaves the ADOM unlocked. It does not lock the object DB.",
+  "p.194"
+ ],
+ [
+  "05-69",
+  3,
+  "lock",
+  "Per-Policy Lock cannot be used on:",
+  [
+   "Policies used by policy blocks",
+   "Policies with NAT",
+   "IPv6 policies",
+   "Policies with logging"
+  ],
+  [
+   0
+  ],
+  "You cannot lock policies that are used by policy blocks.",
+  "p.196"
+ ],
+ [
+  "05-70",
+  2,
+  "workflow",
+  "What must be true for an admin to approve a workflow session?",
+  [
+   "They are in an Approval Group with access to the ADOM, whatever their profile",
+   "They are Super_Admin",
+   "They created the session",
+   "They are in the root ADOM"
+  ],
+  [
+   0
+  ],
+  "Super_Admin is not enough. The admin must be in an approval group.",
+  "p.199"
+ ],
+ [
+  "05-71",
+  2,
+  "workflow",
+  "What happens when you enable workflow mode?",
+  [
+   "All management sessions are terminated",
+   "Nothing",
+   "ADOMs are deleted",
+   "All policies are locked forever"
+  ],
+  [
+   0
+  ],
+  "Notify admins first so they can save their work.",
+  "p.197"
+ ],
+ [
+  "05-72",
+  3,
+  "workflow",
+  "An approved session needs to be undone. Which action do you use?",
+  [
+   "Revert, which also undoes later sessions and creates a new session to resubmit",
+   "Reject",
+   "Discard",
+   "Repair"
+  ],
+  [
+   0
+  ],
+  "Revert undoes a previously approved session and any later ones.",
+  "p.202"
+ ],
+ [
+  "05-73",
+  2,
+  "workflow",
+  "A session was rejected. What can the approver do?",
+  [
+   "Repair it so it can be resubmitted as a new session",
+   "Approve it later",
+   "Nothing",
+   "Delete the ADOM"
+  ],
+  [
+   0
+  ],
+  "Rejected sessions can be repaired and resubmitted as new sessions.",
+  "p.204"
+ ],
+ [
+  "05-74",
+  2,
+  "workflow",
+  "A user's browser crashed with an open workflow session and the ADOM is locked. How do you clear it?",
+  [
+   "diagnose sys admin-session list then diagnose sys admin-session kill <id>",
+   "execute reboot",
+   "diagnose dvm lock reset",
+   "Wait 24 hours"
+  ],
+  [
+   0
+  ],
+  "Killing the session unlocks the ADOM immediately.",
+  "p.203"
+ ],
+ [
+  "06-15",
+  1,
+  "global",
+  "Where do you open the global policy database?",
+  [
+   "ADOM selector > Global Database",
+   "System Settings > Network",
+   "FortiGuard > Settings",
+   "Fabric View"
+  ],
+  [
+   0
+  ],
+  "Choose Global Database in the ADOM selector.",
+  "p.212"
+ ],
+ [
+  "06-16",
+  2,
+  "global",
+  "Which statement about header policy is correct?",
+  [
+   "It sits at the top of the policy package in each ADOM that receives it",
+   "It sits at the bottom",
+   "It is installed only on HQ",
+   "It replaces ADOM policies"
+  ],
+  [
+   0
+  ],
+  "Header policies sit at the top and are evaluated first. Footer policies sit at the bottom.",
+  "p.212"
+ ],
+ [
+  "06-17",
+  2,
+  "global",
+  "A global policy package has been assigned. Is it already on the FortiGate?",
+  [
+   "No, you still install the ADOM policy package on the devices",
+   "Yes, immediately",
+   "Only for HQ",
+   "Only after reboot"
+  ],
+  [
+   0
+  ],
+  "Assignment puts global rules into an ADOM package. You must install it.",
+  "p.215"
+ ],
+ [
+  "06-18",
+  2,
+  "global",
+  "Which assign options exist? (Choose 3)",
+  [
+   "Assign used objects only",
+   "Assign all objects",
+   "Automatically install policies on ADOM devices",
+   "Assign to HA clusters only",
+   "Assign to FortiGuard"
+  ],
+  [
+   0,
+   1,
+   2
+  ],
+  "These are the assignment options.",
+  "p.214"
+ ],
+ [
+  "06-19",
+  2,
+  "global",
+  "After a successful assign and install, what status does the global package show?",
+  [
+   "Up to date",
+   "Imported",
+   "Synchronized",
+   "Conflict"
+  ],
+  [
+   0
+  ],
+  "The status becomes Up to date.",
+  "p.214"
+ ],
+ [
+  "06-20",
+  3,
+  "global",
+  "Can you edit or move the header and footer policies inside the ADOM package?",
+  [
+   "No, they can only be edited in the global ADOM",
+   "Yes, freely",
+   "Only footer ones",
+   "Only in workflow mode"
+  ],
+  [
+   0
+  ],
+  "Global objects and header or footer rules can only be edited in the global ADOM.",
+  "p.215"
+ ],
+ [
+  "06-21",
+  2,
+  "fabric",
+  "How do you open the physical or logical topology?",
+  [
+   "Fabric View > Physical Topology or Logical Topology",
+   "Device Manager > Add Device",
+   "System Settings > Task Monitor",
+   "Policy & Objects > Tools"
+  ],
+  [
+   0
+  ],
+  "Use Fabric View. Right-click a device and choose Fabric Topology to see its location.",
+  "p.221"
+ ],
+ [
+  "06-22",
+  3,
+  "fabric",
+  "Which standards does the Security Rating tie into?",
+  [
+   "FSBP and PCI",
+   "ISO 27001 only",
+   "HIPAA only",
+   "None"
+  ],
+  [
+   0
+  ],
+  "It includes security controls tied to FSBP and PCI compliance.",
+  "p.220"
+ ],
+ [
+  "06-23",
+  2,
+  "fabric",
+  "The overall Security Rating is shown as:",
+  [
+   "A letter grade with a point score you can drill into",
+   "A traffic light only",
+   "A percentage only",
+   "A list of CVEs"
+  ],
+  [
+   0
+  ],
+  "You get an overall letter grade and a point score, with drill-down into sub-categories.",
+  "p.220"
+ ],
+ [
+  "06-24",
+  2,
+  "fabric",
+  "Cloud Orchestration in Fabric View can orchestrate:",
+  [
+   "FortiGate autoscaling groups on AWS",
+   "FortiManager HA",
+   "FortiGuard updates",
+   "Local admin accounts"
+  ],
+  [
+   0
+  ],
+  "It can orchestrate FortiGate ASG on AWS.",
+  "p.219"
+ ],
+ [
+  "06-25",
+  3,
+  "global",
+  "You assign global package B to an ADOM policy package that already has global package A assigned. What happens?",
+  [
+   "A is removed and replaced by B",
+   "Both are applied",
+   "B is rejected",
+   "A moves to the footer"
+  ],
+  [
+   0
+  ],
+  "Only one global package can be assigned to an individual ADOM policy package.",
+  "p.215"
+ ],
+ [
+  "07-35",
+  3,
+  "nat",
+  "Both FortiManager and the FortiGate are behind NAT. Who rebuilds a dropped tunnel?",
+  [
+   "Only the FortiGate",
+   "Only FortiManager",
+   "Both",
+   "Neither"
+  ],
+  [
+   0
+  ],
+  "FortiManager treats the NATed FortiGate as unreachable. The FortiGate announces itself and rebuilds.",
+  "p.230"
+ ],
+ [
+  "07-36",
+  3,
+  "nat",
+  "On FortiManager, which setting stores the NATed IP for you during discovery?",
+  [
+   "set mgmt-addr under config system admin setting",
+   "set fmg under config system dm",
+   "set nat-ip under config system global",
+   "set mgmt-ip under config system interface"
+  ],
+  [
+   0
+  ],
+  "mgmt-addr (and mgmt-fqdn) on FortiManager is the recommended method.",
+  "p.228"
+ ],
+ [
+  "07-37",
+  2,
+  "keepalive",
+  "What is the unit of fgfm-sock-timeout?",
+  [
+   "Seconds",
+   "Minutes",
+   "Hours",
+   "Milliseconds"
+  ],
+  [
+   0
+  ],
+  "It is the maximum idle time of the FGFM socket, in seconds.",
+  "p.231"
+ ],
+ [
+  "07-38",
+  3,
+  "recovery",
+  "Which timer is not configurable and decides when the FortiGate undoes a change that broke FGFM?",
+  [
+   "The 15-minute recovery timer",
+   "fgfm-sock-timeout",
+   "fgfm_keepalive_itvl",
+   "The reboot timer"
+  ],
+  [
+   0
+  ],
+  "It is fixed at 15 minutes and is not based on sock timeout.",
+  "p.233"
+ ],
+ [
+  "07-39",
+  3,
+  "recovery",
+  "During an install the FortiGate applies the set commands where?",
+  [
+   "In memory only; nothing is written to the config file until the connection is confirmed",
+   "To flash immediately",
+   "To both memory and flash",
+   "To the FortiAnalyzer"
+  ],
+  [
+   0
+  ],
+  "That is why a reboot can recover the old config from the saved file.",
+  "p.233"
+ ],
+ [
+  "07-40",
+  2,
+  "rma",
+  "Which command changes the stored password of a managed device?",
+  [
+   "execute device replace pw",
+   "execute device password",
+   "diagnose dvm pw",
+   "execute passwd device"
+  ],
+  [
+   0
+  ],
+  "execute device replace pw <devname> <password>.",
+  "p.235"
+ ],
+ [
+  "07-41",
+  2,
+  "perf",
+  "You want a live list of processes ordered by CPU. Which command?",
+  [
+   "execute top",
+   "execute iotop",
+   "get system status",
+   "diagnose debug crashlog read"
+  ],
+  [
+   0
+  ],
+  "execute top is the live process view. iotop is for disk I/O.",
+  "p.241"
+ ],
+ [
+  "07-42",
+  2,
+  "perf",
+  "Which command lists the disk partitions layout and status?",
+  [
+   "diagnose system print partitions",
+   "get system partition",
+   "execute disk",
+   "diagnose sys fsck harddisk"
+  ],
+  [
+   0
+  ],
+  "diagnose system print partitions. df shows free space.",
+  "p.239"
+ ],
+ [
+  "07-43",
+  2,
+  "perf",
+  "Where are the FortiAnalyzer log and report data stored on the FortiManager disk layout?",
+  [
+   "/Storage",
+   "/var",
+   "/tmp",
+   "/dev/shm"
+  ],
+  [
+   0
+  ],
+  "/var is FortiManager database storage, /Storage holds FortiAnalyzer log and report data, /drive0 FortiAnalyzer archives and postgres.",
+  "p.243"
+ ],
+ [
+  "07-44",
+  2,
+  "task",
+  "What does diagnose dvm proc list show?",
+  [
+   "Running processes and pending tasks, with ADOM, user, title and source",
+   "CPU only",
+   "Routes",
+   "FortiGuard status"
+  ],
+  [
+   0
+  ],
+  "A stuck task blocks the others.",
+  "p.244"
+ ],
+ [
+  "07-45",
+  3,
+  "task",
+  "diagnose dvm task reset has what effect?",
+  [
+   "Erases all existing tasks and task history, then FortiManager restarts",
+   "Keeps tasks",
+   "Only clears one task",
+   "Restarts FGFM"
+  ],
+  [
+   0
+  ],
+  "Try repair first. It keeps data where possible.",
+  "p.244"
+ ],
+ [
+  "07-46",
+  2,
+  "task",
+  "Which command shows global database lock states?",
+  [
+   "diagnose dvm lockinfo",
+   "diagnose cdb lock",
+   "execute lock list",
+   "get system lock"
+  ],
+  [
+   0
+  ],
+  "diagnose dvm lockinfo prints the database lock states (pending read/write, reserved, shared). Fortinet's CLI reference spells it lockinfo.",
+  "p.244"
+ ],
+ [
+  "07-47",
+  2,
+  "debug",
+  "Which debug covers ADOM-to-device database copy and policy package import?",
+  [
+   "diagnose debug application securityconsole 255",
+   "diagnose debug application dmapi 255",
+   "diagnose debug application fgfmsd 255",
+   "diagnose debug application update -1"
+  ],
+  [
+   0
+  ],
+  "securityconsole is the copy and import process. dmapi is device operations.",
+  "p.245"
+ ],
+ [
+  "07-48",
+  2,
+  "debug",
+  "Which debug covers device registration, deletion, refresh, auto-updates and resync?",
+  [
+   "diagnose debug application dmapi 255",
+   "diagnose debug application depmanager 255",
+   "diagnose debug application securityconsole 255",
+   "diagnose debug application fgfmd 255"
+  ],
+  [
+   0
+  ],
+  "dmapi covers device-level operations.",
+  "p.245"
+ ],
+ [
+  "07-49",
+  2,
+  "debug",
+  "How do you switch off every debug you have enabled?",
+  [
+   "diagnose debug reset",
+   "diagnose debug disable",
+   "diagnose debug off",
+   "execute debug clear"
+  ],
+  [
+   0
+  ],
+  "Check with diagnose debug info first, and reset afterwards.",
+  "p.245"
+ ],
+ [
+  "07-50",
+  2,
+  "power",
+  "Which is a best practice to avoid database damage?",
+  [
+   "Shut down gracefully with execute shutdown or the GUI",
+   "Pull the power for a restart",
+   "Skip the upgrade path",
+   "Run checks while admins are logged in"
+  ],
+  [
+   0
+  ],
+  "A hard shutdown can damage the internal DB.",
+  "p.248"
+ ],
+ [
+  "07-51",
+  3,
+  "dbintegrity",
+  "Which command checks and corrects duplicate VDOM entries in the device manager DBs?",
+  [
+   "diagnose dvm check-integrity",
+   "diagnose cdb check policy-packages",
+   "diagnose sys fsck harddisk",
+   "execute fmpolicy print-device-database"
+  ],
+  [
+   0
+  ],
+  "check-integrity covers memberships, device states, lock states and duplicate VDOMs.",
+  "p.250"
+ ],
+ [
+  "07-52",
+  3,
+  "dbintegrity",
+  "Which command verifies and corrects dynamic mappings and removes invalid ones?",
+  [
+   "diagnose cdb check policy-packages",
+   "diagnose cdb check adom-integrity",
+   "diagnose dvm check-integrity",
+   "diagnose cdb check update-devinfo"
+  ],
+  [
+   0
+  ],
+  "policy-packages checks dynamic mappings.",
+  "p.250"
+ ],
+ [
+  "07-53",
+  3,
+  "dbintegrity",
+  "A scheduled integrity run reports a possible problem. What do you do?",
+  [
+   "Rerun the commands yourself to fix it; the scheduled run does not make corrections",
+   "Nothing, it already fixed it",
+   "Reboot",
+   "Delete the ADOM"
+  ],
+  [
+   0
+  ],
+  "The scheduled run reports only.",
+  "p.249"
+ ],
+ [
+  "07-54",
+  2,
+  "policycli",
+  "Which command dumps the whole device config held on FortiManager?",
+  [
+   "execute fmpolicy print-device-database",
+   "execute fmpolicy print-adom-object",
+   "diagnose dvm device list",
+   "get system status"
+  ],
+  [
+   0
+  ],
+  "It is very verbose (15,000+ lines). Use upload-print-log for a server.",
+  "p.256"
+ ],
+ [
+  "07-55",
+  2,
+  "policycli",
+  "Which protocols can execute fmpolicy upload-print-log use?",
+  [
+   "FTP, SFTP or SCP",
+   "HTTP only",
+   "TFTP only",
+   "SMB only"
+  ],
+  [
+   0
+  ],
+  "FTP, SFTP or SCP. Not HTTP.",
+  "p.256"
+ ],
+ [
+  "07-56",
+  3,
+  "policycli",
+  "What does it mean when the device DB shows a policy that the ADOM package lacks?",
+  [
+   "The device has a different version; the newest package version may not have been installed",
+   "FortiManager is corrupt",
+   "HA failed",
+   "The FortiGate is in standby"
+  ],
+  [
+   0
+  ],
+  "Compare print-device-database with print-adom-package. GUI alternative: Policy Package Diff.",
+  "p.258"
+ ],
+ [
+  "07-57",
+  2,
+  "reload",
+  "A failed reload updates which DB from which source?",
+  [
+   "Device-level DB from the revision history DB",
+   "ADOM DB from the device",
+   "Revision DB from the ADOM",
+   "FortiGuard DB"
+  ],
+  [
+   0
+  ],
+  "A reload updates the device-level DB from the revision history DB.",
+  "p.261"
+ ],
+ [
+  "07-58",
+  3,
+  "import",
+  "Why does an import fail for an address bound to different interfaces on each side?",
+  [
+   "FortiManager can create a dynamic mapping for different values but not when the associated interface differs",
+   "Because the object is too large",
+   "Because FGFM is down",
+   "Because the policy is IPv6"
+  ],
+  [
+   0
+  ],
+  "That is the interface binding contradiction.",
+  "p.263"
+ ],
+ [
+  "07-59",
+  3,
+  "import",
+  "After fixing the conflicting object, what must you do?",
+  [
+   "Re-import the policy package",
+   "Install immediately",
+   "Rebuild the ADOM",
+   "Reboot FortiManager"
+  ],
+  [
+   0
+  ],
+  "Installing first would delete the failed policies.",
+  "p.264"
+ ],
+ [
+  "07-60",
+  3,
+  "copy",
+  "What is the first thing that happens when you install a policy package?",
+  [
+   "ADOM-level objects and policies are copied to the device DB",
+   "The FortiGate reboots",
+   "A script runs",
+   "FortiGuard updates"
+  ],
+  [
+   0
+  ],
+  "That is the Copy stage. If it fails, the device DB is restored.",
+  "p.265"
+ ],
+ [
+  "07-61",
+  3,
+  "copy",
+  "Where do you find the failing message of a Copy Failed?",
+  [
+   "View Progress Report",
+   "FortiGuard > Packages",
+   "System Settings > Network",
+   "Fabric View"
+  ],
+  [
+   0
+  ],
+  "View Progress Report shows the failing message and View Install Log shows CLI commands not accepted.",
+  "p.265"
+ ]
+]

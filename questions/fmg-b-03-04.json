@@ -1,0 +1,896 @@
+[
+ [
+  "03-34",
+  1,
+  "fgfm",
+  "Which protocol carries all FortiManager to FortiGate management traffic?",
+  [
+   "FGFM over TCP 541",
+   "SNMP over UDP 161",
+   "HTTPS over TCP 8443",
+   "SSH over TCP 22 only"
+  ],
+  [
+   0
+  ],
+  "FGFM is the management protocol. It runs as a secure tunnel over TCP 541, so it works through port-based NAT.",
+  "p.104"
+ ],
+ [
+  "03-35",
+  2,
+  "fgfm",
+  "Which statement about the 169.254.0.0/16 addresses in FGFM is correct?",
+  [
+   "They are link-local addresses used for management traffic inside the tunnel",
+   "They must be routed across the WAN",
+   "They are assigned by DHCP on the FortiGate LAN",
+   "They are only used by FortiGate HA"
+  ],
+  [
+   0
+  ],
+  "Management traffic inside the FGFM tunnel uses link-local 169.254.0.0/16 addresses. 169.254.0.1 is reserved for FortiManager.",
+  "p.104"
+ ],
+ [
+  "03-36",
+  2,
+  "register",
+  "You are adding a FortiGate that runs FortiOS 6.2. Which login method must you use in Add Device?",
+  [
+   "Legacy device login (username and password)",
+   "OAuth",
+   "Certificate login",
+   "Pre-shared key only"
+  ],
+  [
+   0
+  ],
+  "Legacy login is required for FortiOS 6.4.x and older. OAuth is for newer versions.",
+  "p.88"
+ ],
+ [
+  "03-37",
+  2,
+  "register",
+  "During Add Device with OAuth no log-in window appears. What is the most likely cause?",
+  [
+   "The browser is blocking pop-ups for FortiManager",
+   "The FortiGate has no licence",
+   "FGFM uses UDP",
+   "The device is in HA"
+  ],
+  [
+   0
+  ],
+  "OAuth opens a pop-up so you can log in to the FortiGate. Allow pop-ups for the FortiManager address.",
+  "p.87"
+ ],
+ [
+  "03-38",
+  2,
+  "register",
+  "Which information does discovery show before you finish adding a device? (Choose 3)",
+  [
+   "Model and firmware build",
+   "Serial number",
+   "HA status",
+   "Full routing table",
+   "Its entire policy count by hit"
+  ],
+  [
+   0,
+   1,
+   2
+  ],
+  "Discovery shows IP, hostname, admin username, model, firmware (build), serial number and HA status.",
+  "p.89"
+ ],
+ [
+  "03-39",
+  2,
+  "register",
+  "What gets created in the revision history when a device is added and imported?",
+  [
+   "An initial configuration file containing the full config, including used and orphaned objects",
+   "Nothing until the first install",
+   "Only the interface list",
+   "A copy of the FortiGate firmware"
+  ],
+  [
+   0
+  ],
+  "FortiManager creates an initial config file in the revision history, and also retrieves the support contract and IPS signatures.",
+  "p.90"
+ ],
+ [
+  "03-40",
+  2,
+  "model",
+  "A model device can be linked to the real FortiGate using which values?",
+  [
+   "Serial number or pre-shared key",
+   "MAC address only",
+   "Hostname only",
+   "Management IP only"
+  ],
+  [
+   0
+  ],
+  "You link by serial number, or by pre-shared key if you do not know the exact model.",
+  "p.91"
+ ],
+ [
+  "03-41",
+  3,
+  "model",
+  "You built a model device and linked it by serial number. Which statement about step 2 is correct?",
+  [
+   "The command still needs a pre-shared key value, but any text works",
+   "No key is needed at all",
+   "You must use the FortiManager serial as the key",
+   "The command is not needed"
+  ],
+  [
+   0
+  ],
+  "A pre-shared key is required in the register-device command in all cases. If the model is linked by serial number any text can be typed.",
+  "p.92"
+ ],
+ [
+  "03-42",
+  2,
+  "model",
+  "What happens to the config on a FortiGate after it registers against a model device?",
+  [
+   "The config built in FortiManager overwrites the FortiGate's config",
+   "The FortiGate keeps its own config",
+   "The two are merged",
+   "It is only compared"
+  ],
+  [
+   0
+  ],
+  "Model devices are for new deployments with no existing config. The FortiManager config overwrites the unit after it registers.",
+  "p.91"
+ ],
+ [
+  "03-43",
+  2,
+  "model",
+  "Which items can a device blueprint pre-define? (Choose 3)",
+  [
+   "Device groups",
+   "A policy package",
+   "Provisioning templates",
+   "The FortiGate firmware licence",
+   "The admin's password"
+  ],
+  [
+   0,
+   1,
+   2
+  ],
+  "A blueprint can pre-define device groups, CLI templates, a policy package and provisioning templates, and is applied automatically on registration.",
+  "p.93"
+ ],
+ [
+  "03-44",
+  2,
+  "register",
+  "A FortiGate starts the registration request from its own GUI. Do you need FMG-Access enabled on its interface?",
+  [
+   "No, it is not needed when the FortiGate initiates",
+   "Yes, always",
+   "Only for HA",
+   "Only on the WAN port"
+  ],
+  [
+   0
+  ],
+  "No need to enable FGFM access on a port when the FortiGate sends the request.",
+  "p.94"
+ ],
+ [
+  "03-45",
+  1,
+  "register",
+  "Where do you send a registration request from on the FortiGate GUI?",
+  [
+   "Security Fabric > Fabric Connectors > Central Management",
+   "Network > Interfaces",
+   "System > Firmware",
+   "Log & Report > Forward Traffic"
+  ],
+  [
+   0
+  ],
+  "Security Fabric > Fabric Connectors > Central Management. Enter the FortiManager IP.",
+  "p.94"
+ ],
+ [
+  "03-46",
+  2,
+  "register",
+  "Where do you add several FortiGates at once by IP, username and password?",
+  [
+   "Device Manager > Managed Devices > More > Add Multiple Devices",
+   "System Settings > Network",
+   "Policy & Objects > Tools",
+   "FortiGuard > Settings"
+  ],
+  [
+   0
+  ],
+  "Add Multiple Devices is under More in Managed Devices. Policy packages are not created automatically.",
+  "p.96"
+ ],
+ [
+  "03-47",
+  2,
+  "register",
+  "A device appears in Unauthorized Devices. Can it be authorised into any ADOM?",
+  [
+   "Yes, into a different previously created ADOM",
+   "No, only the root ADOM",
+   "Only the Global ADOM",
+   "Only if it is in HA"
+  ],
+  [
+   0
+  ],
+  "You can authorise it into a different ADOM that already exists.",
+  "p.95"
+ ],
+ [
+  "03-48",
+  2,
+  "ha",
+  "How is the HA status of a managed FortiGate cluster controlled in FortiManager?",
+  [
+   "HA configuration is read-only, except you can promote a secondary to primary",
+   "Fully editable",
+   "Only editable by Super_Admin",
+   "Only editable in the Global ADOM"
+  ],
+  [
+   0
+  ],
+  "HA config is read-only in FortiManager. The exception is promoting a secondary to primary.",
+  "p.100"
+ ],
+ [
+  "03-49",
+  3,
+  "ha",
+  "A local change to the HA parameters of a FortiGate cluster is made on the unit. What status does FortiManager show?",
+  [
+   "It does not cause an out-of-sync state",
+   "Out of Sync",
+   "Conflict",
+   "Modified"
+  ],
+  [
+   0
+  ],
+  "HA parameters do not change the system checksum (get system mgmt-csum), so they do not cause out-of-sync.",
+  "p.100"
+ ],
+ [
+  "03-50",
+  2,
+  "chassis",
+  "Where do you enable chassis management for FortiGate 5000 series?",
+  [
+   "System Settings > Advanced > Misc Settings > Chassis Management",
+   "Device Manager > Add Device",
+   "Policy & Objects > Tools",
+   "FortiGuard > Settings"
+  ],
+  [
+   0
+  ],
+  "Enable Chassis Management under System Settings > Advanced > Misc Settings, then add the chassis using the shelf manager IP.",
+  "p.98"
+ ],
+ [
+  "03-51",
+  2,
+  "discover",
+  "Which command run on the FortiGate shows every command FortiManager sends during discovery?",
+  [
+   "diagnose debug cli 8",
+   "diagnose sniffer packet any",
+   "get system status",
+   "execute fgfm show"
+  ],
+  [
+   0
+  ],
+  "diagnose debug cli 8 shows the CLI commands received while the device is added.",
+  "p.106"
+ ],
+ [
+  "03-52",
+  3,
+  "discover",
+  "FortiManager is in offline mode after a restore. What happens when you add a device?",
+  [
+   "Discovery fails until you disable offline mode",
+   "Discovery works but is slow",
+   "The device is added as Unauthorized",
+   "It adds the device as a model device"
+  ],
+  [
+   0
+  ],
+  "Offline mode is turned on automatically after a restore and blocks discovery. Disable it.",
+  "p.107"
+ ],
+ [
+  "03-53",
+  2,
+  "template",
+  "Why are templates sometimes missing a setting you expect?",
+  [
+   "Templates are based on the ADOM version, so some settings may not be available",
+   "Templates only support HQ devices",
+   "The licence expired",
+   "Templates cannot use DNS"
+  ],
+  [
+   0
+  ],
+  "Provisioning templates depend on the ADOM version, so a setting that does not exist in that version will not appear.",
+  "p.77"
+ ],
+ [
+  "03-54",
+  2,
+  "template",
+  "Which command exports a system template (profile) from an ADOM?",
+  [
+   "execute fmprofile export-profile",
+   "execute template export",
+   "diagnose dvm export",
+   "execute backup profile"
+  ],
+  [
+   0
+  ],
+  "In the CLI templates are called profiles: execute fmprofile export-profile <ADOM> <profile-id> <file>.",
+  "p.79"
+ ],
+ [
+  "03-55",
+  3,
+  "template",
+  "Before you copy a system template to another ADOM, what should be true?",
+  [
+   "Both ADOMs should run the same firmware version",
+   "Both ADOMs must be Backup mode",
+   "The ADOMs must have identical names",
+   "The template must be deleted from the source"
+  ],
+  [
+   0
+  ],
+  "Both ADOMs should run the same firmware version for the exported profile to import cleanly.",
+  "p.79"
+ ],
+ [
+  "03-56",
+  2,
+  "register",
+  "In which situation is Import Later a good choice?",
+  [
+   "You are not sure how to organise existing policies and want only device settings added first",
+   "You want to skip registration",
+   "You want to avoid FGFM",
+   "You want to bypass licensing"
+  ],
+  [
+   0
+  ],
+  "Import Later adds only device-level settings. Run Import Configuration when you are ready.",
+  "p.90"
+ ],
+ [
+  "03-57",
+  3,
+  "register",
+  "You authorised a device and ran the first install. The FortiGate lost its policies. What was missed?",
+  [
+   "Import Configuration, so there was no policy package for the device",
+   "Backing up the ADOM",
+   "Enabling HA",
+   "Turning on auto-update"
+  ],
+  [
+   0
+  ],
+  "Authorising does not create a policy package. Without Import Configuration FortiManager has no policies to install.",
+  "p.95"
+ ],
+ [
+  "03-58",
+  2,
+  "fgfm",
+  "Which process is used on FortiManager for FGFM and which on the FortiGate?",
+  [
+   "fgfmsd on FortiManager, fgfmd on FortiGate",
+   "fgfmd on both",
+   "fgfmsd on both",
+   "fmgd on FortiManager, fgd on FortiGate"
+  ],
+  [
+   0
+  ],
+  "fgfmsd runs on FortiManager and fgfmd on the FortiGate.",
+  "p.104"
+ ],
+ [
+  "03-59",
+  2,
+  "fgfm",
+  "What does the FortiGate keepalive carry that FortiManager uses?",
+  [
+   "A checksum of the FortiGate config",
+   "The FortiGate's routing table",
+   "The full config",
+   "A list of admins"
+  ],
+  [
+   0
+  ],
+  "The keepalive carries a config checksum so FortiManager can work out sync status.",
+  "p.104"
+ ],
+ [
+  "03-60",
+  2,
+  "dvm",
+  "Which command tells you the serial number, IP, ADOM and firmware of every managed device?",
+  [
+   "diagnose dvm device list",
+   "get system status",
+   "diagnose fgfm session-list",
+   "execute device list"
+  ],
+  [
+   0
+  ],
+  "diagnose dvm device list shows OID, SN, HA mode, IP, name, ADOM, IPS and firmware for each device.",
+  "p.116"
+ ],
+ [
+  "04-36",
+  1,
+  "status",
+  "The Config Status of a device is Modified. What is the correct action?",
+  [
+   "Install the changes",
+   "Retrieve the config",
+   "Re-add the device",
+   "Revert"
+  ],
+  [
+   0
+  ],
+  "Modified means you changed the device DB on FortiManager and have not pushed it. Install.",
+  "p.115"
+ ],
+ [
+  "04-37",
+  2,
+  "status",
+  "A colleague changed a FortiGate directly on its GUI and auto-update was disabled. What can FortiManager show?",
+  [
+   "Synchronized, even though the configs differ",
+   "Out of Sync",
+   "Modified",
+   "Unknown"
+  ],
+  [
+   0
+  ],
+  "With auto-update disabled, local changes are not recorded, so FortiManager can show synchronized while the configs differ.",
+  "p.136"
+ ],
+ [
+  "04-38",
+  2,
+  "status",
+  "Which Config Status means FortiManager cannot reach the FortiGate or a partial install failed?",
+  [
+   "Unknown",
+   "Modified",
+   "Conflict",
+   "Auto-update"
+  ],
+  [
+   0
+  ],
+  "Unknown means FortiManager cannot determine the sync status. Fix connectivity, then retrieve.",
+  "p.115"
+ ],
+ [
+  "04-39",
+  3,
+  "status",
+  "Config Status is Conflict. Which statement is correct?",
+  [
+   "Changes exist on both FortiGate and FortiManager and the FortiGate changes were not retrieved",
+   "The device is offline",
+   "The device has no licence",
+   "The policy package is empty"
+  ],
+  [
+   0
+  ],
+  "Conflict means an install failed with changes on both sides. Retrieve or install to settle which wins.",
+  "p.115"
+ ],
+ [
+  "04-40",
+  2,
+  "dvm",
+  "In the output of diagnose dvm device list, what does conn: up refer to?",
+  [
+   "The FGFM tunnel to the device",
+   "The WAN link",
+   "HA sync",
+   "The licence"
+  ],
+  [
+   0
+  ],
+  "conn shows whether the FGFM tunnel is up or down.",
+  "p.116"
+ ],
+ [
+  "04-41",
+  3,
+  "dvm",
+  "A device shows db: modified and cond: pending. What does that tell you?",
+  [
+   "Changes were made in FortiManager and not installed yet",
+   "The tunnel is down",
+   "The device is out of sync",
+   "The licence expired"
+  ],
+  [
+   0
+  ],
+  "dev-db modified with cond pending means the device DB changed on FortiManager and has not been installed.",
+  "p.116"
+ ],
+ [
+  "04-42",
+  2,
+  "install",
+  "What does Install Preview show?",
+  [
+   "The exact CLI that the next install will send, for device-level changes",
+   "All ADOM-level objects",
+   "The FortiGate logs",
+   "The licence status"
+  ],
+  [
+   0
+  ],
+  "Install Preview shows the exact CLI for device-level changes. It does not cover ADOM-level policy changes.",
+  "p.117"
+ ],
+ [
+  "04-43",
+  2,
+  "install",
+  "Which command shows the status and uptime of the FGFM tunnels for all managed devices?",
+  [
+   "diagnose fgfm session-list",
+   "get system status",
+   "diagnose dvm device list",
+   "execute fgfm uptime"
+  ],
+  [
+   0
+  ],
+  "diagnose fgfm session-list lists the tunnels, connecting IP and link-local addresses.",
+  "p.118"
+ ],
+ [
+  "04-44",
+  2,
+  "install",
+  "What does Refresh Device recover?",
+  [
+   "Serial number, firmware, support contracts and HA cluster members",
+   "The policy package",
+   "The ADOM revisions",
+   "The FortiGuard packages"
+  ],
+  [
+   0
+  ],
+  "Refresh Device re-establishes the connection and recovers the basic information.",
+  "p.118"
+ ],
+ [
+  "04-45",
+  2,
+  "install",
+  "Which Install Wizard option sends only device-level settings?",
+  [
+   "Install Device Settings (only)",
+   "Install Policy Package & Device Settings",
+   "Re-install Policy",
+   "Quick Install"
+  ],
+  [
+   0
+  ],
+  "Install Device Settings (only) pushes device-level config. Policy and object changes are not installed.",
+  "p.123"
+ ],
+ [
+  "04-46",
+  2,
+  "install",
+  "What happens on every successful install?",
+  [
+   "A new revision history entry is created",
+   "The ADOM is locked",
+   "The FortiGate reboots",
+   "The policy package is deleted"
+  ],
+  [
+   0
+  ],
+  "FortiManager creates a new revision on each successful install.",
+  "p.125"
+ ],
+ [
+  "04-47",
+  3,
+  "install",
+  "You must preview changes and may need to cancel. Which tool do you use?",
+  [
+   "Install Wizard",
+   "Quick Install (Device DB)",
+   "A script on Remote FortiGate Directly",
+   "Tcl script"
+  ],
+  [
+   0
+  ],
+  "Only the Install Wizard gives a preview and a cancel option. Quick Install and Remote FortiGate Directly do not.",
+  "p.126"
+ ],
+ [
+  "04-48",
+  2,
+  "revision",
+  "What does Retrieve Config do?",
+  [
+   "Creates a new revision from the FortiGate's current config",
+   "Reverts the device DB",
+   "Installs the policy package",
+   "Deletes the old revisions"
+  ],
+  [
+   0
+  ],
+  "Retrieve Config creates a revision from the current FortiGate config and resynchronises FortiManager.",
+  "p.134"
+ ],
+ [
+  "04-49",
+  3,
+  "revision",
+  "After you revert a revision, what must you still do? (Choose 2)",
+  [
+   "Install the reverted settings on the FortiGate",
+   "Run Import Configuration to sync the policy package",
+   "Re-register the device",
+   "Rebuild the ADOM"
+  ],
+  [
+   0,
+   1
+  ],
+  "Revert only changes the device DB. Install it, and run Import Configuration because revert does not touch policy packages.",
+  "p.135"
+ ],
+ [
+  "04-50",
+  2,
+  "revision",
+  "Which revision does the green tick mark?",
+  [
+   "The one matching the device DB config, usually in sync with the FortiGate",
+   "The oldest revision",
+   "The revision with errors",
+   "The one made by an admin"
+  ],
+  [
+   0
+  ],
+  "The green check shows the revision matching the device DB.",
+  "p.135"
+ ],
+ [
+  "04-51",
+  2,
+  "revision",
+  "Which revisions can show a View Install Log?",
+  [
+   "Only entries with status Installed",
+   "All entries",
+   "Only retrieved entries",
+   "Only reverted entries"
+  ],
+  [
+   0
+  ],
+  "The install log exists only for installed entries and shows commands sent, accepted and rejected.",
+  "p.133"
+ ],
+ [
+  "04-52",
+  2,
+  "revision",
+  "What can Revision Diff compare a revision with? (Choose 3)",
+  [
+   "The previous version",
+   "A specific version",
+   "The factory default",
+   "The ADOM database",
+   "A FortiGuard package"
+  ],
+  [
+   0,
+   1,
+   2
+  ],
+  "Revision Diff can compare to the previous version, a specific version or the factory default.",
+  "p.133"
+ ],
+ [
+  "04-53",
+  2,
+  "auto",
+  "How do you turn off automatic update?",
+  [
+   "set auto-update disable under config system admin setting",
+   "set auto-sync off under config system global",
+   "set update disable under config system dm",
+   "It cannot be turned off"
+  ],
+  [
+   0
+  ],
+  "config system admin setting, then set auto-update disable. Default is enabled.",
+  "p.136"
+ ],
+ [
+  "04-54",
+  2,
+  "script",
+  "Which script type does not use the FGFM tunnel?",
+  [
+   "Tcl",
+   "CLI",
+   "Jinja CLI template",
+   "Both use FGFM"
+  ],
+  [
+   0
+  ],
+  "Tcl scripts use SSH, so they need SSH credentials. CLI scripts use FGFM.",
+  "p.142"
+ ],
+ [
+  "04-55",
+  2,
+  "script",
+  "How do you enable Tcl scripts in the GUI?",
+  [
+   "set show_tcl_script enable under config system admin setting",
+   "set tcl enable under config system global",
+   "Install a licence",
+   "They are always visible"
+  ],
+  [
+   0
+  ],
+  "config system admin setting, set show_tcl_script enable.",
+  "p.142"
+ ],
+ [
+  "04-56",
+  2,
+  "script",
+  "Which script targets can be scheduled?",
+  [
+   "Device Database and Remote FortiGate Directly",
+   "Policy Package or ADOM Database",
+   "All three",
+   "None"
+  ],
+  [
+   0
+  ],
+  "You cannot schedule scripts on a Policy Package or ADOM Database.",
+  "p.145"
+ ],
+ [
+  "04-57",
+  2,
+  "script",
+  "In a CLI script, a line starts with #. What happens?",
+  [
+   "It is a comment and does not execute",
+   "It is run as root",
+   "It is a Jinja variable",
+   "It causes a parse error"
+  ],
+  [
+   0
+  ],
+  "A line starting with # is a comment and will not execute.",
+  "p.147"
+ ],
+ [
+  "04-58",
+  3,
+  "script",
+  "You get 'Device <name> failed-1'. Which is a likely cause?",
+  [
+   "The script has no end statement, or the device is not synchronised",
+   "The FortiGate has no licence",
+   "The script has a comment",
+   "FGFM uses UDP"
+  ],
+  [
+   0
+  ],
+  "failed-1 is usually a problem at the end of the script or an unsynchronised FortiGate. Add end and retrieve the config.",
+  "p.149"
+ ],
+ [
+  "04-59",
+  2,
+  "script",
+  "Which console setting should be on the FortiGate so long script output works?",
+  [
+   "config system console, set output standard",
+   "set output more",
+   "set pager on",
+   "set baudrate 9600"
+  ],
+  [
+   0
+  ],
+  "Set the console output to standard so output is not paged.",
+  "p.147"
+ ],
+ [
+  "04-60",
+  2,
+  "group",
+  "What do you do before you can delete a device group?",
+  [
+   "Remove all devices from it",
+   "Delete the ADOM",
+   "Disable FGFM",
+   "Back up the group"
+  ],
+  [
+   0
+  ],
+  "To delete a group, remove all devices first. To delete an ADOM, delete all device groups first.",
+  "p.151"
+ ]
+]

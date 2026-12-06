@@ -1,0 +1,411 @@
+{
+ "subject": "FortiGate",
+ "note": "Run on the FortiGate CLI. Replace <...> with your own values.",
+ "groups": [
+  {
+   "id": "execute",
+   "title": "execute: do something (actions and maintenance)",
+   "cmds": [
+    {
+     "c": "execute ping <host>",
+     "d": "Send ICMP from the FortiGate itself. First test for reachability.",
+     "p": ""
+    },
+    {
+     "c": "execute ping-options source <ip>",
+     "d": "Set the source IP for later pings, to test from a specific interface address.",
+     "p": ""
+    },
+    {
+     "c": "execute traceroute <host>",
+     "d": "Show each hop to a destination. Finds where a path breaks.",
+     "p": ""
+    },
+    {
+     "c": "execute reboot",
+     "d": "Restart the FortiGate.",
+     "p": ""
+    },
+    {
+     "c": "execute shutdown",
+     "d": "Power the unit down cleanly.",
+     "p": ""
+    },
+    {
+     "c": "execute update-now",
+     "d": "Ask FortiGuard for the latest AV and IPS packages straight away.",
+     "p": ""
+    },
+    {
+     "c": "execute backup config <ftp|tftp|usb> ...",
+     "d": "Save the configuration to a server. Always do this before a big change.",
+     "p": ""
+    },
+    {
+     "c": "execute factoryreset",
+     "d": "Wipe the config back to defaults. Destroys everything.",
+     "p": ""
+    },
+    {
+     "c": "execute ha manage <id> <admin>",
+     "d": "Log in to another cluster member from the one you are on.",
+     "p": ""
+    },
+    {
+     "c": "execute ha failover set <id>",
+     "d": "Force a failover to test HA (or to move the primary role).",
+     "p": ""
+    },
+    {
+     "c": "execute central-mgmt register-device <fmg-serial> <key>",
+     "d": "Join a model device to FortiManager (second step after config system central-management). The course shows two arguments; the CLI reference also lists the FortiGate admin name and password, so press ? to see your build.",
+     "p": ""
+    },
+    {
+     "c": "execute dhcp lease-list",
+     "d": "Show the addresses the FortiGate has handed out as a DHCP server.",
+     "p": ""
+    },
+    {
+     "c": "execute tac report",
+     "d": "Collect the diagnostic report Fortinet support asks for.",
+     "p": ""
+    }
+   ]
+  },
+  {
+   "id": "get",
+   "title": "get: read the current state",
+   "cmds": [
+    {
+     "c": "get system status",
+     "d": "Version, serial number, uptime, HA mode and VDOM state. Always the first command.",
+     "p": ""
+    },
+    {
+     "c": "get system performance status",
+     "d": "CPU, memory and session load right now.",
+     "p": ""
+    },
+    {
+     "c": "get hardware status",
+     "d": "Model and hardware details.",
+     "p": ""
+    },
+    {
+     "c": "get system interface physical",
+     "d": "Link state and speed of each physical port.",
+     "p": ""
+    },
+    {
+     "c": "get system arp",
+     "d": "The ARP table: which MACs the FortiGate has learned.",
+     "p": ""
+    },
+    {
+     "c": "get router info routing-table all",
+     "d": "The active routing table. Shows which route would be used.",
+     "p": ""
+    },
+    {
+     "c": "get router info routing-table database",
+     "d": "Every route learned, including ones that lost to a better route.",
+     "p": ""
+    },
+    {
+     "c": "get router info ospf neighbor",
+     "d": "OSPF neighbours and their state.",
+     "p": ""
+    },
+    {
+     "c": "get router info bgp summary",
+     "d": "BGP peers, state and prefixes received.",
+     "p": ""
+    },
+    {
+     "c": "get system ha status",
+     "d": "HA role, members, uptime and sync state.",
+     "p": ""
+    },
+    {
+     "c": "get vpn ipsec tunnel summary",
+     "d": "Quick count of IPsec tunnels and which are up.",
+     "p": ""
+    },
+    {
+     "c": "get system central-management",
+     "d": "FortiManager settings on the FortiGate. With FortiManager HA, the course shows the serials of both members.",
+     "p": ""
+    },
+    {
+     "c": "get system mgmt-csum {global|vdom|all}",
+     "d": "The config checksum FortiManager compares for sync status.",
+     "p": ""
+    },
+    {
+     "c": "get system fortiguard-service status",
+     "d": "AV engine and signature versions, last update and expiry.",
+     "p": ""
+    }
+   ]
+  },
+  {
+   "id": "show",
+   "title": "show: read the configuration",
+   "cmds": [
+    {
+     "c": "show full-configuration",
+     "d": "Whole config including default values. Add | grep -f <text> to search it.",
+     "p": ""
+    },
+    {
+     "c": "show system interface",
+     "d": "Configured interfaces: IPs, access, roles.",
+     "p": ""
+    },
+    {
+     "c": "show firewall policy",
+     "d": "All firewall policies as written in the config (non-default values only).",
+     "p": ""
+    },
+    {
+     "c": "show router static",
+     "d": "The static routes you configured.",
+     "p": ""
+    },
+    {
+     "c": "show vpn ipsec phase1-interface",
+     "d": "IPsec phase 1 settings: peer, IKE version, proposals, DPD.",
+     "p": ""
+    }
+   ]
+  },
+  {
+   "id": "config",
+   "title": "config: change settings",
+   "cmds": [
+    {
+     "c": "config system interface\n  edit <port>\n    set ip <ip> <mask>\n    set allowaccess ping https ssh\n  next\nend",
+     "d": "Set an interface IP and which admin services may reach it.",
+     "p": ""
+    },
+    {
+     "c": "config router static\n  edit <id>\n    set dst <net> <mask>\n    set gateway <ip>\n    set device <port>\n  next\nend",
+     "d": "Add a static route.",
+     "p": ""
+    },
+    {
+     "c": "config firewall address\n  edit <name>\n    set subnet <net> <mask>\n  next\nend",
+     "d": "Create an address object for use in policies.",
+     "p": ""
+    },
+    {
+     "c": "config firewall policy\n  edit <id>\n    set srcintf <if>\n    set dstintf <if>\n    set srcaddr <a>\n    set dstaddr <a>\n    set action accept\n    set schedule always\n    set service ALL\n    set nat enable\n  next\nend",
+     "d": "A basic allow policy with NAT (real ones add logtraffic and security profiles). First match wins; unmatched traffic hits the implicit deny.",
+     "p": ""
+    },
+    {
+     "c": "config system dns\n  set primary <ip>\n  set secondary <ip>\nend",
+     "d": "Set the DNS servers the FortiGate itself uses.",
+     "p": ""
+    },
+    {
+     "c": "config system global\n  set admintimeout <minutes>\nend",
+     "d": "Idle time before an admin is logged out.",
+     "p": ""
+    },
+    {
+     "c": "config system central-management\n  set type fortimanager\n  set fmg <FMG IP>\nend",
+     "d": "Point the FortiGate at FortiManager (call-home config).",
+     "p": ""
+    },
+    {
+     "c": "config system ha\n  set mode a-p\n  set group-name <name>\n  set password <pw>\n  set hbdev <port> <priority>\n  set override disable\nend",
+     "d": "Basic active-passive HA settings. Both units need matching group name, password and mode.",
+     "p": ""
+    },
+    {
+     "c": "config vpn ipsec phase1-interface\n  edit <name>\n    set interface <wan>\n    set remote-gw <ip>\n    set psksecret <key>\n  next\nend",
+     "d": "Start of an IPsec tunnel: peer, interface and authentication.",
+     "p": ""
+    }
+   ]
+  },
+  {
+   "id": "diagnose",
+   "title": "diagnose: investigate and debug",
+   "cmds": [
+    {
+     "c": "diagnose sys top",
+     "d": "Live process list by CPU and memory on the FortiGate.",
+     "p": ""
+    },
+    {
+     "c": "diagnose sys session list",
+     "d": "Show the session table. Use after a filter to see one flow in detail.",
+     "p": ""
+    },
+    {
+     "c": "diagnose sys session filter <option> <value>",
+     "d": "Narrow session output, for example by src, dst or dport.",
+     "p": ""
+    },
+    {
+     "c": "diagnose sys session filter clear",
+     "d": "Reset the session filter. Do this when you finish.",
+     "p": ""
+    },
+    {
+     "c": "diagnose sniffer packet any '<filter>' 4 0 l",
+     "d": "Capture packets on all interfaces. Verbosity 4 shows interface names; l is local time.",
+     "p": ""
+    },
+    {
+     "c": "diagnose debug flow filter addr <ip>",
+     "d": "Choose which traffic the flow debug follows. Set a filter first.",
+     "p": ""
+    },
+    {
+     "c": "diagnose debug flow show function-name enable",
+     "d": "Show which kernel function each flow step comes from.",
+     "p": ""
+    },
+    {
+     "c": "diagnose debug flow trace start <count>",
+     "d": "Start tracing <count> packets of the filtered flow (needs diagnose debug enable). Stop with diagnose debug flow trace stop.",
+     "p": ""
+    },
+    {
+     "c": "diagnose debug enable",
+     "d": "Turn debug output on. Nothing prints until this is run.",
+     "p": ""
+    },
+    {
+     "c": "diagnose debug disable",
+     "d": "Stop debug output without clearing settings.",
+     "p": ""
+    },
+    {
+     "c": "diagnose debug reset",
+     "d": "Switch off every debug and clear its settings.",
+     "p": ""
+    },
+    {
+     "c": "diagnose firewall proute list",
+     "d": "Policy routes (including SD-WAN rules) in the order they are checked.",
+     "p": ""
+    },
+    {
+     "c": "diagnose firewall iprope lookup <sip> <sport> <dip> <dport> <proto> <intf>",
+     "d": "Ask which firewall policy a given flow would match.",
+     "p": ""
+    },
+    {
+     "c": "diagnose ip route list",
+     "d": "Kernel routing table entries.",
+     "p": ""
+    },
+    {
+     "c": "diagnose ip arp list",
+     "d": "Kernel ARP entries.",
+     "p": ""
+    },
+    {
+     "c": "diagnose hardware sysinfo conserve",
+     "d": "Is the FortiGate in conserve mode because memory is low?",
+     "p": ""
+    },
+    {
+     "c": "diagnose sys ha checksum cluster",
+     "d": "Compare config checksums across cluster members to find out-of-sync units.",
+     "p": ""
+    },
+    {
+     "c": "diagnose sys ha checksum recalculate",
+     "d": "Recalculate the HA checksums, then compare again.",
+     "p": ""
+    },
+    {
+     "c": "diagnose sys ha reset-uptime",
+     "d": "Reset the unit's HA age (not its real uptime). With override disabled this usually triggers a failover.",
+     "p": ""
+    },
+    {
+     "c": "diagnose vpn ike gateway list",
+     "d": "IKE phase 1 gateways and their state.",
+     "p": ""
+    },
+    {
+     "c": "diagnose vpn ike gateway clear name <name>",
+     "d": "Close one phase 1 gateway so it renegotiates.",
+     "p": ""
+    },
+    {
+     "c": "diagnose vpn tunnel list name <name>",
+     "d": "Phase 2 detail: SPIs, selectors, bytes in and out.",
+     "p": ""
+    },
+    {
+     "c": "diagnose debug application ike -1",
+     "d": "Live IKE negotiation messages. Use a filter first.",
+     "p": ""
+    },
+    {
+     "c": "diagnose test authserver ldap <server> <user> <password>",
+     "d": "Test an LDAP login from the FortiGate.",
+     "p": ""
+    },
+    {
+     "c": "diagnose debug application sslvpn -1",
+     "d": "Live SSL VPN debug.",
+     "p": ""
+    },
+    {
+     "c": "diagnose debug application fssod -1",
+     "d": "Live FSSO collector agent debug on the FortiGate.",
+     "p": ""
+    },
+    {
+     "c": "diagnose debug authd fsso list",
+     "d": "Users currently learned through FSSO.",
+     "p": ""
+    },
+    {
+     "c": "diagnose debug authd fsso server-status",
+     "d": "Is the FortiGate connected to the FSSO collector agent?",
+     "p": ""
+    },
+    {
+     "c": "diagnose debug rating",
+     "d": "Web filter rating server status and the FortiGuard servers in use.",
+     "p": ""
+    },
+    {
+     "c": "diagnose autoupdate versions",
+     "d": "AV, IPS and other FortiGuard package versions installed.",
+     "p": ""
+    },
+    {
+     "c": "diagnose antivirus database-info",
+     "d": "Antivirus database version and size.",
+     "p": ""
+    },
+    {
+     "c": "diagnose sys sdwan health-check",
+     "d": "SD-WAN health check results per member (latency, jitter, loss).",
+     "p": ""
+    },
+    {
+     "c": "diagnose sys sdwan service",
+     "d": "Which SD-WAN rule is selecting which member.",
+     "p": ""
+    },
+    {
+     "c": "diagnose debug crashlog read",
+     "d": "Read crash logs after an unexpected process crash.",
+     "p": ""
+    }
+   ]
+  }
+ ]
+}

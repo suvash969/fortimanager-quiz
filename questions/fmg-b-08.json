@@ -1,0 +1,705 @@
+[
+ [
+  "08-34",
+  1,
+  "ha",
+  "How many FortiManagers can be in one HA cluster?",
+  [
+   "Five (1 primary and up to 4 secondaries)",
+   "Two",
+   "Ten",
+   "Unlimited"
+  ],
+  [
+   0
+  ],
+  "Up to five units, all the same model and firmware.",
+  "p.272"
+ ],
+ [
+  "08-35",
+  2,
+  "ha",
+  "Which port does the FortiManager HA heartbeat use?",
+  [
+   "TCP 5199",
+   "TCP 541",
+   "UDP 9443",
+   "TCP 443"
+  ],
+  [
+   0
+  ],
+  "TCP 5199.",
+  "p.272"
+ ],
+ [
+  "08-36",
+  2,
+  "ha",
+  "You upgrade the primary FortiManager in an HA cluster. What happens to the secondaries?",
+  [
+   "They are upgraded and rebooted too, so use a maintenance window",
+   "Nothing",
+   "They stay on the old version",
+   "They are removed"
+  ],
+  [
+   0
+  ],
+  "The GUI may be unavailable until sync completes.",
+  "p.272"
+ ],
+ [
+  "08-37",
+  2,
+  "ha",
+  "Which items are NOT synchronised in FortiManager HA? (Choose 3)",
+  [
+   "Interfaces and routes",
+   "HA, SNMP and log settings",
+   "FortiGuard AV and IPS packages",
+   "The global database",
+   "Device configurations"
+  ],
+  [
+   0,
+   1,
+   2
+  ],
+  "The global DB, device configs and revisions are synchronised.",
+  "p.273"
+ ],
+ [
+  "08-38",
+  3,
+  "ha",
+  "Which statement about the FortiManager HA failover VRRP mode is correct?",
+  [
+   "The secondary with the highest priority becomes primary when the monitored interface goes down",
+   "A secondary always wins",
+   "It needs a reboot",
+   "It works only in the Global ADOM"
+  ],
+  [
+   0
+  ],
+  "VRRP uses a cluster virtual IP, VRRP interface, priority per member and a monitored IP.",
+  "p.274"
+ ],
+ [
+  "08-39",
+  2,
+  "ha",
+  "In manual failover, what happens to the FortiManager IP registered on the FortiGates?",
+  [
+   "It is updated automatically to the new primary",
+   "It must be changed on every FortiGate",
+   "It stays the old one",
+   "It is removed"
+  ],
+  [
+   0
+  ],
+  "No reboot is needed. Point the other secondaries to the new primary.",
+  "p.274"
+ ],
+ [
+  "08-40",
+  2,
+  "ha",
+  "Which command on a FortiGate shows the serial numbers of all FortiManager HA members?",
+  [
+   "get sys central-management",
+   "get system ha status",
+   "diagnose dvm device list",
+   "get fmupdate service"
+  ],
+  [
+   0
+  ],
+  "The primary writes the serial numbers of all cluster members into the FortiGate config.",
+  "p.275"
+ ],
+ [
+  "08-41",
+  2,
+  "fds",
+  "Why use FortiManager as a local FortiGuard server? (Choose 2)",
+  [
+   "Reduces internet load and gives faster updates",
+   "Helps high-security networks where FortiGates cannot reach the internet",
+   "It replaces FortiGate licences",
+   "It removes the need for contracts"
+  ],
+  [
+   0,
+   1
+  ],
+  "FortiGates still need valid contracts.",
+  "p.279"
+ ],
+ [
+  "08-42",
+  2,
+  "fds",
+  "Does FortiManager serve FortiGuard updates only to registered devices?",
+  [
+   "No, it serves registered and unregistered devices",
+   "Yes, registered only",
+   "Unregistered only",
+   "Only FortiClient"
+  ],
+  [
+   0
+  ],
+  "A local FDS serves both.",
+  "p.280"
+ ],
+ [
+  "08-43",
+  2,
+  "fds",
+  "Why consider a dedicated FortiManager for FortiGuard services?",
+  [
+   "The service is resource intensive",
+   "It needs a special licence key",
+   "It cannot run with ADOMs",
+   "It breaks HA"
+  ],
+  [
+   0
+  ],
+  "FortiManager as FDS is resource intensive.",
+  "p.280"
+ ],
+ [
+  "08-44",
+  2,
+  "fds",
+  "Which FortiGuard > Packages > Service Status means a device has an older version for an acceptable reason?",
+  [
+   "Pending",
+   "Problem",
+   "Unknown",
+   "Never Updated"
+  ],
+  [
+   0
+  ],
+  "Pending, for example when a scheduled update is waiting.",
+  "p.283"
+ ],
+ [
+  "08-45",
+  2,
+  "fds",
+  "Which Service Status means the device missed a scheduled query or did not get the latest package correctly?",
+  [
+   "Problem",
+   "Pending",
+   "Up to Date",
+   "Never Updated"
+  ],
+  [
+   0
+  ],
+  "Problem is the failure state.",
+  "p.283"
+ ],
+ [
+  "08-46",
+  2,
+  "fds",
+  "Where can you see the contract and subscription of every managed FortiGate?",
+  [
+   "FortiGuard > Device Licenses",
+   "FortiGuard > Packages",
+   "System Settings > Network",
+   "Fabric View"
+  ],
+  [
+   0
+  ],
+  "Check for expired contracts there.",
+  "p.282"
+ ],
+ [
+  "08-47",
+  2,
+  "fds",
+  "Where do you enable the FortiGuard Updates and Web Filtering services on an interface?",
+  [
+   "System Settings > Network > interface > Service Access",
+   "FortiGuard > Settings only",
+   "Device Manager",
+   "Policy & Objects"
+  ],
+  [
+   0
+  ],
+  "FortiGuard Updates = AV, IPS and licence validation. Web Filtering = web filter and antispam.",
+  "p.288"
+ ],
+ [
+  "08-48",
+  2,
+  "fds",
+  "What does Bind to IP Address do on the interface?",
+  [
+   "Sets a unique IP in the same subnet used for update and rating requests over TCP 443",
+   "Opens SSH",
+   "Sets the HA VIP",
+   "Sets the NAT address"
+  ],
+  [
+   0
+  ],
+  "The default 0.0.0.0/0.0.0.0 means the interface IP.",
+  "p.288"
+ ],
+ [
+  "08-49",
+  3,
+  "fds",
+  "On first-time setup, why disable service access on the interface until packages are downloaded?",
+  [
+   "FortiManager is still downloading and cannot provide ratings to FortiGates yet",
+   "It would delete the ADOM",
+   "It breaks HA",
+   "FortiGuard blocks it"
+  ],
+  [
+   0
+  ],
+  "Enable it once the packages are in.",
+  "p.289"
+ ],
+ [
+  "08-50",
+  2,
+  "fds",
+  "In a closed network, what do you do?",
+  [
+   "Disable communication with FortiGuard and upload the packages manually",
+   "Enable push update",
+   "Use Strict mode only",
+   "Disable the services"
+  ],
+  [
+   0
+  ],
+  "You upload AV, IPS, licence, web filter and email filter packages manually.",
+  "p.289"
+ ],
+ [
+  "08-51",
+  2,
+  "fds",
+  "Which port does the AV and IPS service use to talk to FortiGate and the public FDN?",
+  [
+   "TCP 443",
+   "TCP 541",
+   "UDP 9443",
+   "TCP 5199"
+  ],
+  [
+   0
+  ],
+  "AV and IPS are enabled together and use TCP 443.",
+  "p.290"
+ ],
+ [
+  "08-52",
+  3,
+  "fds",
+  "Which CLI sets the FortiGate versions that FortiManager downloads AV and IPS packages for?",
+  [
+   "config fmupdate fds-setting, set system-support-fgt",
+   "config fmupdate service, set versions",
+   "config system global, set fgt-ver",
+   "config fmupdate publicnetwork"
+  ],
+  [
+   0
+  ],
+  "Example: set system-support-fgt 7.4 7.2.",
+  "p.290"
+ ],
+ [
+  "08-53",
+  2,
+  "fds",
+  "Which server does FortiManager first connect to for the list of secondary FDS servers?",
+  [
+   "fds1.fortinet.com on TCP 443",
+   "update.fortinet.com on UDP 53",
+   "guard.fortinet.net for AV",
+   "docs.fortinet.com"
+  ],
+  [
+   0
+  ],
+  "Check with diagnose fmupdate view-serverlist fds.",
+  "p.290"
+ ],
+ [
+  "08-54",
+  2,
+  "fds",
+  "What is the default Server Override Mode?",
+  [
+   "Loose",
+   "Strict",
+   "Disabled",
+   "Push"
+  ],
+  [
+   0
+  ],
+  "Loose falls back to other public FDN servers. Strict never falls back.",
+  "p.291"
+ ],
+ [
+  "08-55",
+  3,
+  "fds",
+  "When would you set Override Server Address? (Choose 2)",
+  [
+   "To connect to a specific FDN server",
+   "To connect a downstream FortiManager to an upstream FortiManager",
+   "To bypass licensing",
+   "To disable FortiGuard"
+  ],
+  [
+   0,
+   1
+  ],
+  "Configurable for AV, IPS, web filter and email filter.",
+  "p.292"
+ ],
+ [
+  "08-56",
+  2,
+  "fds",
+  "Which port is used by default for FortiGuard push updates?",
+  [
+   "UDP 9443",
+   "TCP 541",
+   "TCP 5199",
+   "UDP 53"
+  ],
+  [
+   0
+  ],
+  "Behind NAT you configure the NAT device IP and port on FortiManager and a virtual IP on the NAT device.",
+  "p.293"
+ ],
+ [
+  "08-57",
+  3,
+  "fds",
+  "Why can push updates fail behind a NAT with a dynamic public IP?",
+  [
+   "The IP FortiManager announced may no longer be valid when it changes",
+   "Push needs IPv6",
+   "Push is blocked by HA",
+   "Push needs Strict mode"
+  ],
+  [
+   0
+  ],
+  "A PPPoE or DHCP address can change and break push.",
+  "p.293"
+ ],
+ [
+  "08-58",
+  2,
+  "fds",
+  "What is the default AV and IPS polling interval?",
+  [
+   "Every 10 minutes",
+   "Every hour",
+   "Daily",
+   "Weekly"
+  ],
+  [
+   0
+  ],
+  "Selectable: hourly, daily or weekly. Default is every ten minutes.",
+  "p.294"
+ ],
+ [
+  "08-59",
+  3,
+  "fds",
+  "During a large package download the network drops. What happens when it resumes?",
+  [
+   "FortiManager re-downloads all the files",
+   "It resumes from the last byte",
+   "It skips the package",
+   "It disables FDS"
+  ],
+  [
+   0
+  ],
+  "That is the documented behaviour.",
+  "p.294"
+ ],
+ [
+  "08-60",
+  2,
+  "fds",
+  "Which process serves web filter and email filter requests from FortiGates and FortiClients?",
+  [
+   "fgdsvr",
+   "fgdlinkd",
+   "fgdupd",
+   "fgfmsd"
+  ],
+  [
+   0
+  ],
+  "fgdlinkd downloads, fgdupd merges, fgdsvr serves.",
+  "p.300"
+ ],
+ [
+  "08-61",
+  2,
+  "fds",
+  "Which process merges smaller delta files into larger ones?",
+  [
+   "fgdupd",
+   "fgdlinkd",
+   "fgdsvr",
+   "fgfmd"
+  ],
+  [
+   0
+  ],
+  "fgdupd consolidates.",
+  "p.300"
+ ],
+ [
+  "08-62",
+  2,
+  "fds",
+  "How long can the first web filter database download take?",
+  [
+   "Several hours, with high CPU and I/O wait",
+   "A few seconds",
+   "Under a minute",
+   "It is instant"
+  ],
+  [
+   0
+  ],
+  "Check with execute top.",
+  "p.300"
+ ],
+ [
+  "08-63",
+  2,
+  "fds",
+  "diagnose fmupdate view-serverlist fds shows only fds1.fortinet.com with source DEFAULT. What does it mean?",
+  [
+   "FortiManager cannot reach the public FDN, or services are disabled",
+   "Everything is normal",
+   "HA failed",
+   "Licence is perfect"
+  ],
+  [
+   0
+  ],
+  "Once connected it downloads the list of secondary servers.",
+  "p.298"
+ ],
+ [
+  "08-64",
+  2,
+  "fds",
+  "diagnose fmupdate update-status shows UpullStat Synced. What does that mean?",
+  [
+   "Built-in FDS is enabled and packages downloaded successfully",
+   "FDS is disabled",
+   "Connection failed",
+   "No licence"
+  ],
+  [
+   0
+  ],
+  "Connected = connected but not synced yet. Syncing = downloading. Out-of-sync = FDN OK but built-in FDS disabled.",
+  "p.299"
+ ],
+ [
+  "08-65",
+  3,
+  "fds",
+  "UpullStat shows Out-of-sync. What is the likely cause?",
+  [
+   "The initial connection to FDN worked but the built-in FDS is disabled",
+   "The disk is full",
+   "HA failed",
+   "No licence"
+  ],
+  [
+   0
+  ],
+  "Enable the built-in FDS.",
+  "p.299"
+ ],
+ [
+  "08-66",
+  2,
+  "fds",
+  "Which FortiGate-side setting lets an unmanaged FortiGate get ratings from FortiManager?",
+  [
+   "server-type rating under config server-list in central-management",
+   "set rating on in config system fortiguard only",
+   "A script on FortiManager",
+   "Register it first"
+  ],
+  [
+   0
+  ],
+  "server-type update rating covers updates and rating. The device does not have to be registered.",
+  "p.301"
+ ],
+ [
+  "08-67",
+  2,
+  "fds",
+  "What does include-default-servers enable do?",
+  [
+   "Allows fallback to public FortiGuard servers if FortiManager is unavailable",
+   "Disables FortiManager",
+   "Forces Strict mode",
+   "Enables HA"
+  ],
+  [
+   0
+  ],
+  "Default is enable. Disable means FortiManager only.",
+  "p.301"
+ ],
+ [
+  "08-68",
+  2,
+  "fds",
+  "A registered FortiGate still downloads from the public FDN. Why?",
+  [
+   "include-default-servers defaults to enable and no FortiGuard settings point to FortiManager",
+   "FGFM is broken",
+   "Licence expired",
+   "HA is on"
+  ],
+  [
+   0
+  ],
+  "Configure a system template or install a script that sets central-management.",
+  "p.302"
+ ],
+ [
+  "08-69",
+  2,
+  "fds",
+  "Which command shows contract info for each FortiGate?",
+  [
+   "diagnose fmupdate dbcontract",
+   "get fmupdate service",
+   "diagnose fmupdate update-status",
+   "execute ping"
+  ],
+  [
+   0
+  ],
+  "A value of 99 means expired or trial.",
+  "p.304"
+ ],
+ [
+  "08-70",
+  2,
+  "fds",
+  "On the FortiGate, which command shows the AV engine and signatures version, last update and expiry?",
+  [
+   "get system fortiguard-service status",
+   "get system status",
+   "diagnose update status",
+   "execute update-now"
+  ],
+  [
+   0
+  ],
+  "To watch live: diagnose debug application update -1, diagnose debug enable and execute update-now.",
+  "p.305"
+ ],
+ [
+  "08-71",
+  2,
+  "fds",
+  "Which command confirms communication with the public FortiGuard network is enabled?",
+  [
+   "get fmupdate publicnetwork",
+   "get fmupdate service",
+   "diagnose fmupdate view-serverlist fds",
+   "execute ping"
+  ],
+  [
+   0
+  ],
+  "Look for status: enable.",
+  "p.303"
+ ],
+ [
+  "08-72",
+  3,
+  "fds",
+  "Which command shows whether avips, query-antispam and query-webfilter are enabled?",
+  [
+   "get fmupdate service",
+   "get fmupdate publicnetwork",
+   "diagnose fmupdate dbcontract",
+   "diagnose fmupdate update-status"
+  ],
+  [
+   0
+  ],
+  "get fmupdate service lists the enabled services.",
+  "p.303"
+ ],
+ [
+  "08-73",
+  2,
+  "fds",
+  "How can you upgrade FortiGate firmware from FortiManager on a schedule?",
+  [
+   "Use a Firmware Template under Device Manager > Firmware Templates",
+   "Only by reinstalling",
+   "Only per device",
+   "Only through FortiGuard"
+  ],
+  [
+   0
+  ],
+  "You can upgrade now or schedule with Firmware Templates, for a device, many devices or a group.",
+  "p.287"
+ ],
+ [
+  "08-74",
+  2,
+  "fds",
+  "How do you add a firmware image to the FortiManager firmware cache? (Choose 2)",
+  [
+   "Download from the FDN",
+   "Import from your management computer",
+   "Copy from the FortiGate",
+   "Email it"
+  ],
+  [
+   0,
+   1
+  ],
+  "FortiGuard > Firmware Images.",
+  "p.286"
+ ]
+]
