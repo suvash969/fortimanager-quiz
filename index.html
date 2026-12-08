@@ -41,6 +41,7 @@ h2{font-size:1.1rem;margin:22px 0 8px}
 .btn.big{width:100%;padding:14px;font-size:1.05rem}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .btn.link{border:none;background:none;color:var(--sel);padding:6px 4px;text-decoration:underline}
+a.btn{display:inline-block;text-decoration:none;color:var(--ink)} a.btn.primary{color:#fff}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .chip{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;font-size:.88rem;font-weight:600}
 .chip[aria-pressed=true]{background:var(--sel-s);border-color:var(--sel);color:var(--sel)}
@@ -82,7 +83,7 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--code);color:
 <!-- HOME -->
 <section id="home">
   <div class="top"><h1>Fortinet Quiz</h1><button class="btn link" id="toStats">My results</button></div>
-  <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true" data-tab="quiz">Quiz</button><button class="tab" role="tab" aria-selected="false" data-tab="cmds">Commands</button></div>
+  <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true" data-tab="quiz">Quiz</button><button class="tab" role="tab" aria-selected="false" data-tab="cmds">Commands</button><button class="tab" role="tab" aria-selected="false" data-tab="notes">Notes</button></div>
   <p class="muted small" id="streak"></p>
 
   <div class="card" id="today"></div>
@@ -136,13 +137,31 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--code);color:
 <!-- COMMANDS -->
 <section id="cmds" hidden>
   <div class="top"><h1>Fortinet Quiz</h1><button class="btn link" id="toStats2">My results</button></div>
-  <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="false" data-tab="quiz">Quiz</button><button class="tab" role="tab" aria-selected="true" data-tab="cmds">Commands</button></div>
+  <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="false" data-tab="quiz">Quiz</button><button class="tab" role="tab" aria-selected="true" data-tab="cmds">Commands</button><button class="tab" role="tab" aria-selected="false" data-tab="notes">Notes</button></div>
   <div class="row" id="cSubj"></div>
   <input class="search" id="cSearch" type="search" placeholder="Search commands or what they do" aria-label="Search commands" autocomplete="off">
   <div class="row" id="cGroups"></div>
   <div class="row" id="cTopics"></div>
   <p class="small muted" id="cNote"></p>
   <div id="cList"></div>
+</section>
+
+<!-- NOTES -->
+<section id="notes" hidden>
+  <div class="top"><h1>Fortinet Quiz</h1><button class="btn link" id="toStats3">My results</button></div>
+  <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="false" data-tab="quiz">Quiz</button><button class="tab" role="tab" aria-selected="false" data-tab="cmds">Commands</button><button class="tab" role="tab" aria-selected="true" data-tab="notes">Notes</button></div>
+  <div class="card">
+    <h2 style="margin-top:0">FortiManager 7.6 study notes</h2>
+    <p class="small muted">All chapters in one PDF: 100 pages, 1.6 MB.</p>
+    <div class="row">
+      <a class="btn primary" href="notes/FortiManager-7.6-Complete-Study-Notes.pdf" target="_blank" rel="noopener">Open</a>
+      <a class="btn" href="notes/FortiManager-7.6-Complete-Study-Notes.pdf" download>Download</a>
+    </div>
+  </div>
+  <div class="card small">
+    <b>What starts on which page</b><br>
+    p.1 Quick reference<br>p.3 Ch 1 Introduction and initial setup<br>p.9 Ch 2 Administration and management<br>p.24 Ch 3 Device registration<br>p.36 Ch 4 Device config and install<br>p.50 Ch 5 Policies and objects<br>p.64 Ch 6 Global ADOM and central management<br>p.72 Ch 7 Troubleshooting<br>p.88 Ch 8 Additional configuration
+  </div>
 </section>
 
 <!-- RESULT -->
@@ -162,7 +181,7 @@ const KEY = "fmgquiz.v1";
 const $ = (s) => document.querySelector(s);
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmt = (t) => esc(t).replace(/`([^`]+)`/g, "<code>$1</code>");
-const show = (id) => { for (const s of ["home","quiz","result","stats","cmds"]) $("#"+s).hidden = s !== id; window.scrollTo(0,0); };
+const show = (id) => { for (const s of ["home","quiz","result","stats","cmds","notes"]) $("#"+s).hidden = s !== id; window.scrollTo(0,0); };
 
 let bank = [], byId = {}, index = [], state = load(), S = null /* live session */;
 
@@ -358,7 +377,8 @@ function renderStats(){
 const CMD_FILES = {fortigate: "commands/fortigate.json", fortimanager: "commands/fortimanager.json"};
 const CMD_NAMES = {fortigate: "FortiGate", fortimanager: "FortiManager"};
 const cmdData = {}, cmdSel = {subj: state.cmdSubj || "fortigate", grp: "all", top: "all", q: ""};
-document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => b.dataset.tab === "cmds" ? renderCmds() : renderHome());
+document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => b.dataset.tab === "cmds" ? renderCmds() : b.dataset.tab === "notes" ? show("notes") : renderHome());
+$("#toStats3").onclick = renderStats;
 $("#toStats2").onclick = renderStats;
 $("#cSearch").oninput = (e) => { cmdSel.q = e.target.value.trim().toLowerCase(); drawCmds(); };
 

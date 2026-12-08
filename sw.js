@@ -1,6 +1,6 @@
 // Fortinet Quiz service worker: network-first so new question sets arrive, cached copy when offline.
-const CACHE = "fmg-quiz-v5";
-const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./questions/bank.json", "./sets/index.json", "./commands/fortigate.json", "./commands/fortimanager.json",
+const CACHE = "fmg-quiz-v6";
+const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./questions/bank.json", "./sets/index.json", "./commands/fortigate.json", "./commands/fortimanager.json", "./notes/FortiManager-7.6-Complete-Study-Notes.pdf",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
