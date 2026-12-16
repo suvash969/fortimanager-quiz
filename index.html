@@ -416,7 +416,7 @@ function drawCmds(){
   const out = d.groups.filter(g => cmdSel.grp === "all" || g.id === cmdSel.grp).map(g => {
     const list = g.cmds.filter(hit); if (!list.length) return "";
     return `<div class="ghead"><h2 style="margin:0">${esc(g.title)}</h2><span class="small muted">${list.length}</span></div>` + list.map(c =>
-      `<div class="card cmdcard"><button class="cmd" data-copy="${esc(c.c)}" aria-label="Copy command">${esc(c.c)}</button><p class="small">${c.t ? `<span class="tag">${esc(c.t)}</span>` : ""}${esc(c.d)}${c.p ? ` <span class="muted">(book ${esc(c.p)})</span>` : ""}</p></div>`).join("");
+      `<div class="card cmdcard"><button class="cmd" data-copy="${esc(c.c)}" aria-label="Copy command">${esc(c.c)}</button><p class="small">${c.t ? `<span class="tag">${esc(c.t)}</span>` : ""}${esc(c.d)}${c.p ? ` <span class="muted">(${bookRef(c.p)})</span>` : ""}</p></div>`).join("");
   }).join("");
   $("#cList").innerHTML = out || "<p class='muted'>No commands match that search.</p>";
   document.querySelectorAll("[data-copy]").forEach(b => b.onclick = async () => {

@@ -681,6 +681,11 @@
      "t": "Security profiles"
     },
     {
+     "c": "show firewall profile-protocol-options",
+     "d": "Protocol options profiles used by firewall policies.",
+     "t": "Security profiles"
+    },
+    {
      "c": "show wireless-controller wtp",
      "d": "Show authorised FortiAPs.",
      "t": "FortiAP (wireless)"

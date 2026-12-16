@@ -100,6 +100,70 @@
      "c": "execute fmpolicy upload-print-log [ftp|scp|sftp] <server> <port> <path> <user> <passwd>",
      "d": "Upload printed output to an FTP, SFTP or SCP server (not HTTP). Port 0 means the protocol default.",
      "p": "p.256"
+    },
+    {
+     "c": "execute reboot",
+     "d": "Restart FortiManager. Ends all sessions."
+    },
+    {
+     "c": "execute traceroute <host>",
+     "d": "Show the path to a host."
+    },
+    {
+     "c": "execute ssh <destination> <username>",
+     "d": "SSH from FortiManager to another device."
+    },
+    {
+     "c": "execute backup all-settings <ftp|scp|sftp> <ip:port> <filename> <user> <password> <ssh-cert> <encrypt-password>",
+     "d": "Back up the full configuration to a server."
+    },
+    {
+     "c": "execute restore all-settings <ftp|sftp> <ip:port> <filename> <user> <password> <encrypt-password>",
+     "d": "Restore the configuration. Restarts the unit."
+    },
+    {
+     "c": "execute restore image <ftp|scp|sftp> <filepath> <ip:port> <user> <password>",
+     "d": "Load a firmware image and restart."
+    },
+    {
+     "c": "execute migrate fabric <adom>",
+     "d": "Move an ADOM to the Fabric type."
+    },
+    {
+     "c": "execute fgfm resync-dev-status <device>",
+     "d": "Re-sync the status of one managed device."
+    },
+    {
+     "c": "execute fmpolicy install-config <adom> <device_id> <revision>",
+     "d": "Install a configuration revision to a device."
+    },
+    {
+     "c": "execute fmpolicy check-upgrade-object report",
+     "d": "Report objects that need upgrading after a version change."
+    },
+    {
+     "c": "execute fmscript list",
+     "d": "List saved scripts."
+    },
+    {
+     "c": "execute fmscript run <adom> <script_id> <run_on> <dev|grp|pkg id>",
+     "d": "Run a script from the CLI."
+    },
+    {
+     "c": "execute fmscript showlog <device>",
+     "d": "Show the script log for a device."
+    },
+    {
+     "c": "execute sql-local rebuild-db",
+     "d": "Rebuild the log database. Reboots the unit."
+    },
+    {
+     "c": "execute lvm info",
+     "d": "Show disk volume information (VM)."
+    },
+    {
+     "c": "execute add-vm-license <license>",
+     "d": "Load a VM licence."
     }
    ]
   },
@@ -131,6 +195,88 @@
      "c": "get fmupdate service",
      "d": "Are avips, query-antispam and query-webfilter enabled?",
      "p": "p.303"
+    },
+    {
+     "c": "get system ntp",
+     "d": "Whether NTP sync is on.",
+     "p": "Lab p.12"
+    },
+    {
+     "c": "get system interface",
+     "d": "Interfaces and addresses."
+    },
+    {
+     "c": "get system interface physical",
+     "d": "Physical port status."
+    },
+    {
+     "c": "get system ha",
+     "d": "HA configuration."
+    },
+    {
+     "c": "get system admin user",
+     "d": "Administrator accounts."
+    },
+    {
+     "c": "get system central-management",
+     "d": "On the FortiGate: who manages it, and the FortiManager serial number.",
+     "p": "Lab p.50"
+    },
+    {
+     "c": "get system mgmt-csum",
+     "d": "On the FortiGate: the checksum FortiManager compares to decide sync status.",
+     "p": "p.100"
+    },
+    {
+     "c": "get system fortiguard-service status",
+     "d": "On the FortiGate: AV engine and signature versions, last update and expiry.",
+     "p": "p.305"
+    }
+   ]
+  },
+  {
+   "id": "show",
+   "title": "show",
+   "cmds": [
+    {
+     "c": "show system interface",
+     "d": "Interface addresses, admin access and service access.",
+     "p": "Lab p.11"
+    },
+    {
+     "c": "show system dns",
+     "d": "DNS servers.",
+     "p": "Lab p.12"
+    },
+    {
+     "c": "show system ntp",
+     "d": "Configured NTP server.",
+     "p": "Lab p.12"
+    },
+    {
+     "c": "show system route",
+     "d": "Static routes, including the default route.",
+     "p": "Lab p.12"
+    },
+    {
+     "c": "show system central-management",
+     "d": "On the FortiGate: FortiManager address and update/rating server list.",
+     "p": "Lab p.144"
+    },
+    {
+     "c": "show webfilter profile default",
+     "d": "On the FortiGate: see an object before importing it.",
+     "p": "Lab p.135"
+    },
+    {
+     "c": "show firewall profile-protocol-options default",
+     "d": "On the FortiGate: protocol options, to compare in an import conflict.",
+     "p": "Lab p.135"
+    },
+    {
+     "c": "show firewall ssl-ssh-profile no-inspection",
+     "d": "On the FortiGate: SSL inspection profile, to compare in an import conflict.",
+     "p": "Lab p.135"
     }
    ]
   },
@@ -192,6 +338,25 @@
      "c": "config fmupdate fds-setting\n  set system-support-fgt 7.4 7.2\nend",
      "d": "Choose which FortiGate versions FortiManager downloads packages for.",
      "p": "p.290"
+    },
+    {
+     "c": "config system global\n  set adom-status enable\nend",
+     "d": "Turn on ADOMs (Super_User only).",
+     "p": "p.29"
+    },
+    {
+     "c": "config system global\n  set workspace-mode per-adom\nend",
+     "d": "ADOM locking on chosen ADOMs only."
+    },
+    {
+     "c": "config system global\n  set workspace-mode disable\nend",
+     "d": "Turn workspace or workflow mode off. Logs everyone out.",
+     "p": "Lab p.101"
+    },
+    {
+     "c": "config system global\n  set object-revision-mandatory-note disable\nend",
+     "d": "Stop requiring a change note on object edits.",
+     "p": "Lab p.101"
     }
    ]
   },
@@ -368,6 +533,113 @@
      "c": "diagnose fmupdate dbcontract",
      "d": "Contract info for each FortiGate. 99 means expired or trial.",
      "p": "p.304"
+    },
+    {
+     "c": "diagnose dvm adom list",
+     "d": "ADOMs, with their type and version.",
+     "p": "Lab p.18"
+    },
+    {
+     "c": "diagnose dvm dbstatus",
+     "d": "Status of the device manager database."
+    },
+    {
+     "c": "diagnose dvm lock",
+     "d": "Device manager lock states."
+    },
+    {
+     "c": "diagnose dvm task list <adom> <type>",
+     "d": "Entries in the task database."
+    },
+    {
+     "c": "diagnose fgfm cluster-session-list <device_id>",
+     "d": "Tunnel sessions for a cluster."
+    },
+    {
+     "c": "diagnose fgfm install-session",
+     "d": "Installation sessions in progress."
+    },
+    {
+     "c": "diagnose fgfm object-list",
+     "d": "FGFM object list."
+    },
+    {
+     "c": "diagnose fmupdate updatenow <fds|fgd> ...",
+     "d": "Trigger an update now. Type ? for the options."
+    },
+    {
+     "c": "diagnose fmupdate service-restart <fds|fgd|fmtr|fwm>",
+     "d": "Restart a FortiGuard download service."
+    },
+    {
+     "c": "diagnose fmupdate view-linkd-log <fct|fds|fgd>",
+     "d": "Log of the download service."
+    },
+    {
+     "c": "diagnose fmupdate fgd-dbver",
+     "d": "FortiGuard database versions."
+    },
+    {
+     "c": "diagnose fmupdate vm-license",
+     "d": "FortiGate VM licences held."
+    },
+    {
+     "c": "diagnose fmnetwork interface list",
+     "d": "Interface status."
+    },
+    {
+     "c": "diagnose fmnetwork arp list",
+     "d": "ARP table."
+    },
+    {
+     "c": "diagnose system process list",
+     "d": "Running processes."
+    },
+    {
+     "c": "diagnose system print netstat",
+     "d": "Network connections."
+    },
+    {
+     "c": "diagnose system disk health",
+     "d": "Disk health."
+    },
+    {
+     "c": "diagnose system ntp status",
+     "d": "Is the clock actually synchronised?"
+    },
+    {
+     "c": "diagnose ha stats",
+     "d": "HA statistics."
+    },
+    {
+     "c": "diagnose ha check-data start",
+     "d": "Check that HA members hold matching data."
+    },
+    {
+     "c": "diagnose ha force-resync",
+     "d": "Force an HA configuration re-sync."
+    },
+    {
+     "c": "diagnose log device",
+     "d": "Log storage used per device."
+    },
+    {
+     "c": "diagnose debug disable",
+     "d": "Stop debug output. Run it when you finish debugging."
+    },
+    {
+     "c": "diagnose debug application fgfmd 255",
+     "d": "On the FortiGate: watch the FGFM conversation (then diagnose debug enable)."
+    },
+    {
+     "c": "diagnose debug cli 8",
+     "d": "On the FortiGate: see the commands FortiManager sends while you add it.",
+     "p": "p.106"
+    },
+    {
+     "c": "diagnose debug application update -1",
+     "d": "On the FortiGate: watch an update (then diagnose debug enable, execute update-now).",
+     "p": "p.305"
     }
    ]
   }
