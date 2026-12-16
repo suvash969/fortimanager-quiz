@@ -22,5 +22,11 @@
   "title": "FortiManager lab questions",
   "file": "sets/fmg-labs.json",
   "count": 36
+ },
+ {
+  "id": "ps-level-check",
+  "title": "PowerShell level check",
+  "file": "sets/ps-level-check.json",
+  "count": 42
  }
 ]

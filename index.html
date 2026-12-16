@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Fortinet Quiz</title>
-<meta name="description" content="A 30-minute daily Fortinet quiz (FortiGate and FortiManager) with explanations, and a results code that tunes tomorrow's questions.">
+<title>Learning Guide</title>
+<meta name="description" content="A 30-minute daily quiz (FortiGate, FortiManager and PowerShell) with explanations, and a results code that tunes tomorrow's questions.">
 <meta name="theme-color" content="#b3261e">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Fortinet Quiz">
+<meta name="apple-mobile-web-app-title" content="Learning Guide">
 <style>
 :root{
   --bg:#f6f4f2; --card:#fff; --ink:#1f2933; --muted:#5b6770; --line:#e0dad5;
@@ -82,7 +82,7 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--code);color:
 
 <!-- HOME -->
 <section id="home">
-  <div class="top"><h1>Fortinet Quiz</h1><button class="btn link" id="toStats">My results</button></div>
+  <div class="top"><h1>Learning Guide</h1><button class="btn link" id="toStats">My results</button></div>
   <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true" data-tab="quiz">Quiz</button><button class="tab" role="tab" aria-selected="false" data-tab="cmds">Commands</button><button class="tab" role="tab" aria-selected="false" data-tab="notes">Notes</button><button class="tab" role="tab" aria-selected="false" data-tab="ps">PowerShell</button></div>
   <p class="muted small" id="streak"></p>
 
@@ -136,7 +136,7 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--code);color:
 
 <!-- COMMANDS -->
 <section id="cmds" hidden>
-  <div class="top"><h1>Fortinet Quiz</h1><button class="btn link" id="toStats2">My results</button></div>
+  <div class="top"><h1>Learning Guide</h1><button class="btn link" id="toStats2">My results</button></div>
   <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="false" data-tab="quiz">Quiz</button><button class="tab" role="tab" aria-selected="true" data-tab="cmds">Commands</button><button class="tab" role="tab" aria-selected="false" data-tab="notes">Notes</button><button class="tab" role="tab" aria-selected="false" data-tab="ps">PowerShell</button></div>
   <div class="row" id="cSubj"></div>
   <input class="search" id="cSearch" type="search" placeholder="Search commands or what they do" aria-label="Search commands" autocomplete="off">
@@ -148,7 +148,7 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--code);color:
 
 <!-- NOTES -->
 <section id="notes" hidden>
-  <div class="top"><h1>Fortinet Quiz</h1><button class="btn link" id="toStats3">My results</button></div>
+  <div class="top"><h1>Learning Guide</h1><button class="btn link" id="toStats3">My results</button></div>
   <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="false" data-tab="quiz">Quiz</button><button class="tab" role="tab" aria-selected="false" data-tab="cmds">Commands</button><button class="tab" role="tab" aria-selected="true" data-tab="notes">Notes</button><button class="tab" role="tab" aria-selected="false" data-tab="ps">PowerShell</button></div>
   <div class="card">
     <h2 style="margin-top:0">FortiManager 7.6 study notes</h2>
@@ -183,9 +183,10 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--code);color:
 <script>
 "use strict";
 const CHAP = {"01":"Intro & initial setup","02":"Administration & ADOMs","03":"Device registration","04":"Device config & install","05":"Policies & objects","06":"Global ADOM & Fabric","07":"Troubleshooting","08":"HA & FortiGuard",
- "g01":"System & network","g02":"Firewall policy & NAT","g03":"Routing","g04":"Firewall authentication","g05":"FSSO","g06":"Certificates & SSL inspection","g07":"Antivirus","g08":"Web filtering","g09":"IPS & application control","g10":"SSL VPN","g11":"IPsec VPN","g12":"SD-WAN","g13":"Security Fabric","g14":"High availability","g15":"Diagnostics & troubleshooting"};
+ "g01":"System & network","g02":"Firewall policy & NAT","g03":"Routing","g04":"Firewall authentication","g05":"FSSO","g06":"Certificates & SSL inspection","g07":"Antivirus","g08":"Web filtering","g09":"IPS & application control","g10":"SSL VPN","g11":"IPsec VPN","g12":"SD-WAN","g13":"Security Fabric","g14":"High availability","g15":"Diagnostics & troubleshooting",
+ "p01":"Basics & output","p02":"Your PC's network","p03":"Reachability tests","p04":"DNS & DDNS","p05":"Changing settings","p06":"SSH & scripts"};
 const bookRef = (p) => (/^Lab/.test(p) ? "" : "Book ") + esc(p);
-const chapName = (c) => c[0] === "g" ? "FortiGate ch " + c.slice(1) : "FortiManager ch " + c;
+const chapName = (c) => c[0] === "g" ? "FortiGate ch " + c.slice(1) : c[0] === "p" ? "PowerShell ch " + c.slice(1) : "FortiManager ch " + c;
 const KEY = "fmgquiz.v1";
 const $ = (s) => document.querySelector(s);
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -223,7 +224,7 @@ async function renderHome(){
   show("home");
   const days = new Set(state.sessions.map(s => new Date(s.ts).toDateString()));
   let streak = 0; for (let d = new Date(); days.has(d.toDateString()); d.setDate(d.getDate()-1)) streak++;
-  $("#streak").textContent = state.sessions.length ? `${streak} day streak · ${state.answers.length} questions answered in total` : "Welcome. Start with the FortiManager level check (or the FortiGate one). The Commands tab has a CLI cheat sheet for both.";
+  $("#streak").textContent = state.sessions.length ? `${streak} day streak · ${state.answers.length} questions answered in total` : "Welcome. Start with the FortiManager level check (or the FortiGate or PowerShell one). The Commands tab has a CLI cheat sheet for both.";
 
   for (const e of index) await setIds(e);
   let cur = index.find(e => answeredIn(e.id).size < e.ids.length) || index[index.length-1];
@@ -243,8 +244,8 @@ async function renderHome(){
   }).join("") || "<p class='muted small'>No other sets yet. New sets arrive when you send results and the app is updated.</p>";
   document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => { const e = index.find(x => x.id === b.dataset.set); startSet(e, answeredIn(e.id).size >= e.ids.length); });
 
-  const chs = Object.keys(CHAP), chip = (c) => `<button class="chip" aria-pressed="${state.sel.ch.includes(c)}" data-ch="${c}">${c.replace("g","")} ${CHAP[c]}</button>`;
-  $("#chChips").innerHTML = `<div class="small muted" style="width:100%">FortiManager</div>${chs.filter(c => c[0] !== "g").map(chip).join("")}<div class="small muted" style="width:100%;margin-top:6px">FortiGate</div>${chs.filter(c => c[0] === "g").map(chip).join("")}`;
+  const chs = Object.keys(CHAP), chip = (c) => `<button class="chip" aria-pressed="${state.sel.ch.includes(c)}" data-ch="${c}">${c.replace(/^[gp]/,"")} ${CHAP[c]}</button>`;
+  $("#chChips").innerHTML = `<div class="small muted" style="width:100%">FortiManager</div>${chs.filter(c => /^\d/.test(c)).map(chip).join("")}<div class="small muted" style="width:100%;margin-top:6px">FortiGate</div>${chs.filter(c => c[0] === "g").map(chip).join("")}<div class="small muted" style="width:100%;margin-top:6px">PowerShell</div>${chs.filter(c => c[0] === "p").map(chip).join("")}`;
   $("#dChips").innerHTML = [[1,"Basic"],[2,"Intermediate"],[3,"Hard"]].map(([d,n]) => `<button class="chip" aria-pressed="${state.sel.d.includes(d)}" data-d="${d}">${n}</button>`).join("");
   $("#mChips").innerHTML = [["unseen","Not yet answered"],["missed","Ones I got wrong"],["all","Anything"]].map(([m,n]) => `<button class="chip" aria-pressed="${state.sel.mode===m}" data-m="${m}">${n}</button>`).join("");
   document.querySelectorAll("[data-ch]").forEach(b => b.onclick = () => { toggle(state.sel.ch, b.dataset.ch); save(); renderHome(); });

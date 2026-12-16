@@ -1,6 +1,6 @@
-# Fortinet Quiz
+# Learning Guide
 
-A phone/desktop quiz (installable web app) for the FortiManager 7.6 Administrator course and the FortiGate 7.4 Administrator course.
+A phone/desktop quiz (installable web app) for the FortiManager 7.6 Administrator course, the FortiGate 7.4 Administrator course and PowerShell for network engineers.
 About 30 minutes a day, every answer explained, and a results code that tunes the next day's questions.
 
 ## Use it
@@ -13,12 +13,12 @@ The **Commands** tab is a CLI cheat sheet for FortiGate and FortiManager, ordere
 
 The **Notes** tab opens or downloads the FortiManager study notes PDF (`notes/`).
 
-The **PowerShell** tab has Windows network commands and FortiGate SSH and REST API snippets (`commands/powershell.json`).
+The **PowerShell** tab has Windows network commands and FortiGate SSH and REST API snippets, plus use cases (`commands/powershell.json`).
 
 Progress is stored only on your device (browser storage).
 
 ## How the question sets work
-- `questions/NN.json` (FortiManager, ids like `04-12`) and `questions/fg-*.json` (FortiGate, ids like `g11-05`): question packs. `tools/build.py` checks them and writes `questions/bank.json`.
+- `questions/NN.json` (FortiManager, ids like `04-12`) and `questions/fg-*.json` (FortiGate, ids like `g11-05`) and `questions/ps-*.json` (PowerShell, ids like `p03-02`): question packs. `tools/build.py` checks them and writes `questions/bank.json`.
 - `sets/day-NN.json`: the daily sets, listed in `sets/index.json`.
 - `tools/make_set.py`: builds a set from the bank (difficulty mix, chapters, favoured topics, questions to repeat).
 - `tools/analyse.py`: reads a results code and shows accuracy by chapter, level and topic, the wrong answers, and the questions to repeat.

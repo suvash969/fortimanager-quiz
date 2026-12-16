@@ -1,7 +1,7 @@
 {
-  "name": "Fortinet Quiz",
-  "short_name": "Fortinet Quiz",
-  "description": "A 30-minute daily Fortinet quiz (FortiGate and FortiManager) with explanations and adaptive question sets.",
+  "name": "Learning Guide",
+  "short_name": "Learning Guide",
+  "description": "A 30-minute daily quiz (FortiGate, FortiManager and PowerShell) with explanations and adaptive question sets.",
   "id": "./",
   "start_url": "./?source=pwa",
   "scope": "./",

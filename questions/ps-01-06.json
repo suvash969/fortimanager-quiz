@@ -1,0 +1,719 @@
+[
+ [
+  "p01-01",
+  1,
+  "basics",
+  "Which command shows the PowerShell version you are running?",
+  [
+   "`$PSVersionTable.PSVersion`",
+   "`Get-Version`",
+   "`ver`",
+   "`Get-Host -Version`"
+  ],
+  [
+   0
+  ],
+  "`$PSVersionTable` holds version details. `ver` shows the Windows version, and the other two are not valid ways to ask.",
+  ""
+ ],
+ [
+  "p01-02",
+  1,
+  "help",
+  "You don't remember how to use a cmdlet. Which command shows worked examples?",
+  [
+   "`Get-Help <cmdlet> -Examples`",
+   "`Get-Command <cmdlet> -Examples`",
+   "`Get-Member <cmdlet>`",
+   "`Show-Help <cmdlet>`"
+  ],
+  [
+   0
+  ],
+  "`Get-Help -Examples` shows examples. `Get-Command` finds commands and `Get-Member` lists an object's properties.",
+  ""
+ ],
+ [
+  "p01-03",
+  1,
+  "help",
+  "Which command lists cmdlets with `Net` at the start of their noun?",
+  [
+   "`Get-Command *-Net*`",
+   "`Get-Help *-Net*`",
+   "`Get-Module Net`",
+   "`Find-Net *`"
+  ],
+  [
+   0
+  ],
+  "`Get-Command` searches command names, and wildcards are allowed.",
+  ""
+ ],
+ [
+  "p01-04",
+  2,
+  "pipeline",
+  "What does `Where-Object Status -eq Up` do in a pipeline?",
+  [
+   "Keeps only the objects whose Status is Up",
+   "Sorts the objects by Status",
+   "Sets Status to Up",
+   "Shows only the Status column"
+  ],
+  [
+   0
+  ],
+  "`Where-Object` filters rows. `Sort-Object` sorts and `Select-Object` picks columns.",
+  ""
+ ],
+ [
+  "p01-05",
+  1,
+  "output",
+  "You need to attach results to a ticket as a spreadsheet file. Which do you use?",
+  [
+   "`Export-Csv .\\out.csv -NoTypeInformation`",
+   "`Format-Table .\\out.csv`",
+   "`Out-Host .\\out.csv`",
+   "`Set-Clipboard .\\out.csv`"
+  ],
+  [
+   0
+  ],
+  "`Export-Csv` writes objects to a CSV file. `Format-Table` only changes how they look on screen.",
+  ""
+ ],
+ [
+  "p01-06",
+  2,
+  "output",
+  "Which command follows a log file live, showing new lines as they arrive?",
+  [
+   "`Get-Content .\\app.log -Wait -Tail 20`",
+   "`Get-Content .\\app.log -Follow`",
+   "`Select-String .\\app.log -Live`",
+   "`Watch-File .\\app.log`"
+  ],
+  [
+   0
+  ],
+  "`-Tail 20` starts with the last 20 lines and `-Wait` keeps watching.",
+  ""
+ ],
+ [
+  "p01-07",
+  2,
+  "output",
+  "In `Compare-Object (Get-Content before.conf) (Get-Content after.conf)`, what does `=>` next to a line mean?",
+  [
+   "The line is only in after.conf",
+   "The line is only in before.conf",
+   "The line is in both files",
+   "The line has a syntax error"
+  ],
+  [
+   0
+  ],
+  "`=>` marks the second (difference) input and `<=` marks the first (reference) input.",
+  ""
+ ],
+ [
+  "p02-01",
+  1,
+  "ip-config",
+  "Which cmdlet shows each adapter's IP address, gateway and DNS servers together?",
+  [
+   "`Get-NetIPConfiguration`",
+   "`Get-NetAdapter`",
+   "`Get-NetRoute`",
+   "`Get-DnsClientCache`"
+  ],
+  [
+   0
+  ],
+  "`Get-NetIPConfiguration` is the PowerShell view of what you would check with `ipconfig /all`.",
+  ""
+ ],
+ [
+  "p02-02",
+  1,
+  "ip-config",
+  "A PC has the address 169.254.20.5. What does that usually mean?",
+  [
+   "It did not get an address from DHCP",
+   "It is using a public address",
+   "Its DNS server is wrong",
+   "It is connected through a VPN"
+  ],
+  [
+   0
+  ],
+  "169.254.0.0/16 is self-assigned (APIPA) when DHCP does not answer. Check the cable, the VLAN and the DHCP server.",
+  ""
+ ],
+ [
+  "p02-03",
+  2,
+  "arp",
+  "You can't reach your gateway. Which cmdlet shows whether the PC learnt the gateway's MAC address?",
+  [
+   "`Get-NetNeighbor -AddressFamily IPv4`",
+   "`Get-NetTCPConnection`",
+   "`Get-DnsClientCache`",
+   "`Get-NetAdapterStatistics`"
+  ],
+  [
+   0
+  ],
+  "The neighbour table is the ARP table. No MAC for the gateway points to a layer 2 problem such as the wrong VLAN.",
+  ""
+ ],
+ [
+  "p02-04",
+  2,
+  "routing",
+  "Which cmdlet tells you the interface and next hop this PC would use for one address?",
+  [
+   "`Find-NetRoute -RemoteIPAddress <ip>`",
+   "`Get-NetRoute -RemoteIPAddress <ip>`",
+   "`Test-Route <ip>`",
+   "`Resolve-DnsName <ip>`"
+  ],
+  [
+   0
+  ],
+  "`Find-NetRoute` picks the route Windows would use. `Get-NetRoute` lists the table, and `Test-Route` does not exist.",
+  ""
+ ],
+ [
+  "p02-05",
+  2,
+  "tcp",
+  "Which command lists the ports your PC is listening on?",
+  [
+   "`Get-NetTCPConnection -State Listen`",
+   "`Get-NetTCPConnection -State Established`",
+   "`Test-NetConnection -Listen`",
+   "`Get-NetAdapter -Ports`"
+  ],
+  [
+   0
+  ],
+  "`Listen` shows waiting services. `Established` shows sessions that are already open.",
+  ""
+ ],
+ [
+  "p02-06",
+  1,
+  "adapter",
+  "Which cmdlet shows whether an adapter is up and at what link speed?",
+  [
+   "`Get-NetAdapter`",
+   "`Get-NetIPAddress`",
+   "`Get-NetRoute`",
+   "`Get-NetNeighbor`"
+  ],
+  [
+   0
+  ],
+  "`Get-NetAdapter` shows Status and LinkSpeed. A link at 100 Mbps where you expect 1 Gbps suggests a cable or port problem.",
+  ""
+ ],
+ [
+  "p02-07",
+  3,
+  "troubleshooting",
+  "A user says the internet is down. What is the most useful order of tests?",
+  [
+   "Own IP, then gateway, then a public IP, then a DNS name",
+   "DNS name, then own IP, then public IP, then gateway",
+   "Public IP, then DNS name, then gateway, then own IP",
+   "Reboot, then DNS name, then firewall logs"
+  ],
+  [
+   0
+  ],
+  "Work outwards one layer at a time. The first test that fails shows where to look.",
+  ""
+ ],
+ [
+  "p03-01",
+  1,
+  "ping",
+  "Which sends four pings in PowerShell 7?",
+  [
+   "`Test-Connection <host> -Count 4`",
+   "`Test-Connection <host> -n 4`",
+   "`Test-NetConnection <host> -Count 4`",
+   "`Ping-Host <host> 4`"
+  ],
+  [
+   0
+  ],
+  "`-Count` belongs to `Test-Connection`. `-n` is the switch for `ping.exe`, not this cmdlet.",
+  ""
+ ],
+ [
+  "p03-02",
+  2,
+  "tcp-port",
+  "Ping to a server fails, but `Test-NetConnection <host> -Port 443` returns `TcpTestSucceeded : True`. What is most likely?",
+  [
+   "ICMP is blocked, but the service is reachable",
+   "The server is powered off",
+   "DNS is broken",
+   "Port 443 is closed by the firewall"
+  ],
+  [
+   0
+  ],
+  "A successful TCP test proves the host and port are reachable, so only ping is being dropped or ignored.",
+  ""
+ ],
+ [
+  "p03-03",
+  2,
+  "mtu",
+  "A VPN is up but large file transfers stall. Which PowerShell 7 test helps?",
+  [
+   "`Test-Connection <host> -MtuSize`",
+   "`Test-Connection <host> -Count 100`",
+   "`Get-NetAdapterStatistics`",
+   "`Resolve-DnsName <host>`"
+  ],
+  [
+   0
+  ],
+  "`-MtuSize` finds the path MTU. A value below 1500 points to packet size, so review TCP MSS.",
+  ""
+ ],
+ [
+  "p03-04",
+  2,
+  "traceroute",
+  "Which show the hops on the way to a host? (PowerShell 7 on Windows)",
+  [
+   "`Test-Connection <host> -Traceroute`",
+   "`Test-NetConnection <host> -TraceRoute`",
+   "`Get-NetRoute <host>`",
+   "`Find-NetRoute -RemoteIPAddress <host>`"
+  ],
+  [
+   0,
+   1
+  ],
+  "Both traceroute commands show the hops. `Get-NetRoute` and `Find-NetRoute` only look at this PC's routing table.",
+  ""
+ ],
+ [
+  "p03-05",
+  2,
+  "ping",
+  "What does `Test-Connection <host> -Repeat` do in PowerShell 7?",
+  [
+   "Pings continuously until you stop it",
+   "Retries only after a failure",
+   "Repeats the last command you ran",
+   "Pings every host in the subnet"
+  ],
+  [
+   0
+  ],
+  "It is the continuous ping. Add timestamps to match drops against your logs.",
+  ""
+ ],
+ [
+  "p03-06",
+  2,
+  "tcp-port",
+  "In a script you want only True or False for whether port 443 is open. Which fits (PowerShell 7)?",
+  [
+   "`Test-Connection <host> -TcpPort 443 -Quiet`",
+   "`Test-Connection <host> -Port 443 -Bool`",
+   "`Get-NetTCPConnection <host> 443`",
+   "`Resolve-DnsName <host> -Port 443`"
+  ],
+  [
+   0
+  ],
+  "`-TcpPort` tests the port and `-Quiet` returns a Boolean.",
+  ""
+ ],
+ [
+  "p03-07",
+  3,
+  "loss",
+  "Calls drop now and then on a route with several hops. Which built-in Windows tool reports packet loss at each hop?",
+  [
+   "`pathping <host>`",
+   "`ipconfig /all`",
+   "`arp -a`",
+   "`hostname`"
+  ],
+  [
+   0
+  ],
+  "`pathping` traces the route and then measures loss per hop. It takes a few minutes.",
+  ""
+ ],
+ [
+  "p04-01",
+  1,
+  "dns",
+  "Which cmdlet performs a DNS lookup?",
+  [
+   "`Resolve-DnsName <name>`",
+   "`Get-DnsName <name>`",
+   "`Test-Dns <name>`",
+   "`Get-DnsClientServerAddress <name>`"
+  ],
+  [
+   0
+  ],
+  "`Resolve-DnsName` queries DNS. `Get-DnsClientServerAddress` shows which DNS servers are configured.",
+  ""
+ ],
+ [
+  "p04-02",
+  2,
+  "dns",
+  "A name fails with your DNS server but resolves with `-Server 1.1.1.1`. What should you suspect?",
+  [
+   "Your configured DNS server or its records",
+   "The website is down",
+   "Your network cable",
+   "The default gateway is missing"
+  ],
+  [
+   0
+  ],
+  "The public server answering shows the name exists and you can get out, so look at your DNS server.",
+  ""
+ ],
+ [
+  "p04-03",
+  2,
+  "dns",
+  "A record changed but your PC still shows the old address. What do you run first?",
+  [
+   "`Clear-DnsClientCache`",
+   "`Restart-Computer`",
+   "`Remove-NetRoute`",
+   "`Set-NetIPInterface -Dhcp Enabled`"
+  ],
+  [
+   0
+  ],
+  "The old answer may be cached until its TTL expires. Flushing the cache is quick and harmless.",
+  ""
+ ],
+ [
+  "p04-04",
+  1,
+  "ddns",
+  "What is Dynamic DNS (DDNS) for?",
+  [
+   "Keeping a name pointed at an IP address that changes",
+   "Encrypting DNS queries",
+   "Giving PCs IP addresses",
+   "Blocking unwanted domains"
+  ],
+  [
+   0
+  ],
+  "A site with a changing public IP updates its DDNS record, so VPNs and remote access can use the name.",
+  ""
+ ],
+ [
+  "p04-05",
+  3,
+  "ddns",
+  "A site-to-site VPN that uses a DDNS name stopped after the ISP changed the public IP. What do you compare?",
+  [
+   "The DDNS record's address with the site's current public IP",
+   "The PC's MAC address with the ARP table",
+   "The subnet mask with the gateway",
+   "The DNS cache with the hosts file only"
+  ],
+  [
+   0
+  ],
+  "If they differ, the DDNS update has not happened. Check the DDNS client on the firewall.",
+  ""
+ ],
+ [
+  "p04-06",
+  2,
+  "dns",
+  "Which looks up the mail servers for a domain?",
+  [
+   "`Resolve-DnsName <domain> -Type MX`",
+   "`Resolve-DnsName <domain> -Mail`",
+   "`Resolve-DnsName <domain> -Type A`",
+   "`Test-NetConnection <domain> -Port MX`"
+  ],
+  [
+   0
+  ],
+  "MX records name a domain's mail servers. A records give IPv4 addresses.",
+  ""
+ ],
+ [
+  "p04-07",
+  2,
+  "windows-ddns",
+  "What does `Register-DnsClient` do?",
+  [
+   "Re-registers this PC's records with its DNS server",
+   "Creates a new DNS server",
+   "Adds an entry to the hosts file",
+   "Signs the PC up to a public DDNS service"
+  ],
+  [
+   0
+  ],
+  "It triggers Windows dynamic DNS registration and needs administrator rights.",
+  ""
+ ],
+ [
+  "p05-01",
+  1,
+  "admin",
+  "Which of these normally need PowerShell run as administrator?",
+  [
+   "`New-NetIPAddress`",
+   "`Restart-NetAdapter`",
+   "`Get-NetIPConfiguration`",
+   "`Resolve-DnsName`"
+  ],
+  [
+   0,
+   1
+  ],
+  "Changing network settings needs admin rights. Reading them and looking up names does not.",
+  ""
+ ],
+ [
+  "p05-02",
+  2,
+  "static-ip",
+  "To stage a device you set a static IP. Which puts the adapter back on DHCP?",
+  [
+   "`Set-NetIPInterface -InterfaceAlias <adapter> -Dhcp Enabled`",
+   "`Set-NetIPAddress -Auto`",
+   "`Clear-DnsClientCache`",
+   "`Restart-NetAdapter -Dhcp`"
+  ],
+  [
+   0
+  ],
+  "`Set-NetIPInterface -Dhcp Enabled` turns DHCP back on. Also remove the static address if it remains.",
+  ""
+ ],
+ [
+  "p05-03",
+  2,
+  "static-ip",
+  "In `New-NetIPAddress ... -PrefixLength 24`, what mask is that?",
+  [
+   "255.255.255.0",
+   "255.255.0.0",
+   "255.255.255.128",
+   "255.255.255.240"
+  ],
+  [
+   0
+  ],
+  "/24 means 24 network bits, which is 255.255.255.0.",
+  ""
+ ],
+ [
+  "p05-04",
+  3,
+  "risk",
+  "You are connected to a remote PC only over its network adapter. Why is `Restart-NetAdapter` risky?",
+  [
+   "It drops your own connection, and if the adapter does not come back you are locked out",
+   "It deletes the routing table permanently",
+   "It resets the administrator password",
+   "It removes the adapter's driver"
+  ],
+  [
+   0
+  ],
+  "Bouncing the path you are using can cut you off. Have another way in, or someone on site.",
+  ""
+ ],
+ [
+  "p05-05",
+  2,
+  "routing",
+  "Which adds a static route on a Windows PC?",
+  [
+   "`New-NetRoute -DestinationPrefix <net/prefix> -InterfaceAlias <adapter> -NextHop <gw>`",
+   "`Add-Route <net> <gw>`",
+   "`Set-NetIPConfiguration -Route <gw>`",
+   "`New-NetNeighbor -NextHop <gw>`"
+  ],
+  [
+   0
+  ],
+  "`New-NetRoute` needs the destination prefix, the interface and the next hop.",
+  ""
+ ],
+ [
+  "p05-06",
+  2,
+  "dns",
+  "Which sets the DNS server on an adapter?",
+  [
+   "`Set-DnsClientServerAddress -InterfaceAlias <adapter> -ServerAddresses <ip>`",
+   "`Set-DnsName <ip>`",
+   "`New-DnsClientCache <ip>`",
+   "`Register-DnsClient -Server <ip>`"
+  ],
+  [
+   0
+  ],
+  "`Set-DnsClientServerAddress` sets the servers for one adapter.",
+  ""
+ ],
+ [
+  "p05-07",
+  3,
+  "change-control",
+  "Before changing a setting on a work device, what are good habits?",
+  [
+   "Record the current setting so you can put it back",
+   "Know whether the change needs approval",
+   "Disable Windows Firewall first",
+   "Make several changes at once to save time"
+  ],
+  [
+   0,
+   1
+  ],
+  "A known way back and approval protect you. One change at a time keeps troubleshooting clear.",
+  ""
+ ],
+ [
+  "p06-01",
+  1,
+  "ssh",
+  "What does `ssh admin@<fgt-ip> \"get system status\"` do?",
+  [
+   "Logs in over SSH, runs the command and returns the text",
+   "Copies the config to your PC",
+   "Opens the web GUI",
+   "Restarts the FortiGate"
+  ],
+  [
+   0
+  ],
+  "A command in quotes after the host runs once and returns its output.",
+  ""
+ ],
+ [
+  "p06-02",
+  2,
+  "host-key",
+  "The first time you SSH to a firewall you are shown a fingerprint. What should you do?",
+  [
+   "Check it matches the device before accepting",
+   "Always type yes immediately",
+   "Delete the known_hosts file",
+   "Use Telnet instead"
+  ],
+  [
+   0
+  ],
+  "The fingerprint proves you are talking to the right device before your password is sent.",
+  ""
+ ],
+ [
+  "p06-03",
+  3,
+  "host-key",
+  "SSH warns that a firewall's host key has CHANGED. What is the right response?",
+  [
+   "Stop and find out why before connecting",
+   "Delete the old key and connect straight away",
+   "Turn off host key checking",
+   "Try another password"
+  ],
+  [
+   0
+  ],
+  "A replaced or rebuilt unit can cause it, but so can something impersonating the firewall. Confirm first.",
+  ""
+ ],
+ [
+  "p06-04",
+  3,
+  "posh-ssh",
+  "In Posh-SSH, which `New-SSHSession` option refuses a host whose key is not already trusted?",
+  [
+   "`-ErrorOnUntrusted`",
+   "`-AcceptKey`",
+   "`-Force`",
+   "`-Port`"
+  ],
+  [
+   0
+  ],
+  "`-ErrorOnUntrusted` stops on an unknown key. `-AcceptKey` accepts it and `-Force` skips checking.",
+  ""
+ ],
+ [
+  "p06-05",
+  2,
+  "credentials",
+  "What is a safe way for a script to get your password?",
+  [
+   "Ask at run time with `Get-Credential`",
+   "Write it in the script file",
+   "Put it in a shared text file",
+   "Pass it in a URL"
+  ],
+  [
+   0
+  ],
+  "`Get-Credential` keeps the password out of files and command history.",
+  ""
+ ],
+ [
+  "p06-06",
+  3,
+  "lockout",
+  "A script logs in to 20 firewalls with one shared account and the first login fails. What is safest?",
+  [
+   "Stop the script and check the password",
+   "Carry on to the other 19",
+   "Retry the first one repeatedly",
+   "Switch to a different admin's account"
+  ],
+  [
+   0
+  ],
+  "Repeating a wrong password can lock the account, especially a central one.",
+  ""
+ ],
+ [
+  "p06-07",
+  2,
+  "range",
+  "What does `1..20 | ForEach-Object { \"192.0.2.$_\" }` produce?",
+  [
+   "The addresses 192.0.2.1 to 192.0.2.20",
+   "A ping to 20 hosts",
+   "A /20 subnet",
+   "One address, 192.0.2.20"
+  ],
+  [
+   0
+  ],
+  "`1..20` is a range of numbers, and each one is put into the text. Nothing is sent on the network.",
+  ""
+ ]
+]
