@@ -184,6 +184,7 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--code);color:
 "use strict";
 const CHAP = {"01":"Intro & initial setup","02":"Administration & ADOMs","03":"Device registration","04":"Device config & install","05":"Policies & objects","06":"Global ADOM & Fabric","07":"Troubleshooting","08":"HA & FortiGuard",
  "g01":"System & network","g02":"Firewall policy & NAT","g03":"Routing","g04":"Firewall authentication","g05":"FSSO","g06":"Certificates & SSL inspection","g07":"Antivirus","g08":"Web filtering","g09":"IPS & application control","g10":"SSL VPN","g11":"IPsec VPN","g12":"SD-WAN","g13":"Security Fabric","g14":"High availability","g15":"Diagnostics & troubleshooting"};
+const bookRef = (p) => (/^Lab/.test(p) ? "" : "Book ") + esc(p);
 const chapName = (c) => c[0] === "g" ? "FortiGate ch " + c.slice(1) : "FortiManager ch " + c;
 const KEY = "fmgquiz.v1";
 const $ = (s) => document.querySelector(s);
@@ -324,7 +325,7 @@ $("#check").onclick = () => {
     else if (S.pick.has(k)) o.classList.add("wrong");
     else if (right.has(k)) o.classList.add("missed");
   });
-  $("#fb").innerHTML = `<div class="fb ${ok ? "" : "bad"}"><b>${ok ? "✓ Correct" : "✗ Not quite"}</b>${ok ? "" : " (the right answer is outlined in green)"}<br>${fmt(q.e)}<div class="small muted" style="margin-top:4px">${q.p ? "Book " + esc(q.p) : ""}</div></div>`;
+  $("#fb").innerHTML = `<div class="fb ${ok ? "" : "bad"}"><b>${ok ? "✓ Correct" : "✗ Not quite"}</b>${ok ? "" : " (the right answer is outlined in green)"}<br>${fmt(q.e)}<div class="small muted" style="margin-top:4px">${q.p ? bookRef(q.p) : ""}</div></div>`;
   $("#check").hidden = true; $("#next").hidden = false; $("#next").focus();
 };
 $("#next").onclick = () => { S.i++; S.i >= S.queue.length ? end("Set finished. Well done.") : ask(); };
@@ -357,7 +358,7 @@ function renderResult(msg, secs){
       <div class="row"><button class="btn primary" id="rCopy">Copy new results</button><button class="btn" id="rHome">Back to home</button></div></div>
     ${S.wrong.length ? `<h2>Review: ${S.wrong.length} to learn from</h2>` + S.wrong.map(w => `<div class="card"><div class="small"><span class="tag">${esc(w.q.tag)}</span>${w.q.id}</div><div class="qtext">${fmt(w.q.q)}</div>
       <div class="small"><b>You said:</b> ${w.pick.map(k => fmt(w.q.o[k])).join("; ")}</div><div class="small" style="color:var(--ok)"><b>Right answer:</b> ${w.q.a.map(k => fmt(w.q.o[k])).join("; ")}</div>
-      <p class="small muted" style="margin-bottom:0">${fmt(w.q.e)} ${w.q.p ? "(Book " + esc(w.q.p) + ")" : ""}</p></div>`).join("") : ""}`;
+      <p class="small muted" style="margin-bottom:0">${fmt(w.q.e)} ${w.q.p ? "(" + bookRef(w.q.p) + ")" : ""}</p></div>`).join("") : ""}`;
   show("result");
   $("#rCopy").onclick = () => copyCode(false); $("#rHome").onclick = renderHome;
 }

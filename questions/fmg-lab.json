@@ -278,7 +278,7 @@
   "04-64",
   2,
   "lab",
-  "What do you lose by using Quick Install instead of the Install Wizard? (Choose 2)",
+  "What do you lose by using Quick Install instead of the Install Wizard?",
   [
    "Installation preview",
    "Installation log",
@@ -517,7 +517,7 @@
   "07-65",
   2,
   "lab",
-  "Before choosing FortiGate or FortiManager in Object Conflicts, what should you do? (Choose 2)",
+  "Before choosing FortiGate or FortiManager in Object Conflicts, what should you do?",
   [
    "View the differences with View Conflict",
    "Check Where Used to see which devices are affected",
