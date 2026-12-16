@@ -41,6 +41,14 @@
     {
      "c": "Get-NetTCPConnection -State Listen",
      "d": "Ports this PC is listening on."
+    },
+    {
+     "c": "Get-NetAdapterStatistics",
+     "d": "Bytes sent and received per adapter."
+    },
+    {
+     "c": "netsh wlan show interfaces",
+     "d": "Wi-Fi SSID, signal, channel and speed."
     }
    ]
   },
@@ -69,20 +77,82 @@
      "d": "Traceroute with a summary."
     },
     {
-     "c": "Resolve-DnsName <name>",
-     "d": "DNS lookup."
-    },
-    {
-     "c": "Resolve-DnsName <name> -Server <dns-ip>",
-     "d": "Ask a specific DNS server, to compare answers."
-    },
-    {
      "c": "22,443,541 | ForEach-Object { Test-NetConnection <host> -Port $_ -WarningAction SilentlyContinue | Select-Object RemotePort,TcpTestSucceeded }",
      "d": "Check several ports at once."
     },
     {
      "c": "1..254 | ForEach-Object -Parallel { $ip = \"10.0.0.$_\"; if (Test-Connection $ip -Count 1 -TimeoutSeconds 1 -Quiet) { $ip } } -ThrottleLimit 50",
      "d": "Ping sweep of a /24. Only on networks you are allowed to scan."
+    },
+    {
+     "c": "Test-Connection <host> -Repeat | ForEach-Object { \"$(Get-Date -Format T)  $($_.Status)  $($_.Latency) ms\" }",
+     "d": "Continuous ping with timestamps, to catch a flapping link. Ctrl+C stops it."
+    },
+    {
+     "c": "Test-NetConnection <host> -InformationLevel Detailed",
+     "d": "Ping plus the source address, interface and next hop used."
+    },
+    {
+     "c": "pathping <host>",
+     "d": "Packet loss at each hop. Takes a few minutes."
+    },
+    {
+     "c": "while (-not (Test-Connection <host> -TcpPort 443 -TimeoutSeconds 2 -Quiet)) { Start-Sleep 5 }; \"up $(Get-Date -Format T)\"",
+     "d": "Wait for a device to come back after a reboot."
+    },
+    {
+     "c": "Invoke-WebRequest https://<host> -Method Head",
+     "d": "Does the web service answer, and with what status?"
+    },
+    {
+     "c": "$c = [Net.Sockets.TcpClient]::new(\"<host>\", 443)\n$s = [Net.Security.SslStream]::new($c.GetStream(), $false, { $true })\n$s.AuthenticateAsClient(\"<host>\")\n$s.RemoteCertificate | Select-Object Subject, @{ n = \"Expires\"; e = { $_.GetExpirationDateString() } }\n$c.Dispose()",
+     "d": "When does this site's certificate expire? Reads it without checking trust."
+    }
+   ]
+  },
+  {
+   "id": "dns",
+   "title": "DNS and DDNS",
+   "cmds": [
+    {
+     "c": "Resolve-DnsName <name>",
+     "d": "DNS lookup."
+    },
+    {
+     "c": "Resolve-DnsName <name> -Server <dns-ip> -DnsOnly",
+     "d": "Ask one DNS server, to compare answers."
+    },
+    {
+     "c": "Resolve-DnsName <name> -Type MX",
+     "d": "Other record types: MX, TXT, NS, CNAME, AAAA."
+    },
+    {
+     "c": "Resolve-DnsName <ip>",
+     "d": "Reverse lookup (PTR)."
+    },
+    {
+     "c": "Get-DnsClientServerAddress -AddressFamily IPv4",
+     "d": "Which DNS servers each adapter uses."
+    },
+    {
+     "c": "Get-DnsClientCache",
+     "d": "What this PC has cached."
+    },
+    {
+     "c": "Invoke-RestMethod https://api.ipify.org",
+     "d": "Your public IP, from a third-party service."
+    },
+    {
+     "c": "$public = Invoke-RestMethod https://api.ipify.org\n$record = (Resolve-DnsName <ddns-name> -Type A -Server 1.1.1.1 -DnsOnly | Where-Object Type -eq \"A\").IPAddress\n\"public $public / DDNS $record / match: $($record -contains $public)\"",
+     "d": "Is the DDNS name pointing at this site's public IP? Run it from behind that internet connection."
+    },
+    {
+     "c": "while ($true) { \"$(Get-Date -Format T)  $((Resolve-DnsName <ddns-name> -Type A -Server 1.1.1.1 -DnsOnly).IPAddress)\"; Start-Sleep 60 }",
+     "d": "Watch a DDNS record change. Ctrl+C stops it."
+    },
+    {
+     "c": "Register-DnsClient",
+     "d": "Windows dynamic DNS: re-register this PC's records with its DNS server. Run as administrator."
     }
    ]
   },

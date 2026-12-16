@@ -1559,6 +1559,21 @@
      "c": "diagnose debug application dhcps -1",
      "d": "Debug the DHCP server.",
      "t": "Packet & flow debug"
+    },
+    {
+     "c": "diagnose test application ddnscd 3",
+     "d": "DDNS status: the IP and domain the FortiGate holds.",
+     "t": "Interfaces & network"
+    },
+    {
+     "c": "diagnose debug application ddnscd -1\ndiagnose debug enable",
+     "d": "Watch DDNS updates live. Can take a few minutes; finish with diagnose debug disable.",
+     "t": "Interfaces & network"
+    },
+    {
+     "c": "diagnose sys waninfo ipify",
+     "d": "Public IP the FortiGate is seen as. Compare with the DDNS record.",
+     "t": "Interfaces & network"
     }
    ]
   }
