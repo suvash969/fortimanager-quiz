@@ -3,6 +3,48 @@
  "note": "PowerShell 7.6 on Windows. Replace <...> with your own values. To find more FortiGate API paths, open its web GUI, press F12, choose Network and watch the /api/v2/ calls. API errors: 401 token or trusthost, 403 profile rights, 405 wrong method.",
  "groups": [
   {
+   "id": "cases",
+   "title": "use cases: a problem and what to run",
+   "cmds": [
+    {
+     "c": "Get-NetIPConfiguration\nTest-Connection <gateway-ip> -Count 2\nTest-Connection 1.1.1.1 -Count 2\nResolve-DnsName microsoft.com",
+     "d": "\"The internet is down.\" Work outwards: do I have an IP, can I reach the gateway, the internet, then names? The first step that fails is where to look."
+    },
+    {
+     "c": "Resolve-DnsName <name>\nResolve-DnsName <name> -Server 1.1.1.1 -DnsOnly\nClear-DnsClientCache",
+     "d": "\"A site won't load.\" If the public server answers and yours doesn't, suspect your DNS. Flush the cache after a record change."
+    },
+    {
+     "c": "Test-NetConnection <server> -Port 443\nFind-NetRoute -RemoteIPAddress <server-ip>",
+     "d": "\"One application won't connect.\" TcpTestSucceeded False with a working ping points at a firewall policy or a stopped service. The route shows which way you're going, such as through the VPN."
+    },
+    {
+     "c": "$public = Invoke-RestMethod https://api.ipify.org\n$record = (Resolve-DnsName <ddns-name> -Type A -Server 1.1.1.1 -DnsOnly | Where-Object Type -eq \"A\").IPAddress\n\"public $public / DDNS $record\"",
+     "d": "\"Remote VPN stopped after the site's IP changed.\" Run at that site. Different addresses mean DDNS hasn't updated: check ddnscd on the FortiGate."
+    },
+    {
+     "c": "Test-Connection <host> -Repeat | ForEach-Object { \"$(Get-Date -Format T)  $($_.Status)  $($_.Latency) ms\" } | Tee-Object .\\ping.log\npathping <host>",
+     "d": "\"It keeps dropping.\" The log gives you times to match against FortiAnalyzer. pathping shows which hop loses packets."
+    },
+    {
+     "c": "Test-Connection <remote-host> -MtuSize",
+     "d": "\"VPN is up but large files stall.\" A path MTU below 1500 suggests packet size; review TCP MSS on the VPN policy."
+    },
+    {
+     "c": "while (-not (Test-Connection <fgt-ip> -TcpPort 443 -TimeoutSeconds 2 -Quiet)) { Start-Sleep 5 }; \"up $(Get-Date -Format T)\"",
+     "d": "Rebooting after an upgrade. Start it and carry on; it prints the time the web GUI port answers."
+    },
+    {
+     "c": "New-NetIPAddress -InterfaceAlias <adapter> -IPAddress 192.168.1.110 -PrefixLength 24\nTest-Connection 192.168.1.99 -Count 2\nRemove-NetIPAddress -InterfaceAlias <adapter> -IPAddress 192.168.1.110 -Confirm:$false\nSet-NetIPInterface -InterfaceAlias <adapter> -Dhcp Enabled",
+     "d": "Staging a factory FortiGate on site (usual default 192.168.1.99). Run as administrator, one line at a time; the last two put your PC back."
+    },
+    {
+     "c": "Compare-Object (Get-Content .\\before.conf) (Get-Content .\\after.conf)",
+     "d": "After a change, or \"who changed what?\". => is only in the new file, <= only in the old one."
+    }
+   ]
+  },
+  {
    "id": "check",
    "title": "check: your own PC first",
    "cmds": [
