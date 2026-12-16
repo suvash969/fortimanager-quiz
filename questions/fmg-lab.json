@@ -1,0 +1,619 @@
+[
+ [
+  "01-33",
+  1,
+  "lab",
+  "Lab: you want to check firmware version, ADOM state, time zone and licence in one command. Which?",
+  [
+   "get system status",
+   "show system interface",
+   "diagnose dvm adom list",
+   "show system route"
+  ],
+  [
+   0
+  ],
+  "get system status shows all four.",
+  "Lab p.11"
+ ],
+ [
+  "01-34",
+  2,
+  "lab",
+  "Why does the lab insist NTP is set on FortiManager and the FortiGates?",
+  [
+   "Tunnel establishment depends on it",
+   "Log times must line up",
+   "It is needed to enable ADOMs",
+   "It assigns the licence"
+  ],
+  [
+   0,
+   1
+  ],
+  "Matching time matters for the management tunnel and for logging.",
+  "Lab p.12"
+ ],
+ [
+  "01-35",
+  2,
+  "lab",
+  "You add a FortiAnalyzer and your ADOM does not exist on it. You choose Synchronize ADOM and Devices. What should the FortiAnalyzer admin check afterwards?",
+  [
+   "Disk allocation, because the new ADOM is created with unlimited disk",
+   "The ADOM firmware is downgraded",
+   "All devices need re-registering",
+   "HA is now disabled"
+  ],
+  [
+   0
+  ],
+  "The synchronised ADOM gets unlimited disk until someone sets it.",
+  "Lab p.24"
+ ],
+ [
+  "01-36",
+  2,
+  "lab",
+  "Before FortiManager can add the FortiAnalyzer in the lab, what is enabled on the FortiAnalyzer?",
+  [
+   "FortiManager administrative access on its interface",
+   "Administrative domains",
+   "Workflow mode",
+   "FGFM-Access on FortiGate port4"
+  ],
+  [
+   0,
+   1
+  ],
+  "Both are set on the FortiAnalyzer first.",
+  "Lab p.22"
+ ],
+ [
+  "02-44",
+  1,
+  "lab",
+  "An admin with the Standard_User profile, limited to one ADOM, logs in. What do they get?",
+  [
+   "Read and write on devices in that ADOM, without system settings",
+   "Full Super_User rights",
+   "Read-only everywhere",
+   "Access to all ADOMs without the Dashboard"
+  ],
+  [
+   0
+  ],
+  "Standard_User covers devices but not system privileges.",
+  "Lab p.29"
+ ],
+ [
+  "02-45",
+  2,
+  "lab",
+  "An admin has trusted host 10.0.11.0/24 and logs in from 100.65.1.111. What happens?",
+  [
+   "Login fails, even with the correct password",
+   "Login works but read-only",
+   "They are asked for a token",
+   "It works because HTTPS is allowed"
+  ],
+  [
+   0
+  ],
+  "Trusted hosts restrict the source address for that account.",
+  "Lab p.32"
+ ],
+ [
+  "02-46",
+  2,
+  "lab",
+  "A colleague's browser crashed and the ADOM stays locked. What can you do without waiting for the timeout?",
+  [
+   "Find the session with diagnose system admin-session list and kill it",
+   "Reboot the FortiGates",
+   "Delete the ADOM",
+   "Disable NTP"
+  ],
+  [
+   0
+  ],
+  "The lock stays with the session, so end the session (CLI or Current Session List).",
+  "Lab p.35"
+ ],
+ [
+  "02-47",
+  2,
+  "lab",
+  "After restoring a FortiManager backup, devices are not being managed. What is the likely reason?",
+  [
+   "Restore turned on Offline Mode",
+   "The licence expired",
+   "ADOMs were disabled",
+   "The backup was not encrypted"
+  ],
+  [
+   0
+  ],
+  "Offline Mode stops device communication until you disable it.",
+  "Lab p.39"
+ ],
+ [
+  "02-48",
+  2,
+  "lab",
+  "On restore, what does disabling Overwrite current IP, routing and HA settings do?",
+  [
+   "Restores configuration data but keeps the basic network and HA settings",
+   "Restores nothing",
+   "Keeps the old admin accounts only",
+   "Skips the device database"
+  ],
+  [
+   0
+  ],
+  "Useful when the box already has the right addressing.",
+  "Lab p.37"
+ ],
+ [
+  "03-61",
+  1,
+  "lab",
+  "Which FortiGate command shows whether it is managed by FortiManager, and by which serial number?",
+  [
+   "get system central-management",
+   "diagnose fgfm session-list",
+   "get system status",
+   "show system interface"
+  ],
+  [
+   0
+  ],
+  "After adding, type is fortimanager and the FortiManager serial number appears.",
+  "Lab p.50"
+ ],
+ [
+  "03-62",
+  2,
+  "lab",
+  "You added a FortiGate with Import later. What is its Policy Package Status?",
+  [
+   "Never Installed",
+   "Synchronized",
+   "Conflict",
+   "Out of Sync"
+  ],
+  [
+   0
+  ],
+  "No policy package exists for it yet.",
+  "Lab p.54"
+ ],
+ [
+  "03-63",
+  2,
+  "lab",
+  "In workspace mode the Provisioning Templates page is read-only. What do you do before and after editing?",
+  [
+   "Lock the ADOM",
+   "Save the changes",
+   "Restart FortiManager",
+   "Disable NTP"
+  ],
+  [
+   0,
+   1
+  ],
+  "Lock to edit, save to commit to the database.",
+  "Lab p.45"
+ ],
+ [
+  "03-64",
+  1,
+  "lab",
+  "Which interface access must the FortiGate allow for FortiManager to manage it?",
+  [
+   "FMG-Access",
+   "FortiTelemetry only",
+   "SNMP",
+   "HTTP redirect"
+  ],
+  [
+   0
+  ],
+  "FGFM runs over the interface with FMG access allowed.",
+  "Lab p.47"
+ ],
+ [
+  "04-61",
+  1,
+  "lab",
+  "You assign a system template to a managed FortiGate but do not install. Config Status shows what?",
+  [
+   "Modified",
+   "Synchronized",
+   "Auto-update",
+   "Unknown"
+  ],
+  [
+   0
+  ],
+  "FortiManager's copy differs from what is running.",
+  "Lab p.56"
+ ],
+ [
+  "04-62",
+  1,
+  "lab",
+  "An admin changes a setting directly on a managed FortiGate. What status does FortiManager show after pulling it in?",
+  [
+   "Auto-update",
+   "Modified",
+   "Never Installed",
+   "Conflict (permanently)"
+  ],
+  [
+   0
+  ],
+  "Local changes are retrieved automatically (Conflict may show briefly).",
+  "Lab p.65"
+ ],
+ [
+  "04-63",
+  2,
+  "lab",
+  "Which revision history entry means the change was made locally on the FortiGate?",
+  [
+   "Auto Updated",
+   "Installed",
+   "Retrieved",
+   "Committed"
+  ],
+  [
+   0
+  ],
+  "Retrieved is from adding the device; Installed is from FortiManager.",
+  "Lab p.66"
+ ],
+ [
+  "04-64",
+  2,
+  "lab",
+  "What do you lose by using Quick Install instead of the Install Wizard? (Choose 2)",
+  [
+   "Installation preview",
+   "Installation log",
+   "The FGFM tunnel",
+   "The revision database"
+  ],
+  [
+   0,
+   1
+  ],
+  "Use Quick Install only when you are certain of the change.",
+  "Lab p.82"
+ ],
+ [
+  "04-65",
+  2,
+  "lab",
+  "You run a script against the device database. What must happen for the FortiGate to change?",
+  [
+   "Install the changes",
+   "Nothing, it is live",
+   "Reboot the FortiGate",
+   "Re-import the policy"
+  ],
+  [
+   0
+  ],
+  "Device database, policy package and ADOM database scripts all need an install.",
+  "Lab p.78"
+ ],
+ [
+  "04-66",
+  3,
+  "lab",
+  "Revision Diff shows a new admin and you choose Save Diff as Script. What should you check before reusing it on another firewall?",
+  [
+   "That every line is valid for that device, for example static routes",
+   "Nothing, scripts are universal",
+   "Only the file name",
+   "That HA is off"
+  ],
+  [
+   0
+  ],
+  "Edit or remove device-specific settings first.",
+  "Lab p.77"
+ ],
+ [
+  "05-75",
+  2,
+  "lab",
+  "In workflow mode you click Submit on your session. Are the changes in the database?",
+  [
+   "No, not until an approval administrator approves them",
+   "Yes, immediately",
+   "Yes, after 10 minutes",
+   "Only objects, not policies"
+  ],
+  [
+   0
+  ],
+  "Submit sends them for approval and unlocks the ADOM.",
+  "Lab p.95"
+ ],
+ [
+  "05-76",
+  2,
+  "lab",
+  "Address object Internal has per-device mappings for two firewalls. What does the install preview show?",
+  [
+   "Each FortiGate gets its own subnet for the same object name",
+   "The default subnet on both",
+   "Two policies",
+   "A conflict error"
+  ],
+  [
+   0
+  ],
+  "Per-device mapping lets one policy package work at both sites.",
+  "Lab p.100"
+ ],
+ [
+  "05-77",
+  2,
+  "lab",
+  "Why can a first policy package install delete objects on the FortiGate?",
+  [
+   "FortiManager removes unused objects",
+   "The licence is missing",
+   "Objects are locked",
+   "Workflow mode purges all"
+  ],
+  [
+   0
+  ],
+  "This is expected on the first install.",
+  "Lab p.97"
+ ],
+ [
+  "05-78",
+  2,
+  "lab",
+  "How do you stop policy 2 of a shared package installing on the branch firewall?",
+  [
+   "Set Install On for that policy to the HQ firewall only",
+   "Delete the policy",
+   "Make another ADOM",
+   "Change the interface type"
+  ],
+  [
+   0
+  ],
+  "Installation Targets pick the devices for the package; Install On narrows single policies.",
+  "Lab p.106"
+ ],
+ [
+  "05-79",
+  1,
+  "lab",
+  "What is an ADOM revision?",
+  [
+   "A snapshot of the policy and object database that you can compare or revert",
+   "A FortiOS firmware version",
+   "A device backup file",
+   "A log of admin logins"
+  ],
+  [
+   0
+  ],
+  "Lock it from auto deletion to keep it.",
+  "Lab p.88"
+ ],
+ [
+  "06-26",
+  1,
+  "lab",
+  "Where do you create a header policy that applies above every policy in other ADOMs?",
+  [
+   "The Global Database ADOM",
+   "The root ADOM's device database",
+   "Device Manager templates",
+   "FortiGuard"
+  ],
+  [
+   0
+  ],
+  "Create it there, then assign it to ADOMs and packages.",
+  "Lab p.110"
+ ],
+ [
+  "06-27",
+  2,
+  "lab",
+  "You assigned the global header policy to an ADOM. What else is needed for the FortiGates to enforce it?",
+  [
+   "Install the policy package from that ADOM",
+   "Nothing",
+   "Reboot FortiManager",
+   "Enable HA"
+  ],
+  [
+   0
+  ],
+  "Assignment changes the ADOM database; install pushes it (unless auto-install was ticked).",
+  "Lab p.113"
+ ],
+ [
+  "06-28",
+  2,
+  "lab",
+  "Why should you not create ADOM objects whose names start with g?",
+  [
+   "Global objects start with g, so names can clash",
+   "g is a reserved admin name",
+   "They are never installed",
+   "They disable NTP"
+  ],
+  [
+   0
+  ],
+  "Keep the prefix for global objects.",
+  "Lab p.114"
+ ],
+ [
+  "07-62",
+  2,
+  "lab",
+  "You change DNS at device level but Install Preview says No preview result. Why?",
+  [
+   "A provisioning template sets DNS and overrides the device-level setting",
+   "The FortiGate is offline",
+   "DNS cannot be managed",
+   "The licence expired"
+  ],
+  [
+   0
+  ],
+  "Change it in the system template instead.",
+  "Lab p.124"
+ ],
+ [
+  "07-63",
+  3,
+  "lab",
+  "You unassign a system template from a FortiGate. What happens to the settings it installed?",
+  [
+   "They stay until you remove them yourself",
+   "They are deleted at once",
+   "The device reboots",
+   "They reset to factory defaults"
+  ],
+  [
+   0
+  ],
+  "Unassigning or deleting a template does not remove configuration.",
+  "Lab p.127"
+ ],
+ [
+  "07-64",
+  2,
+  "lab",
+  "Why can a web filter profile named default cause an import conflict when an address object does not?",
+  [
+   "It has no per-device mapping, so FortiManager cannot hold two versions",
+   "Web filters are not imported",
+   "Addresses are ignored",
+   "It needs a licence"
+  ],
+  [
+   0
+  ],
+  "The lab fix is to clone it with a site name and repoint the policies.",
+  "Lab p.132"
+ ],
+ [
+  "07-65",
+  2,
+  "lab",
+  "Before choosing FortiGate or FortiManager in Object Conflicts, what should you do? (Choose 2)",
+  [
+   "View the differences with View Conflict",
+   "Check Where Used to see which devices are affected",
+   "Delete the ADOM",
+   "Pick FortiGate every time"
+  ],
+  [
+   0,
+   1
+  ],
+  "Taking a value can change other firewalls that share the object.",
+  "Lab p.132"
+ ],
+ [
+  "07-66",
+  2,
+  "lab",
+  "Which FortiManager command prints an object from an ADOM so you can compare it with the FortiGate?",
+  [
+   "execute fmpolicy print-adom-object",
+   "show webfilter profile",
+   "diagnose dvm device list",
+   "get system central-management"
+  ],
+  [
+   0
+  ],
+  "On the FortiGate you use show for the same object.",
+  "Lab p.135"
+ ],
+ [
+  "08-75",
+  2,
+  "lab",
+  "In the lab a FortiGate has include-default-servers disable and update and rating servers set to FortiManager. What follows?",
+  [
+   "It does not fall back to public FortiGuard servers",
+   "It gets updates from both",
+   "It loses FGFM",
+   "It cannot be upgraded"
+  ],
+  [
+   0
+  ],
+  "Only the listed FortiManager addresses are used.",
+  "Lab p.145"
+ ],
+ [
+  "08-76",
+  2,
+  "lab",
+  "diagnose fmupdate update-status fds shows empty UpullStat and UpullServer. What does that mean in the closed lab?",
+  [
+   "FortiManager is not connected to the public FortiGuard servers",
+   "Every package is current",
+   "The FortiGates are offline",
+   "HA failed"
+  ],
+  [
+   0
+  ],
+  "The network is unreachable or the service is disabled, which is intended here.",
+  "Lab p.146"
+ ],
+ [
+  "08-77",
+  1,
+  "lab",
+  "Which command lists contracts and expiry dates per device serial on FortiManager?",
+  [
+   "diagnose fmupdate dbcontract",
+   "diagnose fgfm session-list",
+   "get system status",
+   "diagnose dvm adom list"
+  ],
+  [
+   0
+  ],
+  "Licences are uploaded manually in a closed network.",
+  "Lab p.146"
+ ],
+ [
+  "08-78",
+  2,
+  "lab",
+  "What is the order for upgrading FortiGates from FortiManager in the lab?",
+  [
+   "Import the image, create a firmware template, assign it to devices, upgrade",
+   "Assign, import, create, reboot",
+   "Upgrade on each FortiGate, then import",
+   "Create a script, run it on the ADOM database"
+  ],
+  [
+   0
+  ],
+  "Check release notes and compatibility before upgrading.",
+  "Lab p.148"
+ ]
+]

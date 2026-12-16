@@ -16,5 +16,11 @@
   "title": "FortiManager warm-up (second set)",
   "file": "sets/day-01.json",
   "count": 60
+ },
+ {
+  "id": "fmg-labs",
+  "title": "FortiManager lab questions",
+  "file": "sets/fmg-labs.json",
+  "count": 36
  }
 ]
