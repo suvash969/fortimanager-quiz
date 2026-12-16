@@ -13,6 +13,8 @@ The **Commands** tab is a CLI cheat sheet for FortiGate and FortiManager, ordere
 
 The **Notes** tab opens or downloads the FortiManager study notes PDF (`notes/`).
 
+The **PowerShell** tab has Windows network commands and FortiGate SSH and REST API snippets (`commands/powershell.json`).
+
 Progress is stored only on your device (browser storage).
 
 ## How the question sets work

@@ -1,0 +1,212 @@
+{
+ "subject": "PowerShell",
+ "note": "PowerShell 7.6 on Windows. Replace <...> with your own values. To find more FortiGate API paths, open its web GUI, press F12, choose Network and watch the /api/v2/ calls. API errors: 401 token or trusthost, 403 profile rights, 405 wrong method.",
+ "groups": [
+  {
+   "id": "check",
+   "title": "check: your own PC first",
+   "cmds": [
+    {
+     "c": "$PSVersionTable.PSVersion",
+     "d": "Which PowerShell you are running. Scripts here need 7.x."
+    },
+    {
+     "c": "Get-NetIPConfiguration",
+     "d": "IP, gateway and DNS per adapter. Better than ipconfig."
+    },
+    {
+     "c": "Get-NetAdapter",
+     "d": "Adapter state and link speed."
+    },
+    {
+     "c": "Get-NetIPAddress -AddressFamily IPv4",
+     "d": "All IPv4 addresses and prefix lengths."
+    },
+    {
+     "c": "Get-NetRoute -AddressFamily IPv4 | Sort-Object RouteMetric",
+     "d": "Routing table of this PC."
+    },
+    {
+     "c": "Find-NetRoute -RemoteIPAddress <ip>",
+     "d": "Which interface and next hop this PC uses to reach an address."
+    },
+    {
+     "c": "Get-NetNeighbor -AddressFamily IPv4",
+     "d": "ARP table: did you learn the gateway MAC?"
+    },
+    {
+     "c": "Get-NetTCPConnection -State Established",
+     "d": "Open TCP sessions."
+    },
+    {
+     "c": "Get-NetTCPConnection -State Listen",
+     "d": "Ports this PC is listening on."
+    }
+   ]
+  },
+  {
+   "id": "test",
+   "title": "test: reachability and DNS",
+   "cmds": [
+    {
+     "c": "Test-Connection <host> -Count 4",
+     "d": "Ping."
+    },
+    {
+     "c": "Test-Connection <host> -MtuSize",
+     "d": "Find the path MTU. Useful for VPN problems."
+    },
+    {
+     "c": "Test-Connection <host> -Traceroute",
+     "d": "Show each hop to a host."
+    },
+    {
+     "c": "Test-NetConnection <host> -Port 443",
+     "d": "Is a TCP port open? 541 is FGFM, 22 SSH, 443 HTTPS."
+    },
+    {
+     "c": "Test-NetConnection <host> -TraceRoute",
+     "d": "Traceroute with a summary."
+    },
+    {
+     "c": "Resolve-DnsName <name>",
+     "d": "DNS lookup."
+    },
+    {
+     "c": "Resolve-DnsName <name> -Server <dns-ip>",
+     "d": "Ask a specific DNS server, to compare answers."
+    },
+    {
+     "c": "22,443,541 | ForEach-Object { Test-NetConnection <host> -Port $_ -WarningAction SilentlyContinue | Select-Object RemotePort,TcpTestSucceeded }",
+     "d": "Check several ports at once."
+    },
+    {
+     "c": "1..254 | ForEach-Object -Parallel { $ip = \"10.0.0.$_\"; if (Test-Connection $ip -Count 1 -TimeoutSeconds 1 -Quiet) { $ip } } -ThrottleLimit 50",
+     "d": "Ping sweep of a /24. Only on networks you are allowed to scan."
+    }
+   ]
+  },
+  {
+   "id": "change",
+   "title": "change: fix this PC (run as administrator)",
+   "cmds": [
+    {
+     "c": "Clear-DnsClientCache",
+     "d": "Flush the DNS cache."
+    },
+    {
+     "c": "Restart-NetAdapter -Name <adapter>",
+     "d": "Bounce an adapter. Drops your connection briefly."
+    },
+    {
+     "c": "New-NetIPAddress -InterfaceAlias <adapter> -IPAddress <ip> -PrefixLength 24 -DefaultGateway <gw>",
+     "d": "Set a static address for staging a device."
+    },
+    {
+     "c": "Set-NetIPInterface -InterfaceAlias <adapter> -Dhcp Enabled",
+     "d": "Go back to DHCP."
+    },
+    {
+     "c": "Set-DnsClientServerAddress -InterfaceAlias <adapter> -ServerAddresses <dns-ip>",
+     "d": "Set the DNS server."
+    },
+    {
+     "c": "New-NetRoute -DestinationPrefix <net/prefix> -InterfaceAlias <adapter> -NextHop <gw>",
+     "d": "Add a static route."
+    },
+    {
+     "c": "Get-NetFirewallProfile | Select-Object Name,Enabled",
+     "d": "Is Windows Firewall on for each profile?"
+    }
+   ]
+  },
+  {
+   "id": "files",
+   "title": "output: filter, save and watch",
+   "cmds": [
+    {
+     "c": "Get-Command *-Net*",
+     "d": "Find network cmdlets."
+    },
+    {
+     "c": "Get-Help <cmdlet> -Examples",
+     "d": "Examples for any cmdlet."
+    },
+    {
+     "c": "<command> | Where-Object <property> -eq <value>",
+     "d": "Keep only matching rows."
+    },
+    {
+     "c": "<command> | Format-Table -AutoSize",
+     "d": "Readable table."
+    },
+    {
+     "c": "<command> | Export-Csv .\\output.csv -NoTypeInformation",
+     "d": "Save results for a ticket or report."
+    },
+    {
+     "c": "Get-Content .\\logfile.txt -Wait -Tail 20",
+     "d": "Follow a log file live."
+    },
+    {
+     "c": "Select-String -Path .\\backup.conf -Pattern \"set allowaccess\"",
+     "d": "Search a saved FortiGate config."
+    },
+    {
+     "c": "Compare-Object (Get-Content .\\before.conf) (Get-Content .\\after.conf)",
+     "d": "What changed between two backups."
+    }
+   ]
+  },
+  {
+   "id": "fortigate",
+   "title": "FortiGate: SSH and REST API scripts",
+   "cmds": [
+    {
+     "c": "ssh admin@<fgt-ip>",
+     "d": "Log in to the FortiGate CLI from PowerShell."
+    },
+    {
+     "c": "ssh admin@<fgt-ip> \"get system status\"",
+     "d": "Run one command and get the text back. Check this works on your box."
+    },
+    {
+     "c": "config system global\n  set admin-scp enable\nend",
+     "d": "Step 0 for file backup, typed on the FortiGate. Check on your box."
+    },
+    {
+     "c": "scp -O admin@<fgt-ip>:sys_config \".\\fgt-$(Get-Date -Format yyyyMMdd-HHmm).conf\"",
+     "d": "Download a config backup. -O uses the older SCP mode. The file holds secrets: store it safely."
+    },
+    {
+     "c": "config system api-user\n  edit \"ps-readonly\"\n    set accprofile \"<read-only-profile>\"\n    set vdom \"root\"\n    config trusthost\n      edit 1\n        set ipv4-trusthost <your-pc-ip> 255.255.255.255\n      next\n    end\n  next\nend\nexecute api-user generate-key ps-readonly",
+     "d": "Step 1 for the API, typed on the FortiGate (super_admin). Make a read-only admin profile first. The key is shown once."
+    },
+    {
+     "c": "$fgt = \"<fgt-ip>\"\n$token = Read-Host \"API token\" -MaskInput\n$h = @{ Authorization = \"Bearer $token\" }",
+     "d": "Step 2: keep the token out of your script file and out of the URL."
+    },
+    {
+     "c": "$r = Invoke-RestMethod -Uri \"https://$fgt/api/v2/monitor/system/status\" -Headers $h -SkipCertificateCheck\n$r.results\n$r | Select-Object version,serial,build",
+     "d": "Step 3: model, hostname, firmware and serial. -SkipCertificateCheck is for lab self-signed certificates only."
+    },
+    {
+     "c": "$r = Invoke-RestMethod -Uri \"https://$fgt/api/v2/cmdb/system/interface\" -Headers $h -SkipCertificateCheck\n$r.results | Select-Object name,ip,status,allowaccess | Format-Table",
+     "d": "List interfaces and admin access. Check the path on your box."
+    },
+    {
+     "c": "$r = Invoke-RestMethod -Uri \"https://$fgt/api/v2/cmdb/firewall/policy\" -Headers $h -SkipCertificateCheck\n$r.results | Where-Object logtraffic -eq \"disable\" | Select-Object policyid,name",
+     "d": "Audit: policies that do not log. Check the path on your box."
+    },
+    {
+     "c": "Invoke-RestMethod -Method Post -Uri \"https://$fgt/api/v2/monitor/system/config/backup?scope=global\" -Headers $h -SkipCertificateCheck -OutFile .\\fgt-backup.conf",
+     "d": "Backup by API on FortiOS 7.6 (POST, not GET). Needs more rights than read-only."
+    },
+    {
+     "c": "foreach ($fgt in Get-Content .\\firewalls.txt) {\n  try {\n    $r = Invoke-RestMethod \"https://$fgt/api/v2/monitor/system/status\" -Headers $h -SkipCertificateCheck -TimeoutSec 10\n    [pscustomobject]@{ FortiGate = $fgt; Version = $r.version; Serial = $r.serial; Result = \"OK\" }\n  } catch {\n    [pscustomobject]@{ FortiGate = $fgt; Version = \"\"; Serial = \"\"; Result = $_.Exception.Message }\n  }\n}",
+     "d": "Check many firewalls from a list (one address per line, same token on each)."
+    }
+   ]
+  }
+ ]
+}

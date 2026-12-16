@@ -83,7 +83,7 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--code);color:
 <!-- HOME -->
 <section id="home">
   <div class="top"><h1>Fortinet Quiz</h1><button class="btn link" id="toStats">My results</button></div>
-  <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true" data-tab="quiz">Quiz</button><button class="tab" role="tab" aria-selected="false" data-tab="cmds">Commands</button><button class="tab" role="tab" aria-selected="false" data-tab="notes">Notes</button></div>
+  <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true" data-tab="quiz">Quiz</button><button class="tab" role="tab" aria-selected="false" data-tab="cmds">Commands</button><button class="tab" role="tab" aria-selected="false" data-tab="notes">Notes</button><button class="tab" role="tab" aria-selected="false" data-tab="ps">PowerShell</button></div>
   <p class="muted small" id="streak"></p>
 
   <div class="card" id="today"></div>
@@ -137,7 +137,7 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--code);color:
 <!-- COMMANDS -->
 <section id="cmds" hidden>
   <div class="top"><h1>Fortinet Quiz</h1><button class="btn link" id="toStats2">My results</button></div>
-  <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="false" data-tab="quiz">Quiz</button><button class="tab" role="tab" aria-selected="true" data-tab="cmds">Commands</button><button class="tab" role="tab" aria-selected="false" data-tab="notes">Notes</button></div>
+  <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="false" data-tab="quiz">Quiz</button><button class="tab" role="tab" aria-selected="true" data-tab="cmds">Commands</button><button class="tab" role="tab" aria-selected="false" data-tab="notes">Notes</button><button class="tab" role="tab" aria-selected="false" data-tab="ps">PowerShell</button></div>
   <div class="row" id="cSubj"></div>
   <input class="search" id="cSearch" type="search" placeholder="Search commands or what they do" aria-label="Search commands" autocomplete="off">
   <div class="row" id="cGroups"></div>
@@ -149,7 +149,7 @@ pre.code{white-space:pre-wrap;word-break:break-all;background:var(--code);color:
 <!-- NOTES -->
 <section id="notes" hidden>
   <div class="top"><h1>Fortinet Quiz</h1><button class="btn link" id="toStats3">My results</button></div>
-  <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="false" data-tab="quiz">Quiz</button><button class="tab" role="tab" aria-selected="false" data-tab="cmds">Commands</button><button class="tab" role="tab" aria-selected="true" data-tab="notes">Notes</button></div>
+  <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="false" data-tab="quiz">Quiz</button><button class="tab" role="tab" aria-selected="false" data-tab="cmds">Commands</button><button class="tab" role="tab" aria-selected="true" data-tab="notes">Notes</button><button class="tab" role="tab" aria-selected="false" data-tab="ps">PowerShell</button></div>
   <div class="card">
     <h2 style="margin-top:0">FortiManager 7.6 study notes</h2>
     <p class="small muted">All chapters in one PDF: 100 pages, 1.6 MB.</p>
@@ -383,17 +383,26 @@ function renderStats(){
 }
 
 /* ---------- commands tab ---------- */
-const CMD_FILES = {fortigate: "commands/fortigate.json", fortimanager: "commands/fortimanager.json"};
-const CMD_NAMES = {fortigate: "FortiGate", fortimanager: "FortiManager"};
+const CMD_FILES = {fortigate: "commands/fortigate.json", fortimanager: "commands/fortimanager.json", powershell: "commands/powershell.json"};
+const CMD_NAMES = {fortigate: "FortiGate", fortimanager: "FortiManager", powershell: "PowerShell"};
 const cmdData = {}, cmdSel = {subj: state.cmdSubj || "fortigate", grp: "all", top: "all", q: ""};
-document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => b.dataset.tab === "cmds" ? renderCmds() : b.dataset.tab === "notes" ? show("notes") : renderHome());
+document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => {
+  const t = b.dataset.tab;
+  if (t === "notes") return show("notes");
+  if (t !== "cmds" && t !== "ps") return renderHome();
+  const subj = t === "ps" ? "powershell" : state.cmdSubj || "fortigate";
+  if (subj !== cmdSel.subj) Object.assign(cmdSel, {subj, grp: "all", top: "all"});
+  renderCmds();
+});
 $("#toStats3").onclick = renderStats;
 $("#toStats2").onclick = renderStats;
 $("#cSearch").oninput = (e) => { cmdSel.q = e.target.value.trim().toLowerCase(); drawCmds(); };
 
 async function renderCmds(){
   show("cmds");
-  $("#cSubj").innerHTML = Object.keys(CMD_FILES).map(k => `<button class="chip" aria-pressed="${cmdSel.subj === k}" data-subj="${k}">${CMD_NAMES[k]}</button>`).join("");
+  const ps = cmdSel.subj === "powershell";
+  document.querySelectorAll("#cmds [data-tab]").forEach(t => t.setAttribute("aria-selected", t.dataset.tab === (ps ? "ps" : "cmds")));
+  $("#cSubj").innerHTML = (ps ? [] : Object.keys(CMD_FILES).filter(k => k !== "powershell")).map(k => `<button class="chip" aria-pressed="${cmdSel.subj === k}" data-subj="${k}">${CMD_NAMES[k]}</button>`).join("");
   document.querySelectorAll("[data-subj]").forEach(b => b.onclick = () => { cmdSel.subj = b.dataset.subj; cmdSel.grp = "all"; cmdSel.top = "all"; state.cmdSubj = cmdSel.subj; save(); renderCmds(); });
   if (!cmdData[cmdSel.subj]) {
     $("#cList").innerHTML = "<p class='muted'>Loading…</p>";
