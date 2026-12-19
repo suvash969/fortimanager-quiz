@@ -345,7 +345,7 @@
 "g02-11",
 2,
 "nat",
-"What is the default type of a VIP, and what does it do?",
+"What is the default type of a virtual IP (VIP), and what does it do?",
 [
 "Static NAT, a one-to-one mapping that performs DNAT on traffic to the external IP",
 "Load balance, which spreads sessions",
@@ -355,14 +355,14 @@
 [
 0
 ],
-"The VIP is used in the destination field of a firewall policy. FortiGate performs DNAT on ingress traffic to the VIP external address.",
+"A VIP (virtual IP) is an external address that FortiGate maps to an internal server's private address. The VIP is used in the destination field of a firewall policy. FortiGate performs DNAT on ingress traffic to the VIP external address.",
 "FG p.60"
 ],
 [
 "g02-12",
 3,
 "nat",
-"You publish an internal server with a VIP. Which TWO items are needed for outside users to reach it?",
+"You publish an internal server with a virtual IP (VIP), an external address that FortiGate maps to the server's private address. Which TWO items are needed for outside users to reach it?",
 [
 "The VIP as the destination in a firewall policy from the WAN interface",
 "The VIP external IP reachable on the WAN side",

@@ -115,7 +115,7 @@
 [
 0
 ],
-"A certificate cannot be recalled, so the CRL lists those that must no longer be trusted.",
+"A CRL (certificate revocation list) is a list, published by a certificate authority (CA), of certificates it has cancelled before they expire. A certificate cannot be recalled, so the CRL lists those that must no longer be trusted.",
 "FG p.183"
 ],
 [
@@ -139,7 +139,7 @@
 "g06-09",
 3,
 "cert",
-"FortiGate displays CRLs only if:",
+"FortiGate displays certificate revocation lists (CRLs), which are lists of certificates a certificate authority (CA) has cancelled, only if:",
 [
 "The corresponding CA certificate is imported into the certificate store",
 "The CRL is under 1 MB",
@@ -211,13 +211,13 @@
 [
 "Create an AntiVirus profile with inspected protocols and the action, then apply it to the firewall policy",
 "Enable HA, then reboot",
-"Create a VIP, then a route",
-"Import a CA, then a CRL"
+"Create a virtual IP (VIP), then a route",
+"Import a certificate authority (CA) certificate, then a certificate revocation list (CRL)"
 ],
 [
 0
 ],
-"The profile defines the inspected protocols and what happens to an infected file.",
+"The profile defines the inspected protocols and what happens to an infected file. The VIP and CRL options are wrong: A VIP (virtual IP) is an external address that FortiGate maps to an internal server's private address. A CRL lists cancelled certificates. Neither is part of antivirus setup.",
 "FG p.196"
 ],
 [

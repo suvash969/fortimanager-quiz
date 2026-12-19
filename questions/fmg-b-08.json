@@ -250,12 +250,12 @@
    "Sets a unique IP in the same subnet used for update and rating requests over TCP 443",
    "Opens SSH",
    "Sets the HA VIP",
-   "Sets the NAT address"
+   "Sets the HA virtual IP (VIP)"
   ],
   [
    0
   ],
-  "The default 0.0.0.0/0.0.0.0 means the interface IP.",
+  "The default 0.0.0.0/0.0.0.0 means the interface IP. (A VIP, virtual IP, is a shared address that moves between HA units.)",
   "p.288"
  ],
  [

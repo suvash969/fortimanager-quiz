@@ -161,7 +161,7 @@
   "design",
   "Remote FortiGates must reach a FortiManager behind your perimeter firewall. What do you configure on the firewall?",
   [
-   "A virtual IP for FortiManager with only the needed ports allowed",
+   "A virtual IP (VIP) for FortiManager with only the needed ports allowed",
    "Disable the firewall",
    "A static route only",
    "NAT on the FortiManager itself"
@@ -169,7 +169,7 @@
   [
    0
   ],
-  "Create a VIP and allow only relevant ports.",
+  "Create a virtual IP (VIP), an external address on the firewall that forwards to FortiManager, and allow only the relevant ports.",
   "p.16"
  ],
  [

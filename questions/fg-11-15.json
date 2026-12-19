@@ -331,13 +331,13 @@
 [
 "Check the peer, the routes and any firewall in between allow UDP 500 and 4500, then run IKE debug on both ends",
 "Change the DPD mode",
-"Add a VIP",
+"Add a virtual IP (VIP)",
 "Reboot the HA cluster"
 ],
 [
 0
 ],
-"Check reachability first, then use the IKE debug (diagnose debug application ike -1 with a filter) to see where the negotiation stops.",
+"Check reachability first, then use the IKE debug (diagnose debug application ike -1 with a filter) to see where the negotiation stops. A VIP (virtual IP) maps an external address to an internal server, so it does not help an IKE negotiation.",
 "FG p.296"
 ],
 [
@@ -619,14 +619,14 @@
 "A performance SLA with Passive mode needs which setting on the firewall policy?",
 [
 "passive-wan-health-measurement enabled on the policies whose traffic is measured",
-"A VIP",
+"A virtual IP (VIP)",
 "A DoS policy",
 "Trusted hosts"
 ],
 [
 0
 ],
-"FortiGate uses session information from traffic on those selected policies.",
+"FortiGate uses session information from traffic on those selected policies. A VIP (virtual IP) maps an external address to an internal server and is not a health-check setting.",
 "FG p.355"
 ],
 [
