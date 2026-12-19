@@ -1,0 +1,440 @@
+{
+ "subject": "fortiap",
+ "note": "Run these on the FortiAP itself unless the card says On the FortiGate. Open the AP CLI from the FortiGate: WiFi and Switch Controller > Managed FortiAPs, right-click the AP, Connect to CLI. Replace <...> with your own values.",
+ "topics": [
+  "Access",
+  "Settings",
+  "Wireless state",
+  "Clients & scans",
+  "Mesh",
+  "Network & VLAN",
+  "Security",
+  "Debug",
+  "Controller (FortiGate)"
+ ],
+ "groups": [
+  {
+   "id": "access",
+   "title": "access: how to get on the AP",
+   "cmds": [
+    {
+     "c": "Connect from the FortiGate GUI",
+     "d": "Opens a CLI console to one AP through its controller.",
+     "w": "The normal way in for a managed AP.",
+     "u": "WiFi and Switch Controller > Managed FortiAPs, right-click the AP, Connect to CLI. Type exit to leave.",
+     "t": "Access"
+    },
+    {
+     "c": "ssh admin@192.168.1.2",
+     "d": "Direct SSH to a standalone AP on its default address.",
+     "w": "Staging a new or reset AP with no controller.",
+     "u": "Set your PC to 192.168.1.3, plug into the AP, no DHCP server on the cable. Username admin, no password by default.",
+     "t": "Access"
+    },
+    {
+     "c": "passwd",
+     "d": "Sets the administrator password on the AP.",
+     "w": "Straight after first login, before the AP goes into production.",
+     "u": "Type passwd and follow the prompts. Then save with cfg -c.",
+     "t": "Security"
+    }
+   ]
+  },
+  {
+   "id": "config",
+   "title": "config: cfg settings",
+   "cmds": [
+    {
+     "c": "cfg -s",
+     "d": "Lists the popular variables plus any that are not at their default.",
+     "w": "You want to see how this AP is configured right now.",
+     "u": "Run it first. It shows only what matters, not the whole list.",
+     "t": "Settings"
+    },
+    {
+     "c": "cfg -a <var>=<value>",
+     "d": "Adds or changes a variable.",
+     "w": "You need to set the AP's controller address, name or IP by hand.",
+     "u": "Write it as name=value with no spaces. See cfg -h for the variable names, then cfg -c to save and reboot.",
+     "t": "Settings"
+    },
+    {
+     "c": "cfg -c",
+     "d": "Saves the changes to flash.",
+     "w": "After any cfg -a or cfg -r, otherwise the change is lost on reboot.",
+     "u": "Run it, then power-cycle or reboot the AP.",
+     "t": "Settings"
+    },
+    {
+     "c": "cfg -r <var>",
+     "d": "Removes a variable from the AP's saved settings.",
+     "w": "You set something by mistake and want the default back.",
+     "u": "cfg -r <var>, then cfg -c.",
+     "t": "Settings"
+    },
+    {
+     "c": "cfg -e",
+     "d": "Exports the variables.",
+     "w": "You want a copy of the AP's settings to keep or compare.",
+     "u": "Copy the output into a file before making changes.",
+     "t": "Settings"
+    },
+    {
+     "c": "cfg -h",
+     "d": "Shows help for the cfg commands.",
+     "w": "You forgot a variable name.",
+     "u": "Run it on its own.",
+     "t": "Settings"
+    },
+    {
+     "c": "cfg -x",
+     "d": "Resets the settings to factory defaults.",
+     "w": "An AP will not join the controller and you want a clean start.",
+     "u": "It wipes the AP's settings. Record cfg -s first.",
+     "t": "Settings"
+    }
+   ]
+  },
+  {
+   "id": "diagnose",
+   "title": "diagnose: cw_diag and fap-tech",
+   "cmds": [
+    {
+     "c": "fap-tech",
+     "d": "Prints a consolidated bundle of logs for support.",
+     "w": "You open a Fortinet support case about an AP.",
+     "u": "Run it and save the output of the session.",
+     "t": "Debug"
+    },
+    {
+     "c": "cw_diag help",
+     "d": "Lists the cw_diag diagnostics.",
+     "w": "You do not remember the option you need.",
+     "u": "Run it on its own.",
+     "t": "Debug"
+    },
+    {
+     "c": "cw_diag uptime",
+     "d": "Shows how long the AP's wireless daemon has been running.",
+     "w": "You want to know if the wireless daemon restarted recently (an AP reboot would also reset it).",
+     "u": "Run it on its own. A short value means a recent daemon restart.",
+     "t": "Wireless state"
+    },
+    {
+     "c": "cw_diag -c acs-chan-stats",
+     "d": "Shows the real-time CAPWAP connection status to the AP controller (AC), as the docs describe it.",
+     "w": "An AP is not showing in the controller.",
+     "u": "Run it and read the connection state to your FortiGate. Confirm the fields on your own AP.",
+     "t": "Wireless state"
+    },
+    {
+     "c": "cw_diag debug ping_ac",
+     "d": "Enables the AP's ping check to the controller (AC) IP and sets the check interval. Off by default.",
+     "w": "You test whether the AP can keep reaching its controller.",
+     "u": "Run cw_diag help for the exact arguments, then watch the console log (cw_diag --clog on).",
+     "t": "Debug"
+    },
+    {
+     "c": "cw_diag -c radio-cfg",
+     "d": "Shows the radio configuration parameters held by the AP's control plane.",
+     "w": "Channel or power looks wrong and you want to check the config the AP received.",
+     "u": "Run it, then compare with the controller's profile.",
+     "t": "Wireless state"
+    },
+    {
+     "c": "cw_diag -c vap-cfg",
+     "d": "Shows the VAPs (SSIDs) currently configured in the AP's control plane.",
+     "w": "An SSID is missing on the AP.",
+     "u": "Compare the list with the controller's SSID settings.",
+     "t": "Wireless state"
+    },
+    {
+     "c": "cw_diag -c wtp-cfg",
+     "d": "Shows the current WTP (AP) configuration parameters in the control plane.",
+     "w": "You want to check the AP-level config the AP is running with.",
+     "u": "Run it on its own.",
+     "t": "Wireless state"
+    },
+    {
+     "c": "cw_diag -c darrp",
+     "d": "Shows the radio channel currently set by DARRP (automatic radio resource provisioning).",
+     "w": "You want to see which channel DARRP has put the radio on.",
+     "u": "Run it on its own.",
+     "t": "Wireless state"
+    },
+    {
+     "c": "cw_diag -c atf",
+     "d": "Shows Air Time Fairness information.",
+     "w": "You use ATF and want to see its effect.",
+     "u": "Run it on its own.",
+     "t": "Wireless state"
+    },
+    {
+     "c": "cw_diag -c temperature",
+     "d": "Shows the AP's CPU temperature.",
+     "w": "An AP reboots or is in a hot space.",
+     "u": "Run it on its own.",
+     "t": "Wireless state"
+    },
+    {
+     "c": "cw_diag -c sta-scan",
+     "d": "Shows client stations the AP has scanned.",
+     "w": "You want to see nearby clients.",
+     "u": "Run it on its own.",
+     "t": "Clients & scans"
+    },
+    {
+     "c": "cw_diag -c sta-cap",
+     "d": "Shows the capabilities of scanned stations.",
+     "w": "A client has speed problems and you check what it supports.",
+     "u": "Run it on its own.",
+     "t": "Clients & scans"
+    },
+    {
+     "c": "cw_diag -c sta-deauth",
+     "d": "De-authenticates a station.",
+     "w": "You must kick one client off to test its reconnect.",
+     "u": "Needs the target station details. Check the exact arguments with cw_diag help before using it.",
+     "t": "Clients & scans"
+    },
+    {
+     "c": "cw_diag -c ap-scan",
+     "d": "Shows other APs the AP can see.",
+     "w": "You look for interference or rogue APs.",
+     "u": "Run it on its own.",
+     "t": "Clients & scans"
+    },
+    {
+     "c": "cw_diag -c ap-suppress",
+     "d": "Shows suppressed APs.",
+     "w": "You use AP suppression and want to see the list.",
+     "u": "Run it on its own.",
+     "t": "Clients & scans"
+    },
+    {
+     "c": "cw_diag -c arp-req",
+     "d": "Shows scanned ARP requests.",
+     "w": "You want to see ARP traffic the AP has seen.",
+     "u": "Run it on its own.",
+     "t": "Clients & scans"
+    },
+    {
+     "c": "cw_diag -c scan-clr-all",
+     "d": "Flushes the scanned APs, stations and ARPs.",
+     "w": "You want a fresh scan result.",
+     "u": "Run it, wait a minute, then look at the scan lists again.",
+     "t": "Clients & scans"
+    },
+    {
+     "c": "cw_diag -c wids",
+     "d": "Shows wireless intrusion detection results.",
+     "w": "You suspect an attack or a rogue device.",
+     "u": "Run it on its own.",
+     "t": "Security"
+    },
+    {
+     "c": "cw_diag -c ble-scan",
+     "d": "Shows BLE devices reported to FortiPresence.",
+     "w": "You use BLE/FortiPresence.",
+     "u": "Run it on its own.",
+     "t": "Clients & scans"
+    },
+    {
+     "c": "cw_diag -c fortipresence",
+     "d": "Shows FortiPresence statistics.",
+     "w": "You use FortiPresence and check what is reported.",
+     "u": "Run it on its own.",
+     "t": "Clients & scans"
+    },
+    {
+     "c": "cw_diag -c k-lan-host",
+     "d": "Shows wired clients on LAN2.",
+     "w": "A wired client behind the AP is not working.",
+     "u": "Run it on its own.",
+     "t": "Clients & scans"
+    },
+    {
+     "c": "cw_diag -c k-qos wlan00",
+     "d": "Shows whether DSCP marking values reached the AP.",
+     "w": "You check a QoS or DSCP setting.",
+     "u": "Run it on its own.",
+     "t": "Network & VLAN"
+    },
+    {
+     "c": "cw_diag -c bonjour",
+     "d": "Shows the Bonjour gateway configuration.",
+     "w": "Bonjour services are not discovered across VLANs.",
+     "u": "Run it on its own.",
+     "t": "Network & VLAN"
+    },
+    {
+     "c": "cw_diag -c snmp",
+     "d": "Shows SNMP support configuration.",
+     "w": "You check SNMP on the AP.",
+     "u": "Run it on its own.",
+     "t": "Network & VLAN"
+    },
+    {
+     "c": "cw_diag -c vlan-probe-cmd <action> <interface ID> <start VLAN> <end VLAN> <retry> <timeout>",
+     "d": "Starts (action 0) or stops (1) a VLAN probe.",
+     "w": "You need to know which VLANs reach an AP port.",
+     "u": "Give the interface ID, VLAN range, retry count and timeout, then read cw_diag -c vlan-probe-rpt. Check the interface ID format and timeout unit with cw_diag help.",
+     "t": "Network & VLAN"
+    },
+    {
+     "c": "cw_diag -c vlan-probe-rpt",
+     "d": "Shows the VLAN probe report.",
+     "w": "After starting a VLAN probe.",
+     "u": "Run it a short while after the probe starts.",
+     "t": "Network & VLAN"
+    },
+    {
+     "c": "cw_diag -c mesh",
+     "d": "Shows mesh status.",
+     "w": "A mesh AP is not connecting.",
+     "u": "Run it on the mesh leaf and the root.",
+     "t": "Mesh"
+    },
+    {
+     "c": "cw_diag -c mesh-ap",
+     "d": "Shows mesh AP candidates.",
+     "w": "You want to see which APs a mesh leaf can join.",
+     "u": "Run it on the leaf.",
+     "t": "Mesh"
+    },
+    {
+     "c": "cw_diag -c mesh-veth-acinfo",
+     "d": "Shows mesh veth AC information and the mesh ether type.",
+     "w": "Deep mesh troubleshooting.",
+     "u": "Run it on its own.",
+     "t": "Mesh"
+    },
+    {
+     "c": "cw_diag -c mesh-veth-host",
+     "d": "Shows the mesh veth host.",
+     "w": "Deep mesh troubleshooting.",
+     "u": "Run it on its own.",
+     "t": "Mesh"
+    },
+    {
+     "c": "cw_diag -c mesh-veth-vap",
+     "d": "Shows the mesh veth VAP.",
+     "w": "Deep mesh troubleshooting.",
+     "u": "Run it on its own.",
+     "t": "Mesh"
+    },
+    {
+     "c": "cw_diag -c wan1x show-ca-cert",
+     "d": "Shows or manages the AP's WAN 802.1X supplicant certificates and keys.",
+     "w": "The AP uses 802.1X on its wired port and fails to authenticate.",
+     "u": "Options: show-ca-cert, show-client-cert, del-all, del-ca-cert, del-client-cert, del-private-key, get-ca-cert, get-client-cert, get-private-key. The get-* options take a TFTP server IP and a file name.",
+     "t": "Security"
+    },
+    {
+     "c": "cw_diag admin-timeout <minutes>",
+     "d": "Sets the idle timeout of the shell.",
+     "w": "You want to be logged out sooner or later.",
+     "u": "cw_diag admin-timeout 30.",
+     "t": "Security"
+    },
+    {
+     "c": "cw_diag baudrate <rate>",
+     "d": "Sets the console baud rate.",
+     "w": "Console output is garbled.",
+     "u": "Choose 9600, 19200, 38400, 57600 or 115200 to match your terminal.",
+     "t": "Access"
+    },
+    {
+     "c": "cw_diag --clog <on|off>",
+     "d": "Turns console log messages on or off.",
+     "w": "Log lines are cluttering your console session.",
+     "u": "cw_diag --clog off, or on to see events live.",
+     "t": "Debug"
+    },
+    {
+     "c": "cw_diag sniff <0|1|2>",
+     "d": "Enables or disables the AP's sniff packets function.",
+     "w": "You capture wireless packets for analysis.",
+     "u": "Values 0, 1 and 2 select the sniff mode: check what each means with cw_diag help. Set the sniff server first with cw_diag sniff-cfg <ip> <port>.",
+     "t": "Debug"
+    },
+    {
+     "c": "cw_diag sniff-cfg <ip> <port>",
+     "d": "Sets the sniff server IP address and port.",
+     "w": "Before cw_diag sniff.",
+     "u": "Point it at the PC that will receive the captured packets, then enable sniffing.",
+     "t": "Debug"
+    },
+    {
+     "c": "cw_diag plain-ctl <0|1>",
+     "d": "Shows or changes the plain control setting.",
+     "w": "Support asks for plain CAPWAP control for troubleshooting.",
+     "u": "Leave it alone unless support asks.",
+     "t": "Debug"
+    },
+    {
+     "c": "cw_diag stats wl_intf",
+     "d": "Shows the wl_intf (wireless interface) status.",
+     "w": "You want to check the state of the wireless interface.",
+     "u": "Run it on its own.",
+     "t": "Debug"
+    },
+    {
+     "c": "cw_diag wlanfw-dump <tftp-ip>",
+     "d": "Uploads Target Assert logs to a TFTP server.",
+     "w": "Support asks for a firmware dump after a radio crash.",
+     "u": "Run a TFTP server on your PC first.",
+     "t": "Debug"
+    }
+   ]
+  },
+  {
+   "id": "fortigate",
+   "title": "On the FortiGate: wireless controller",
+   "cmds": [
+    {
+     "c": "diagnose wireless-controller wlac help",
+     "d": "Lists the controller's debug options.",
+     "w": "You are on the FortiGate and need the wlac options.",
+     "u": "Run it on its own.",
+     "t": "Controller (FortiGate)"
+    },
+    {
+     "c": "diagnose wireless-controller wlac -c vap",
+     "d": "Lists the virtual APs and the APs broadcasting each SSID.",
+     "w": "You want to see which AP broadcasts which SSID.",
+     "u": "Run it on the FortiGate.",
+     "t": "Controller (FortiGate)"
+    },
+    {
+     "c": "diagnose wireless-controller wlac -c darrp",
+     "d": "Shows radio resource provisioning stats: AP serial, number of candidate channels and operating channel.",
+     "w": "You want to see which channel each AP is using.",
+     "u": "Run it on the FortiGate.",
+     "t": "Controller (FortiGate)"
+    },
+    {
+     "c": "diagnose wireless-controller wlac -d wtp [serial|name] [reset]",
+     "d": "Shows detailed AP data.",
+     "w": "You need extended information about one AP.",
+     "u": "Add the AP serial or name for one AP, and reset to clear its info. Extended data needs ext-info-enable in the wtp-profile.",
+     "t": "Controller (FortiGate)"
+    },
+    {
+     "c": "diagnose wireless-controller wlac -d sta [mac]",
+     "d": "Shows detailed client (station) data.",
+     "w": "You track a particular client.",
+     "u": "Add a client MAC to look at one station, and reset at the end to clear its info. Extended data needs ext-info-enable in the wtp-profile.",
+     "t": "Controller (FortiGate)"
+    },
+    {
+     "c": "config wireless-controller wtp-profile\n  edit <profile>\n    set lldp enable\nend",
+     "d": "Turns LLDP on for the APs in a profile.",
+     "w": "You want switches to see what the AP is.",
+     "u": "Check on the switch with get switch lldp neighbors-summary.",
+     "t": "Controller (FortiGate)"
+    }
+   ]
+  }
+ ]
+}

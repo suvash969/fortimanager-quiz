@@ -1,0 +1,811 @@
+{
+ "subject": "fortianalyzer",
+ "note": "FortiAnalyzer 7.6 CLI. Connect with SSH or the GUI CLI console. Replace <...> with your own values. FortiAnalyzer stores and analyses logs sent by FortiGates, so most checks are about devices, log flow, disk and reports.",
+ "topics": [
+  "System",
+  "Devices & log flow",
+  "Storage & disk",
+  "Reports & SQL",
+  "HA",
+  "Backup & restore",
+  "Network",
+  "Updates & licence",
+  "Security",
+  "Debug"
+ ],
+ "groups": [
+  {
+   "id": "execute",
+   "title": "execute: actions and maintenance",
+   "cmds": [
+    {
+     "c": "execute ping <ip|hostname>",
+     "d": "Sends ICMP echo from the FortiAnalyzer.",
+     "w": "You need to know whether the FortiAnalyzer can reach a FortiGate, DNS or a server.",
+     "u": "execute ping 192.168.1.23. IPv6 uses execute ping6.",
+     "t": "Network"
+    },
+    {
+     "c": "execute traceroute <host>",
+     "d": "Shows each hop to a destination.",
+     "w": "Ping fails and you want to see where it stops.",
+     "u": "execute traceroute 10.0.0.1. IPv6 uses execute traceroute6.",
+     "t": "Network"
+    },
+    {
+     "c": "execute ssh <destination> <username>",
+     "d": "Opens an SSH session from the FortiAnalyzer to another device.",
+     "w": "You want to log in to a FortiGate from the FortiAnalyzer.",
+     "u": "execute ssh 10.0.0.1 admin",
+     "t": "Network"
+    },
+    {
+     "c": "execute ssh-known-hosts remove-host <host/ip>",
+     "d": "Removes one host from the stored SSH known hosts.",
+     "w": "A device was rebuilt and its key changed.",
+     "u": "execute ssh-known-hosts remove-host 10.0.0.1. remove-all clears the list.",
+     "t": "Security"
+    },
+    {
+     "c": "execute date [<mm/dd/yyyy>]",
+     "d": "Shows or sets the date.",
+     "w": "The clock is wrong and logs have the wrong time.",
+     "u": "execute date 9/29/2020. Better to use NTP (config system ntp).",
+     "t": "System"
+    },
+    {
+     "c": "execute time [<hh:mm:ss>]",
+     "d": "Shows or sets the time.",
+     "w": "The clock is wrong.",
+     "u": "execute time 15:31:03",
+     "t": "System"
+    },
+    {
+     "c": "execute top",
+     "d": "Shows running processes, like top.",
+     "w": "The FortiAnalyzer is slow and you want to find the busy process.",
+     "u": "execute top. Press q to quit.",
+     "t": "System"
+    },
+    {
+     "c": "execute iotop",
+     "d": "Shows disk activity per process.",
+     "w": "The disk is busy and you want to know who is using it.",
+     "u": "Run it on its own. Check the options with execute iotop ? on your unit.",
+     "t": "Storage & disk"
+    },
+    {
+     "c": "execute tac report",
+     "d": "Collects a report for support (TAC).",
+     "w": "You open a Fortinet support case.",
+     "u": "execute tac report [logarchive]. execute tac upload <service> <ip> <dir> <user> <password> sends it. execute tac cleanup removes dangling reports older than one hour.",
+     "t": "Debug"
+    },
+    {
+     "c": "execute reboot",
+     "d": "Restarts the FortiAnalyzer.",
+     "w": "After an upgrade or when it needs a restart.",
+     "u": "Type y to confirm. All sessions disconnect. Whether a FortiGate keeps logs it cannot deliver meanwhile depends on its own buffering settings.",
+     "t": "System"
+    },
+    {
+     "c": "execute shutdown",
+     "d": "Shuts the unit down cleanly.",
+     "w": "You are powering it off or moving it.",
+     "u": "Wait until it finishes before removing power.",
+     "t": "System"
+    },
+    {
+     "c": "execute bootimage primary|secondary",
+     "d": "Chooses which firmware image boots next.",
+     "w": "You upgraded and want to boot the older image.",
+     "u": "Hardware models only. Run it with no argument to see which image booted last. execute bootimage secondary, then execute reboot.",
+     "t": "System"
+    },
+    {
+     "c": "execute console baudrate [9600|19200|38400|57600|115200]",
+     "d": "Shows or sets the console baud rate.",
+     "w": "Console output is garbled.",
+     "u": "execute console baudrate 115200",
+     "t": "System"
+    },
+    {
+     "c": "execute backup all-settings ftp|scp|sftp <ip:port> <file> <user> <password|ssh-cert> [<crptpasswd>]",
+     "d": "Backs up the whole FortiAnalyzer configuration.",
+     "w": "Before an upgrade or a big change.",
+     "u": "execute backup all-settings ftp 192.168.1.23 fmd.cfg admin <password>. Add an encryption password at the end to protect the file, and keep the file safe.",
+     "t": "Backup & restore"
+    },
+    {
+     "c": "execute restore all-settings ftp|sftp <ip:port> <file> <user> <password> <crptpasswd> [keepbasic]",
+     "d": "Restores the configuration from a backup.",
+     "w": "You are rebuilding a unit or rolling back.",
+     "u": "scp takes an ssh-cert instead of the password. Use '' as the encryption password if the backup had none. It replaces ALL settings including admin accounts, disconnects all sessions and reboots. keepbasic keeps the unit's IP and routing.",
+     "t": "Backup & restore"
+    },
+    {
+     "c": "execute backup logs <device|all> ftp|scp|sftp <ip> <user> <password> <dir> [vdlist]",
+     "d": "Backs up logs for devices to a server.",
+     "w": "You want to archive logs off the box.",
+     "u": "execute backup logs all sftp 10.0.0.5 backup <password> /logs. logs-only is the same without content archives.",
+     "t": "Backup & restore"
+    },
+    {
+     "c": "execute restore logs <device> ftp|scp|sftp <ip> <user> <password> <dir> [vdlist]",
+     "d": "Restores backed-up logs to the unit.",
+     "w": "You need old logs back for an investigation.",
+     "u": "Use the same device name you backed up. restore logs-only skips content archives.",
+     "t": "Backup & restore"
+    },
+    {
+     "c": "execute backup reports <schedule|all> ftp|scp|sftp <ip> <user> <password> <directory> [vdlist]",
+     "d": "Backs up generated reports.",
+     "w": "You want a copy of reports off the unit.",
+     "u": "execute backup reports all sftp 10.0.0.5 backup <password> /reports",
+     "t": "Backup & restore"
+    },
+    {
+     "c": "execute restore image tftp <file> <ip>",
+     "d": "Loads new firmware.",
+     "w": "You are upgrading the FortiAnalyzer.",
+     "u": "Also: execute restore image ftp|scp|sftp <filepath> <ip:port> <user> <password>. The unit reboots and loads the new firmware. Back up first.",
+     "t": "Backup & restore"
+    },
+    {
+     "c": "execute format disk <RAID level> [<group>] [deep-erase] [<erase-times>]",
+     "d": "Formats the disks. Erases device settings, images, databases and logs.",
+     "w": "Rebuilding a hardware unit.",
+     "u": "Prompts for confirmation. Use * to list RAID levels (hardware RAID models only; <group> is for RAID 50/60). IP address and routing are kept. On a VM it starts LVM.",
+     "t": "Storage & disk"
+    },
+    {
+     "c": "execute lvm info",
+     "d": "Shows logical volume (disk) information on a VM.",
+     "w": "A VM is running out of space and you want to add disk.",
+     "u": "VM models only. info shows LVM information, hwinfo shows LVM hardware information, extend extends the volume after you add a disk. Back up logs first.",
+     "t": "Storage & disk"
+    },
+    {
+     "c": "execute raid add-disk <index>",
+     "d": "Adds a disk to the RAID array.",
+     "w": "You replaced a failed disk in a hardware unit.",
+     "u": "Hardware RAID models only. execute raid add-disk 2. execute raid delete-disk <index> removes one.",
+     "t": "Storage & disk"
+    },
+    {
+     "c": "execute log device disk-quota <device-id> <value>",
+     "d": "Sets the disk quota for one device's logs.",
+     "w": "One noisy device is using too much space.",
+     "u": "Value in MB. Use All for every device. Example: execute log device disk-quota FGT60F123 5000.",
+     "t": "Storage & disk"
+    },
+    {
+     "c": "execute log adom disk-quota <adom> <value>",
+     "d": "Sets the disk quota for an ADOM.",
+     "w": "You split storage between ADOMs.",
+     "u": "Value in MB. Use All for every ADOM. Example: execute log adom disk-quota root 10000.",
+     "t": "Storage & disk"
+    },
+    {
+     "c": "execute log device logstore list",
+     "d": "Lists the log stores for devices.",
+     "w": "You want to see which devices have logs on disk.",
+     "u": "Run it on its own. logstore clear <device-id> removes a leftover log directory for that device ID.",
+     "t": "Devices & log flow"
+    },
+    {
+     "c": "execute log device permissions <device-id> <permission> enable|disable",
+     "d": "Changes the device's log permissions.",
+     "w": "You need to allow or block logging for a device.",
+     "u": "Permissions: all, logs, content, quar, ips. Use All as the device ID for every device. Example: execute log device permissions FGT60F123 logs disable.",
+     "t": "Devices & log flow"
+    },
+    {
+     "c": "execute log device vdom list <device-name>",
+     "d": "Lists the VDOMs recorded for a device.",
+     "w": "You want to check which VDOM logs arrive.",
+     "u": "Add, delete and delete-by-id are also available.",
+     "t": "Devices & log flow"
+    },
+    {
+     "c": "execute log-integrity <device> <vdom> <log-name>",
+     "d": "Shows the MD5 checksum and timestamp of a log file.",
+     "w": "You want to record or compare a log file's checksum, as evidence it has not changed.",
+     "u": "Give the device name, VDOM name and log file name.",
+     "t": "Security"
+    },
+    {
+     "c": "execute log-fetch server list",
+     "d": "Lists all log-fetch sessions on this FortiAnalyzer (acting as the fetch server).",
+     "w": "You use log fetch between units.",
+     "u": "Then approve, deny, pause, resume, cancel or view a session by its <session id>.",
+     "t": "Devices & log flow"
+    },
+    {
+     "c": "execute sql-local rebuild-db",
+     "d": "Removes the SQL database and rebuilds it from the stored logs. The unit reboots.",
+     "w": "Reports or log view are empty or wrong after a fault.",
+     "u": "Plan a maintenance window. FortiView, Log View, Event Management and Reports are unavailable until it finishes. Check progress with diagnose sql status rebuild-db.",
+     "t": "Reports & SQL"
+    },
+    {
+     "c": "execute sql-report run <adom> <name/title> <start> <end>",
+     "d": "Runs a report from the CLI.",
+     "w": "You want a report now.",
+     "u": "Runs a report schedule once. Give ADOM, report name/title, start and end time. Use execute sql-report list <adom> to find names.",
+     "t": "Reports & SQL"
+    },
+    {
+     "c": "execute sql-report list <adom>",
+     "d": "Lists reports in an ADOM.",
+     "w": "You want to see which reports exist.",
+     "u": "execute sql-report list root",
+     "t": "Reports & SQL"
+    },
+    {
+     "c": "execute sql-query-generic <sql>",
+     "d": "Runs a SQL query on the log database.",
+     "w": "You need a custom question answered from logs.",
+     "u": "Give the SQL statement as the argument and quote it. Prefer SELECT queries and run them in a quiet period.",
+     "t": "Reports & SQL"
+    },
+    {
+     "c": "execute api-user generate-key <name>",
+     "d": "Creates a new API key for an API user.",
+     "w": "You need a key for scripts.",
+     "u": "Copy the key and store it safely. Leave the name blank to list the API users.",
+     "t": "Security"
+    },
+    {
+     "c": "execute certificate local list",
+     "d": "Lists local certificates.",
+     "w": "You check which certificates the unit uses.",
+     "u": "Other lists: certificate ca list, certificate remote list.",
+     "t": "Security"
+    },
+    {
+     "c": "execute certificate local generate <name> <subject> <number> [<optional_information>]",
+     "d": "Generates a certificate request.",
+     "w": "You need a certificate signed by your CA.",
+     "u": "Then get the request signed by your CA and import the signed certificate (execute certificate local import).",
+     "t": "Security"
+    },
+    {
+     "c": "execute vm-license <token>",
+     "d": "Applies a VM licence token.",
+     "w": "You deployed a FortiAnalyzer VM.",
+     "u": "execute vm-license <token>. execute add-vm-license installs a licence file.",
+     "t": "Updates & licence"
+    },
+    {
+     "c": "execute fmupdate ftp|scp|tftp import <type> <file> <server> <port> <directory> <username> <password>",
+     "d": "Imports update packages (FortiGuard) from a server.",
+     "w": "The unit is isolated and updates arrive by file.",
+     "u": "Use export for the opposite direction.",
+     "t": "Updates & licence"
+    },
+    {
+     "c": "execute sensor list",
+     "d": "Lists hardware sensors.",
+     "w": "You want temperatures, fans and voltages.",
+     "u": "Hardware models only. execute sensor detail shows more.",
+     "t": "System"
+    },
+    {
+     "c": "execute factory-license <key>",
+     "d": "Applies a factory licence key.",
+     "w": "You install a hardware licence given by Fortinet.",
+     "u": "Hidden command. Enter only a key supplied by Fortinet.",
+     "t": "Updates & licence"
+    },
+    {
+     "c": "execute reset all-settings",
+     "d": "Resets the unit to factory defaults and restarts it.",
+     "w": "You are wiping a unit.",
+     "u": "Disconnects all sessions. Use execute reset all-except-ip to keep IP and routing. execute reset gui-db resets only the GUI display settings (check the spelling on your unit).",
+     "t": "System"
+    }
+   ]
+  },
+  {
+   "id": "get",
+   "title": "get: show settings and state",
+   "cmds": [
+    {
+     "c": "get system status",
+     "d": "Shows version, serial number, hostname, licence and uptime.",
+     "w": "First command on a FortiAnalyzer.",
+     "u": "Run it on its own.",
+     "t": "System"
+    },
+    {
+     "c": "get system performance",
+     "d": "Shows CPU, memory, disk and flash usage.",
+     "w": "The unit is slow or running out of space.",
+     "u": "Run it on its own. Shows CPU, memory, hard disk (with IO stats) and flash disk use.",
+     "t": "System"
+    },
+    {
+     "c": "get system interface",
+     "d": "Lists the interfaces.",
+     "w": "You need the unit's addresses.",
+     "u": "get system interface port1 for one interface.",
+     "t": "Network"
+    },
+    {
+     "c": "get system route",
+     "d": "Shows static routes.",
+     "w": "The unit cannot reach a device.",
+     "u": "Run it on its own.",
+     "t": "Network"
+    },
+    {
+     "c": "get system dns",
+     "d": "Shows DNS settings.",
+     "w": "Names do not resolve.",
+     "u": "Run it on its own.",
+     "t": "Network"
+    },
+    {
+     "c": "get system ntp",
+     "d": "Shows NTP settings.",
+     "w": "Log times look wrong.",
+     "u": "Check sync with diagnose system ntp status.",
+     "t": "System"
+    },
+    {
+     "c": "get system global",
+     "d": "Shows global settings, such as the admin port and lockout.",
+     "w": "You need a global value.",
+     "u": "Pipe to find one: get system global | grep admin-lockout-threshold.",
+     "t": "System"
+    },
+    {
+     "c": "get system admin user",
+     "d": "Lists administrator accounts.",
+     "w": "You audit who can log in.",
+     "u": "Add a user name for one account.",
+     "t": "Security"
+    },
+    {
+     "c": "get system admin setting",
+     "d": "Shows admin settings, including the idle timeout and ports.",
+     "w": "You want to see how admins log in.",
+     "u": "Run it on its own.",
+     "t": "Security"
+    },
+    {
+     "c": "get system ha",
+     "d": "Shows HA settings.",
+     "w": "You use a cluster.",
+     "u": "Compare with diagnose ha status.",
+     "t": "HA"
+    },
+    {
+     "c": "get system log settings",
+     "d": "Shows how logs are stored and where.",
+     "w": "You check log storage settings.",
+     "u": "Run it on its own.",
+     "t": "Devices & log flow"
+    },
+    {
+     "c": "get system log-forward",
+     "d": "Shows log forwarding settings.",
+     "w": "You forward logs to another server.",
+     "u": "Add the ID to see one rule.",
+     "t": "Devices & log flow"
+    },
+    {
+     "c": "get system loglimits",
+     "d": "Shows log limits.",
+     "w": "You check the sizes and limits that apply.",
+     "u": "Run it on its own.",
+     "t": "Storage & disk"
+    },
+    {
+     "c": "get system auto-delete",
+     "d": "Shows automatic deletion policies.",
+     "w": "Logs disappear and you want to know why.",
+     "u": "Run it on its own.",
+     "t": "Storage & disk"
+    },
+    {
+     "c": "get system snmp sysinfo",
+     "d": "Shows SNMP system information.",
+     "w": "You check monitoring.",
+     "u": "Run it on its own.",
+     "t": "System"
+    },
+    {
+     "c": "get system syslog",
+     "d": "Shows remote syslog servers.",
+     "w": "You forward events to a syslog server.",
+     "u": "Add a server name to see one.",
+     "t": "Devices & log flow"
+    },
+    {
+     "c": "get system alertemail",
+     "d": "Shows the alert email settings.",
+     "w": "Alert emails do not arrive.",
+     "u": "Test with diagnose test connection mailserver.",
+     "t": "System"
+    },
+    {
+     "c": "get system backup all-settings",
+     "d": "Shows scheduled backup settings.",
+     "w": "You check the automatic backup.",
+     "u": "Run it on its own.",
+     "t": "Backup & restore"
+    },
+    {
+     "c": "get fmupdate service",
+     "d": "Shows the update service settings.",
+     "w": "You check how the FortiAnalyzer gets updates.",
+     "u": "Run it on its own.",
+     "t": "Updates & licence"
+    }
+   ]
+  },
+  {
+   "id": "show",
+   "title": "show: configuration as written",
+   "cmds": [
+    {
+     "c": "show system global",
+     "d": "Shows the global configuration that differs from the default.",
+     "w": "You want only what has been changed.",
+     "u": "show system global. Compare with get.",
+     "t": "System"
+    },
+    {
+     "c": "show system interface",
+     "d": "Shows the interface configuration that differs from the defaults.",
+     "w": "You want to see only what has been changed on the interfaces.",
+     "u": "show system interface. Other branches work the same way, for example show system dns.",
+     "t": "System"
+    }
+   ]
+  },
+  {
+   "id": "config",
+   "title": "config: change settings",
+   "cmds": [
+    {
+     "c": "config system interface\n  edit port1\n    set ip <ip> <mask>\n    set allowaccess ping https ssh\n  next\nend",
+     "d": "Sets the address and allowed services on an interface.",
+     "w": "You set up or move the FortiAnalyzer.",
+     "u": "Allow only the services you need. Check with get system interface port1.",
+     "t": "Network"
+    },
+    {
+     "c": "config system route\n  edit <seq>\n    set dst <ip> <mask>\n    set gateway <gw>\n    set device port1\n  next\nend",
+     "d": "Adds a static route.",
+     "w": "The unit needs to reach other networks.",
+     "u": "For a default route use set dst 0.0.0.0 0.0.0.0. Check with get system route.",
+     "t": "Network"
+    },
+    {
+     "c": "config system dns\n  set primary <ip>\n  set secondary <ip>\nend",
+     "d": "Sets the DNS servers.",
+     "w": "Names do not resolve.",
+     "u": "Check with get system dns.",
+     "t": "Network"
+    },
+    {
+     "c": "config system ntp\n  set status enable\n  config ntpserver\n    edit 1\n      set server <ip|fqdn>\n    next\n  end\nend",
+     "d": "Turns on time sync with an NTP server.",
+     "w": "Log times must match your devices.",
+     "u": "Check with diagnose system ntp status.",
+     "t": "System"
+    },
+    {
+     "c": "config system global\n  set hostname <name>\nend",
+     "d": "Sets the hostname and other global options.",
+     "w": "You name a new unit.",
+     "u": "Run get system global afterwards.",
+     "t": "System"
+    },
+    {
+     "c": "config system admin user\n  edit <name>\n    set profileid <profile>\n    set password <password>\n    set trusthost1 <ip> <mask>\n  next\nend",
+     "d": "Creates an administrator.",
+     "w": "You add an admin and want them limited to a trusted host.",
+     "u": "Use trusthost1 to limit where the admin can log in. Do not paste real passwords into scripts or notes.",
+     "t": "Security"
+    },
+    {
+     "c": "config system log settings",
+     "d": "Sets log storage and rolling options.",
+     "w": "You change retention or how logs are kept.",
+     "u": "Check the options with ? and get system log settings.",
+     "t": "Storage & disk"
+    },
+    {
+     "c": "config system log-forward",
+     "d": "Forwards logs to another FortiAnalyzer or a server.",
+     "w": "You send logs to a SIEM or a second analyser.",
+     "u": "Create an entry, set the server address and mode.",
+     "t": "Devices & log flow"
+    }
+   ]
+  },
+  {
+   "id": "diagnose",
+   "title": "diagnose: troubleshooting",
+   "cmds": [
+    {
+     "c": "diagnose test application oftpd 3",
+     "d": "Lists the devices connected to the log receiving daemon (oftpd).",
+     "w": "A FortiGate says it sends logs but you see none.",
+     "u": "diagnose test application oftpd 3. Look for the device name and IP. Other levels: 2 statistics and state, 4 detailed session state.",
+     "t": "Devices & log flow"
+    },
+    {
+     "c": "diagnose fortilogd lograte",
+     "d": "Shows the incoming log rate.",
+     "w": "You want to know whether logs flow and how fast.",
+     "u": "Also: lograte-device, lograte-adom, lograte-total, lograte-type.",
+     "t": "Devices & log flow"
+    },
+    {
+     "c": "diagnose fortilogd lograte-device [filter]",
+     "d": "Shows the log rate per device.",
+     "w": "You look for the noisiest device.",
+     "u": "Add a device name to filter.",
+     "t": "Devices & log flow"
+    },
+    {
+     "c": "diagnose log device",
+     "d": "Shows device log usage.",
+     "w": "You check which devices are known and logging.",
+     "u": "Optionally filter by device ID, or adom <adom-name|all|*>.",
+     "t": "Devices & log flow"
+    },
+    {
+     "c": "diagnose dvm device list",
+     "d": "Lists the devices in the device database.",
+     "w": "You want to see registered devices and their state.",
+     "u": "Add a device name and VDOM to focus on one.",
+     "t": "Devices & log flow"
+    },
+    {
+     "c": "diagnose dvm adom list",
+     "d": "Lists ADOMs.",
+     "w": "You want to see the ADOMs.",
+     "u": "Add a name to look at one.",
+     "t": "Devices & log flow"
+    },
+    {
+     "c": "diagnose dvm check-integrity",
+     "d": "Checks the device database for problems.",
+     "w": "Device information looks inconsistent.",
+     "u": "Run it in a quiet period.",
+     "t": "Devices & log flow"
+    },
+    {
+     "c": "diagnose fgfm session-list",
+     "d": "Lists FGFM sessions to managed FortiGates.",
+     "w": "A FortiGate is not connecting on the management tunnel.",
+     "u": "Run it on its own.",
+     "t": "Devices & log flow"
+    },
+    {
+     "c": "diagnose system disk info",
+     "d": "Shows SMART information for the disks.",
+     "w": "You check disk size and layout.",
+     "u": "Hardware models only. A VM only supports diagnose system disk usage. Also: health, errors, attributes.",
+     "t": "Storage & disk"
+    },
+    {
+     "c": "diagnose system disk health",
+     "d": "Shows the SMART health status of the disks.",
+     "w": "A disk alarm or a RAID warning.",
+     "u": "Hardware models only. Run it on its own.",
+     "t": "Storage & disk"
+    },
+    {
+     "c": "diagnose system raid status",
+     "d": "Shows RAID status.",
+     "w": "You use a hardware unit with RAID.",
+     "u": "Hardware RAID models only. If a disk has failed, replace it and use execute raid add-disk.",
+     "t": "Storage & disk"
+    },
+    {
+     "c": "diagnose system raid hwinfo",
+     "d": "Shows RAID hardware information.",
+     "w": "Support asks for RAID details.",
+     "u": "Run it on its own.",
+     "t": "Storage & disk"
+    },
+    {
+     "c": "diagnose system process list",
+     "d": "Lists processes.",
+     "w": "You want to confirm a daemon is running.",
+     "u": "Add a word to filter: diagnose system process list oftpd.",
+     "t": "System"
+    },
+    {
+     "c": "diagnose system admin-session list",
+     "d": "Lists administrators logged in.",
+     "w": "You check who is logged in.",
+     "u": "Kill one with diagnose system admin-session kill <sid>.",
+     "t": "Security"
+    },
+    {
+     "c": "diagnose system route list",
+     "d": "Shows routes known to the system.",
+     "w": "You compare with get system route.",
+     "u": "IPv6 uses diagnose system route6 list.",
+     "t": "Network"
+    },
+    {
+     "c": "diagnose system ntp status",
+     "d": "Shows NTP sync state.",
+     "w": "The clock is wrong.",
+     "u": "Run it on its own.",
+     "t": "System"
+    },
+    {
+     "c": "diagnose hardware info",
+     "d": "Shows hardware details.",
+     "w": "You need the facts for a ticket.",
+     "u": "Run it on its own.",
+     "t": "System"
+    },
+    {
+     "c": "diagnose fmnetwork interface list",
+     "d": "Lists interface information.",
+     "w": "You compare interfaces and states.",
+     "u": "Add an interface name for detail.",
+     "t": "Network"
+    },
+    {
+     "c": "diagnose fmnetwork arp list",
+     "d": "Shows the ARP table.",
+     "w": "You check a neighbour's MAC address.",
+     "u": "Run it on its own.",
+     "t": "Network"
+    },
+    {
+     "c": "diagnose fmnetwork netstat tcp",
+     "d": "Shows TCP connections.",
+     "w": "You check which devices are connected.",
+     "u": "diagnose fmnetwork netstat tcp [-r]. -r lists only resolved IP addresses. Also: list and udp.",
+     "t": "Network"
+    },
+    {
+     "c": "diagnose sniffer packet <interface> <filter> <verbose> <count>",
+     "d": "Captures packets on an interface.",
+     "w": "You want to see whether a FortiGate's traffic arrives.",
+     "u": "diagnose sniffer packet port1 'tcp port 541' 3 100",
+     "t": "Debug"
+    },
+    {
+     "c": "diagnose test connection fortianalyzer <ip>",
+     "d": "Tests the connection to another FortiAnalyzer.",
+     "w": "You check connectivity between analysers.",
+     "u": "diagnose test connection fortianalyzer 10.0.0.9",
+     "t": "Network"
+    },
+    {
+     "c": "diagnose test connection syslogserver <name>",
+     "d": "Tests the connection to a configured syslog server.",
+     "w": "Forwarded events do not arrive.",
+     "u": "Use the server name from config system syslog.",
+     "t": "Network"
+    },
+    {
+     "c": "diagnose test connection mailserver <server> <from> <to>",
+     "d": "Sends a test email through a mail server.",
+     "w": "Alert emails do not arrive.",
+     "u": "Give the server name and the two addresses.",
+     "t": "Network"
+    },
+    {
+     "c": "diagnose sql status rebuild-db",
+     "d": "Shows the SQL database rebuild progress.",
+     "w": "After execute sql-local rebuild-db.",
+     "u": "Run it repeatedly until done.",
+     "t": "Reports & SQL"
+    },
+    {
+     "c": "diagnose sql show db-size",
+     "d": "Shows the SQL database size.",
+     "w": "You check how big the database is.",
+     "u": "Run it on its own.",
+     "t": "Reports & SQL"
+    },
+    {
+     "c": "diagnose sql process list",
+     "d": "Lists SQL queries running.",
+     "w": "Reports are slow.",
+     "u": "Kill a query with diagnose sql process kill <pid>.",
+     "t": "Reports & SQL"
+    },
+    {
+     "c": "diagnose report status",
+     "d": "Shows pending and running reports.",
+     "w": "A report seems stuck.",
+     "u": "diagnose report status running, or pending.",
+     "t": "Reports & SQL"
+    },
+    {
+     "c": "diagnose ha status",
+     "d": "Shows the HA cluster state.",
+     "w": "You run a cluster and want to confirm roles.",
+     "u": "Run it on each unit.",
+     "t": "HA"
+    },
+    {
+     "c": "diagnose ha stats",
+     "d": "Shows HA statistics.",
+     "w": "You check the sync state.",
+     "u": "Add verbose for more.",
+     "t": "HA"
+    },
+    {
+     "c": "diagnose auto-delete log-files list",
+     "d": "Lists logs that will be deleted automatically.",
+     "w": "You want to see what the quota will remove.",
+     "u": "Use delete-now only if you accept the loss.",
+     "t": "Storage & disk"
+    },
+    {
+     "c": "diagnose debug application <daemon> <level>",
+     "d": "Sets the debug level of a daemon.",
+     "w": "Support asks for debugs, or you trace a device's log flow.",
+     "u": "The daemon is a name such as oftpd, sqlreportd or logfwd. Set it, then diagnose debug enable. Finish with diagnose debug disable and diagnose debug reset.",
+     "t": "Debug"
+    },
+    {
+     "c": "diagnose debug application oftpd <level> <ip|serial|name>",
+     "d": "Turns on debug for the log receiving daemon for one device.",
+     "w": "One device's logs are not arriving and you need details.",
+     "u": "Level 0 to 8 (8 is the most verbose). Filter by device IP, serial or name, then diagnose debug enable. Finish with diagnose debug disable and diagnose debug reset. Use \"\" to clear the device filter.",
+     "t": "Debug"
+    },
+    {
+     "c": "diagnose debug enable",
+     "d": "Turns debug output on.",
+     "w": "After choosing a debug target.",
+     "u": "Always finish with diagnose debug disable.",
+     "t": "Debug"
+    },
+    {
+     "c": "diagnose debug disable",
+     "d": "Turns debug output off.",
+     "w": "When you have finished debugging.",
+     "u": "Then diagnose debug reset.",
+     "t": "Debug"
+    },
+    {
+     "c": "diagnose debug crashlog read",
+     "d": "Shows the crash log.",
+     "w": "The unit restarted unexpectedly.",
+     "u": "diagnose debug crashlog clear erases it.",
+     "t": "Debug"
+    },
+    {
+     "c": "diagnose debug info",
+     "d": "Shows the current debug settings.",
+     "w": "You are not sure what debugging is on.",
+     "u": "Run it on its own.",
+     "t": "Debug"
+    },
+    {
+     "c": "diagnose license update",
+     "d": "Triggers a licence update.",
+     "w": "A licence looks out of date.",
+     "u": "Run it on its own.",
+     "t": "Updates & licence"
+    },
+    {
+     "c": "diagnose fmupdate update-status fds",
+     "d": "Shows the FortiGuard update status.",
+     "w": "Updates are not arriving.",
+     "u": "Use fct or fgd for the other services.",
+     "t": "Updates & licence"
+    }
+   ]
+  }
+ ]
+}

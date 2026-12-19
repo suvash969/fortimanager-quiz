@@ -1,0 +1,699 @@
+{
+ "subject": "fortiswitch",
+ "note": "Run these on the FortiSwitch itself (console, SSH, or from the FortiGate GUI/CLI connect). For the FortiGate side of a managed switch, see the FortiGate tab, topic FortiSwitch. Replace <...> with your own values.",
+ "topics": [
+  "System",
+  "Ports & links",
+  "VLAN & STP",
+  "Trunks & MCLAG",
+  "PoE",
+  "Security",
+  "Routing",
+  "FortiLink",
+  "Maintenance",
+  "Debug"
+ ],
+ "groups": [
+  {
+   "id": "execute",
+   "title": "execute: actions and maintenance",
+   "cmds": [
+    {
+     "c": "execute ping <ip>",
+     "d": "Sends ICMP echo requests from the switch to a host.",
+     "w": "You need to know whether the switch itself can reach its gateway, the FortiGate or a server.",
+     "u": "execute ping 10.0.0.1. Set data size, source or repeat count first with execute ping-options.",
+     "t": "System"
+    },
+    {
+     "c": "execute ping-options data-size <bytes>\nexecute ping-options df-bit yes",
+     "d": "Changes how ping behaves (packet size, don't-fragment bit, source, count and more).",
+     "w": "You suspect an MTU problem on a link or want ping from a particular interface.",
+     "u": "Set the options, then run execute ping <ip>. Example: data-size 1472 with df-bit yes tests a 1500 byte path.",
+     "t": "System"
+    },
+    {
+     "c": "execute traceroute <host>",
+     "d": "Shows each hop from the switch to a destination.",
+     "w": "Ping works badly or not at all and you want to see where the path stops.",
+     "u": "execute traceroute 10.20.0.1",
+     "t": "System"
+    },
+    {
+     "c": "execute switch-controller get-conn-status",
+     "d": "Shows the FortiLink connection status to the managing FortiGate.",
+     "w": "A switch shows offline in the FortiGate and you want the switch's own view.",
+     "u": "Run it on the switch. Only valid when a FortiGate manages the switch.",
+     "t": "FortiLink"
+    },
+    {
+     "c": "execute fortilink-auth reauth physical-port <port>",
+     "d": "Re-authenticates a FortiLink secured fabric peer on that port.",
+     "w": "A FortiLink or inter-switch link will not come up after a swap or a fabric change.",
+     "u": "execute fortilink-auth reauth physical-port port1. To reset the authentication on a port use execute fortilink-auth reset physical-port port1. execute fortilink-auth clearstat physical-port port1 clears the statistics.",
+     "t": "FortiLink"
+    },
+    {
+     "c": "execute poe-reset <port>",
+     "d": "Power-cycles PoE on one port.",
+     "w": "A PoE device (AP, phone, camera) has hung and needs a power cycle without a visit.",
+     "u": "execute poe-reset port5. The device reboots, so warn the user first.",
+     "t": "PoE"
+    },
+    {
+     "c": "execute mac clear all\nexecute mac clear by-interface <port>",
+     "d": "Clears learned MAC addresses (all, one port, one MAC or one VLAN).",
+     "w": "A device moved ports and traffic still goes to the old one.",
+     "u": "execute mac clear by-interface port5, or by-mac-address <mac>, or by-vlan <id>. Entries relearn in seconds.",
+     "t": "VLAN & STP"
+    },
+    {
+     "c": "execute sticky-mac save all",
+     "d": "Saves the dynamically learned sticky MACs into the switch configuration.",
+     "w": "You use sticky MAC for port security and want to keep what has been learned in the saved config.",
+     "u": "execute sticky-mac save all, or interface <port>. delete-unsaved removes the ones you did not save.",
+     "t": "Security"
+    },
+    {
+     "c": "execute flapguard reset <port>",
+     "d": "Brings back a port that flap guard shut down.",
+     "w": "A port is down because it flapped too often and you have fixed the cable or device.",
+     "u": "Check with diagnose flapguard status, then execute flapguard reset port5.",
+     "t": "Ports & links"
+    },
+    {
+     "c": "execute loop-guard reset <port>",
+     "d": "Brings back a port that loop guard disabled.",
+     "w": "You removed the loop (or the device causing it) and the port is still blocked.",
+     "u": "Check with diagnose loop-guard status, fix the loop first, then execute loop-guard reset port5.",
+     "t": "Ports & links"
+    },
+    {
+     "c": "execute 802-1x clear interface <port>",
+     "d": "Clears authorised 802.1X sessions on a port.",
+     "w": "A device must authenticate again, for example after a RADIUS policy change.",
+     "u": "execute 802-1x clear interface port5. execute 802-1x clear mac removes one MAC's session.",
+     "t": "Security"
+    },
+    {
+     "c": "execute dhcp lease-list",
+     "d": "Lists DHCP leases handed out by the switch's DHCP server.",
+     "w": "The switch is a DHCP server and you need to see who has which address.",
+     "u": "execute dhcp lease-list, or add an interface name. execute dhcp lease-clear removes leases.",
+     "t": "System"
+    },
+    {
+     "c": "execute disconnect-admin-session <index>",
+     "d": "Logs another administrator out.",
+     "w": "A stuck or unknown admin session is holding the switch.",
+     "u": "Run execute disconnect-admin-session ? to list sessions with their index, then execute disconnect-admin-session 1.",
+     "t": "Security"
+    },
+    {
+     "c": "execute log display",
+     "d": "Shows log messages that you chose with execute log filter.",
+     "w": "You need recent events from the switch's own memory log.",
+     "u": "Choose what to show with execute log filter, then run execute log display.",
+     "t": "Maintenance"
+    },
+    {
+     "c": "execute backup config tftp <file> <server-ip>",
+     "d": "Backs up a partial configuration to a TFTP server (flash, FTP and SFTP also work).",
+     "w": "Before a change or upgrade, or to keep a copy of the switch config.",
+     "u": "execute backup config tftp sw1.cfg 10.0.0.5. For FTP/SFTP add a username and password. Full config: execute backup full-config.",
+     "t": "Maintenance"
+    },
+    {
+     "c": "execute restore config tftp <file> <server-ip>",
+     "d": "Restores a configuration from a file or from flash.",
+     "w": "You are rebuilding a switch or rolling back a bad change.",
+     "u": "execute restore config tftp sw1.cfg 10.0.0.5. The switch reboots to apply it. From flash use: execute restore config flash <revision>.",
+     "t": "Maintenance"
+    },
+    {
+     "c": "execute revision list config",
+     "d": "Lists configuration revisions saved on the switch.",
+     "w": "You want to see which saved configs exist before restoring one.",
+     "u": "execute revision list config, then execute restore config flash <revision>.",
+     "t": "Maintenance"
+    },
+    {
+     "c": "execute cfg save",
+     "d": "Saves the running configuration when cfg-save is manual or revert.",
+     "w": "You changed config and the switch is not in the default automatic mode.",
+     "u": "Check the mode with get system global. In automatic mode (the default) the command does nothing.",
+     "t": "Maintenance"
+    },
+    {
+     "c": "execute restore image tftp <file> <server-ip>",
+     "d": "Loads new firmware from a TFTP server (FTP and SFTP also work).",
+     "w": "You are upgrading or downgrading the switch.",
+     "u": "execute restore image tftp <file> <server-ip>. The switch reboots. Back up the config first.",
+     "t": "Maintenance"
+    },
+    {
+     "c": "execute stage image tftp <file> <server-ip>",
+     "d": "Downloads firmware and stages it without rebooting.",
+     "w": "You want the image ready now and the reboot in a maintenance window.",
+     "u": "execute stage image tftp <file> <server-ip>. Reboot later when you are ready.",
+     "t": "Maintenance"
+    },
+    {
+     "c": "execute set-next-reboot primary|secondary",
+     "d": "Chooses which flash partition boots next.",
+     "w": "You upgraded and want to fall back to the old firmware, or test the other image.",
+     "u": "execute set-next-reboot secondary, then reboot. Image rotation must be off first.",
+     "t": "Maintenance"
+    },
+    {
+     "c": "execute reboot",
+     "d": "Restarts the switch.",
+     "w": "After an upgrade, or when a hung switch needs a restart.",
+     "u": "Type y to confirm. Everything on the switch drops for a few minutes.",
+     "t": "Maintenance"
+    },
+    {
+     "c": "execute shutdown",
+     "d": "Shuts the switch down cleanly.",
+     "w": "You are moving or powering off the switch.",
+     "u": "Wait for it to finish before removing power.",
+     "t": "Maintenance"
+    },
+    {
+     "c": "execute factoryreset",
+     "d": "Resets the configuration to factory defaults.",
+     "w": "You are redeploying a switch or cannot recover its config.",
+     "u": "It wipes the config and reboots, so back up first. execute factoryreset-shutdown does the same and shuts down.",
+     "t": "Maintenance"
+    },
+    {
+     "c": "execute ssh-regen-keys",
+     "d": "Regenerates the switch's SSH host keys.",
+     "w": "You think the keys are exposed, or the switch was cloned.",
+     "u": "Run it and SSH sessions drop. Admins will see a changed host key warning next time.",
+     "t": "Security"
+    },
+    {
+     "c": "execute license status",
+     "d": "Shows the status of installed licences.",
+     "w": "You need to confirm what licences are active.",
+     "u": "Run it on its own; it only reads.",
+     "t": "System"
+    }
+   ]
+  },
+  {
+   "id": "get",
+   "title": "get: show settings and state",
+   "cmds": [
+    {
+     "c": "get system status",
+     "d": "Shows model, firmware, serial number, uptime and key settings.",
+     "w": "First command on any switch: what is it and what is it running?",
+     "u": "Run it on its own. Check Version and Serial-Number before an upgrade or a support call.",
+     "t": "System"
+    },
+    {
+     "c": "get system performance status",
+     "d": "Shows CPU, memory and uptime.",
+     "w": "The switch feels slow or unstable.",
+     "u": "Run it twice a few seconds apart. Constant high CPU points to a loop or a busy process.",
+     "t": "System"
+    },
+    {
+     "c": "get hardware status",
+     "d": "Shows hardware details such as ASIC, CPU, memory and flash.",
+     "w": "You need the hardware facts for a ticket or a licence question.",
+     "u": "Run it on its own.",
+     "t": "System"
+    },
+    {
+     "c": "get system interface physical",
+     "d": "Lists the physical interfaces with IP, status and settings.",
+     "w": "You want the management interface address and state.",
+     "u": "Run it on its own. Management is usually mgmt.",
+     "t": "System"
+    },
+    {
+     "c": "get system arp",
+     "d": "Shows the switch's own ARP table.",
+     "w": "The switch cannot reach something on its management network.",
+     "u": "Run it on its own. No entry for the gateway means layer 2 trouble.",
+     "t": "System"
+    },
+    {
+     "c": "get system ntp",
+     "d": "Shows NTP settings.",
+     "w": "Log times look wrong or certificates fail.",
+     "u": "Pair it with diagnose sys ntp status to see sync state.",
+     "t": "System"
+    },
+    {
+     "c": "get system admin status",
+     "d": "Shows your own current admin session (account, how you logged in, login time).",
+     "w": "You want to confirm which account and address you are logged in as.",
+     "u": "Run it on its own. To see other sessions and their index use execute disconnect-admin-session ?",
+     "t": "Security"
+    },
+    {
+     "c": "get system startup-error-log",
+     "d": "Shows errors recorded while the switch started.",
+     "w": "The switch booted but a part of the config did not load.",
+     "u": "Run it on its own. Empty output means no start-up errors.",
+     "t": "Maintenance"
+    },
+    {
+     "c": "get switch interface",
+     "d": "Shows interface settings: CoS, sFlow, sticky MAC and more.",
+     "w": "You want a port's switching settings.",
+     "u": "Run it on its own. Use it to check default-cos, sflow-sampler and sticky-mac. Use show switch interface <port> to confirm native-vlan and allowed-vlans.",
+     "t": "Ports & links"
+    },
+    {
+     "c": "get switch physical-port",
+     "d": "Shows settings of the physical ports.",
+     "w": "You want speed, duplex and admin status per port.",
+     "u": "Run it on its own.",
+     "t": "Ports & links"
+    },
+    {
+     "c": "get switch modules summary",
+     "d": "Shows information about SFP/transceiver modules.",
+     "w": "A fibre link will not come up and you want to see the module.",
+     "u": "get switch modules {detail|limits|status|summary} [<port>]. Try detail port25 for light levels.",
+     "t": "Ports & links"
+    },
+    {
+     "c": "get switch lldp neighbors-summary",
+     "d": "Lists neighbours learned through LLDP.",
+     "w": "You need to know what is plugged into which port.",
+     "u": "get switch lldp neighbors-summary. For one port: get switch lldp neighbors-detail <port>.",
+     "t": "Ports & links"
+    },
+    {
+     "c": "get switch vlan",
+     "d": "Lists the VLANs on the switch.",
+     "w": "You want to confirm a VLAN exists.",
+     "u": "Run it on its own.",
+     "t": "VLAN & STP"
+    },
+    {
+     "c": "get switch stp instance",
+     "d": "Shows spanning tree instances.",
+     "w": "You want to confirm the STP priority or root.",
+     "u": "Run it on its own. Pair it with diagnose stp instance list.",
+     "t": "VLAN & STP"
+    },
+    {
+     "c": "get switch trunk",
+     "d": "Shows trunk (link aggregation) settings and members.",
+     "w": "You want to check which ports are in which trunk.",
+     "u": "Run it on its own. For live state use diagnose switch trunk summary.",
+     "t": "Trunks & MCLAG"
+    },
+    {
+     "c": "get switch poe inline",
+     "d": "Shows PoE status for the switch.",
+     "w": "A PoE device will not power up or you are checking the power budget.",
+     "u": "Run it on its own. For one port use diagnose switch poe status <port>.",
+     "t": "PoE"
+    },
+    {
+     "c": "get switch mirror status <session>",
+     "d": "Shows an ERSPAN-auto mirror session.",
+     "w": "You are checking a packet capture session.",
+     "u": "Use the session name from your mirror config.",
+     "t": "Debug"
+    },
+    {
+     "c": "get switch dhcp-snooping database-summary",
+     "d": "Shows a DHCP snooping summary: VLANs with it enabled, trusted and untrusted ports, and database usage.",
+     "w": "You are checking DHCP snooping is on for the right VLANs and ports.",
+     "u": "For the learned clients use client-db-details. Other form: allowed-sever-list (spelled that way in the manual).",
+     "t": "Security"
+    },
+    {
+     "c": "get switch acl",
+     "d": "Shows access control list settings.",
+     "w": "You want to see what ACLs the switch applies.",
+     "u": "Run it on its own.",
+     "t": "Security"
+    },
+    {
+     "c": "get router info routing-table all",
+     "d": "Shows the switch's IPv4 routing table.",
+     "w": "A layer 3 switch cannot reach a network.",
+     "u": "Also: summary, or a prefix. Compare with get router info ospf neighbor.",
+     "t": "Routing"
+    },
+    {
+     "c": "get router info ospf neighbor",
+     "d": "Shows OSPF neighbours.",
+     "w": "OSPF routes are missing.",
+     "u": "Add all or detail for more. Neighbours should be Full.",
+     "t": "Routing"
+    },
+    {
+     "c": "get router info bgp summary",
+     "d": "Shows BGP neighbours and received prefixes.",
+     "w": "BGP routes are missing.",
+     "u": "Check the State column for a number, not Active or Idle.",
+     "t": "Routing"
+    }
+   ]
+  },
+  {
+   "id": "show",
+   "title": "show: running configuration",
+   "cmds": [
+    {
+     "c": "show",
+     "d": "Prints the configuration that differs from the defaults.",
+     "w": "You want the whole running config or to check what you changed.",
+     "u": "Run it alone, or use show system interface to look at one part. Check this on your switch; the manual does not list it as its own entry.",
+     "t": "System"
+    },
+    {
+     "c": "show full-configuration",
+     "d": "Prints the full configuration with defaults included.",
+     "w": "You need to see a setting that does not appear in the short view.",
+     "u": "Pipe it to find a word: show full-configuration | grep <word>. Check this on your switch; the manual does not list it as its own entry.",
+     "t": "System"
+    }
+   ]
+  },
+  {
+   "id": "config",
+   "title": "config: change settings",
+   "cmds": [
+    {
+     "c": "config system interface\n  edit mgmt\n    set ip <ip> <mask>\n    set allowaccess ping ssh https\n  next\nend",
+     "d": "Sets the management IP and the services allowed on it.",
+     "w": "A new switch needs an address you can reach.",
+     "u": "Pick the interface (mgmt), set ip with a mask, and list only the access types you need.",
+     "t": "System"
+    },
+    {
+     "c": "config router static\n  edit 1\n    set gateway <gw>\n  next\nend",
+     "d": "Adds a static route (a default route if the destination is left out).",
+     "w": "The switch needs to reach beyond its own subnet.",
+     "u": "Check with get router info routing-table all.",
+     "t": "Routing"
+    },
+    {
+     "c": "config system global\n  set hostname <name>\n  set cfg-save automatic\nend",
+     "d": "Sets the hostname and when changes are saved.",
+     "w": "You want a clear name on the switch and safe saving.",
+     "u": "cfg-save accepts automatic, manual or revert. Automatic saves as you type.",
+     "t": "System"
+    },
+    {
+     "c": "config system ntp\n  set ntpsync enable\n  config ntpserver\n    edit 1\n      set server <ip>\n    next\n  end\nend",
+     "d": "Turns on time sync with an NTP server.",
+     "w": "Logs show the wrong time.",
+     "u": "Check with diagnose sys ntp status.",
+     "t": "System"
+    },
+    {
+     "c": "config switch vlan\n  edit <vlan-id>\n    set description <text>\n  next\nend",
+     "d": "Creates a VLAN.",
+     "w": "You need a new VLAN before you can use it on ports.",
+     "u": "Create the VLAN, then use it in config switch interface.",
+     "t": "VLAN & STP"
+    },
+    {
+     "c": "config switch interface\n  edit <port>\n    set native-vlan <vlan-id>\n    set allowed-vlans <vlan-id> <vlan-id>\n  next\nend",
+     "d": "Sets the untagged VLAN and the tagged VLANs allowed on a port.",
+     "w": "You are setting a port up as access or trunk.",
+     "u": "The VLAN must already exist (config switch vlan). native-vlan is untagged; allowed-vlans lists tagged VLANs separated by spaces. Verify with show switch interface <port>.",
+     "t": "VLAN & STP"
+    },
+    {
+     "c": "config switch trunk\n  edit <name>\n    set members <port> <port>\n  next\nend",
+     "d": "Bundles ports into a trunk (link aggregation).",
+     "w": "You want more bandwidth or redundancy between two switches.",
+     "u": "Match the other end. Check state with diagnose switch trunk summary.",
+     "t": "Trunks & MCLAG"
+    },
+    {
+     "c": "config switch stp instance\n  edit 0\n    set priority <value>\n  next\nend",
+     "d": "Sets the spanning tree priority.",
+     "w": "You want a particular switch to be the STP root.",
+     "u": "Priority must be a multiple of 4096 (default 32768); lower wins root, for example 4096 or 8192. Check with get switch stp instance.",
+     "t": "VLAN & STP"
+    },
+    {
+     "c": "config switch physical-port\n  edit <port>\n    set status down\n  next\nend",
+     "d": "Changes port settings such as admin status and speed.",
+     "w": "You need to shut a port, or fix a speed/duplex mismatch.",
+     "u": "Use set status up to bring it back.",
+     "t": "Ports & links"
+    },
+    {
+     "c": "config switch storm-control\n  set broadcast enable\n  set rate 1000\n  set unknown-multicast enable\n  set unknown-unicast enable\nend",
+     "d": "Limits broadcast, unknown-multicast and unknown-unicast traffic (rate in packets per second).",
+     "w": "A storm or loop floods the network.",
+     "u": "Set the rate, then check the global settings with get switch storm-control. Per-port behaviour is set by storm-control-mode under config switch physical-port.",
+     "t": "Security"
+    }
+   ]
+  },
+  {
+   "id": "diagnose",
+   "title": "diagnose: troubleshooting",
+   "cmds": [
+    {
+     "c": "diagnose switch physical-ports summary [<port>]",
+     "d": "One-line summary per port: status, VLAN, speed, duplex.",
+     "w": "First look at which ports are up and at what speed.",
+     "u": "Run it without a port for all ports. A port at half duplex or 100 Mbps usually means a cable or negotiation problem.",
+     "t": "Ports & links"
+    },
+    {
+     "c": "diagnose switch physical-ports list [<port>]",
+     "d": "Detailed information for a port.",
+     "w": "You need the full facts for one port.",
+     "u": "diagnose switch physical-ports list port5",
+     "t": "Ports & links"
+    },
+    {
+     "c": "diagnose switch physical-ports port-stats [<ports>|non-zero]",
+     "d": "Packet and error counters per port.",
+     "w": "A user has slow or dropped traffic and you suspect errors.",
+     "u": "Add non-zero to hide empty counters. Look for CRC and error counts that keep rising.",
+     "t": "Ports & links"
+    },
+    {
+     "c": "diagnose switch physical-ports stats clear-local <ports>",
+     "d": "Clears the local-session packet statistics for the listed ports (for use with diagnose switch physical-ports stats list).",
+     "w": "You want a clean baseline before watching a port.",
+     "u": "Clear, wait a minute, then run diagnose switch physical-ports stats list <ports>. Rising numbers are the real problem.",
+     "t": "Ports & links"
+    },
+    {
+     "c": "diagnose switch physical-ports datarate [<ports>]",
+     "d": "Shows packets and data rate per port.",
+     "w": "You want to see which port is busy.",
+     "u": "Run it on its own, or with a port list separated by commas.",
+     "t": "Ports & links"
+    },
+    {
+     "c": "diagnose switch physical-ports cable-diag <port>",
+     "d": "Runs a cable test (TDR) on a copper port.",
+     "w": "A link is down or flapping and you suspect the cable.",
+     "u": "diagnose switch physical-ports cable-diag port5. Unplug the far end for the best result.",
+     "t": "Ports & links"
+    },
+    {
+     "c": "diagnose switch physical-ports led-flash 5",
+     "d": "Flashes all port LEDs for 5, 15, 30 or 60 minutes.",
+     "w": "You must find the right switch in a rack.",
+     "u": "Use disable to stop it.",
+     "t": "Ports & links"
+    },
+    {
+     "c": "diagnose switch physical-ports mapping",
+     "d": "Shows which driver is behind which port.",
+     "w": "A support engineer asks for port mapping.",
+     "u": "Run it on its own.",
+     "t": "Ports & links"
+    },
+    {
+     "c": "diagnose switch mac-address list",
+     "d": "Shows the MAC address table: which MAC is on which port and VLAN.",
+     "w": "You need to find where a device is plugged in.",
+     "u": "Pipe to find one: diagnose switch mac-address list | grep <mac-part>.",
+     "t": "VLAN & STP"
+    },
+    {
+     "c": "diagnose switch trunk summary",
+     "d": "Shows the state of trunks and their members.",
+     "w": "A trunk is up but one member is not carrying traffic.",
+     "u": "Add a trunk name for one. diagnose switch trunk list gives more detail.",
+     "t": "Trunks & MCLAG"
+    },
+    {
+     "c": "diagnose switch mclag list <trunk_name>",
+     "d": "Shows information for one MCLAG trunk. Related: diagnose switch mclag icl lists the inter-chassis links.",
+     "w": "You run MCLAG pairs and want to check or clear their statistics.",
+     "u": "diagnose switch mclag list <trunk_name>. diagnose switch mclag peer-consistency-check [<trunk>] checks that the pair agrees. Clear counters with diagnose switch mclag clear-stats all.",
+     "t": "Trunks & MCLAG"
+    },
+    {
+     "c": "diagnose stp instance list <instance> <port>",
+     "d": "Shows STP information for an instance.",
+     "w": "You need to know which ports forward or block, and who is root.",
+     "u": "Use the instance number, usually 0, and add the port number as the manual shows.",
+     "t": "VLAN & STP"
+    },
+    {
+     "c": "diagnose switch poe status <port>",
+     "d": "Shows PoE detail for one port.",
+     "w": "A PoE device is not powering.",
+     "u": "diagnose switch poe status port5. Compare with the device's power class.",
+     "t": "PoE"
+    },
+    {
+     "c": "diagnose switch 802-1x status [<port>]",
+     "d": "Shows 802.1X authentication state on a port.",
+     "w": "A device cannot get onto the network behind 802.1X.",
+     "u": "Add a port name to focus on one.",
+     "t": "Security"
+    },
+    {
+     "c": "diagnose switch fortilink-auth status <port>",
+     "d": "Shows the FortiLink authentication status for a port.",
+     "w": "A FortiLink or ISL port will not authenticate.",
+     "u": "diagnose switch fortilink-auth status port1",
+     "t": "FortiLink"
+    },
+    {
+     "c": "diagnose switch managed-switch dump trunk",
+     "d": "Dumps trunk information for a switch managed by a FortiGate.",
+     "w": "You are troubleshooting a managed switch from the switch side.",
+     "u": "Related: diagnose switch managed-switch dump xlate-vlan.",
+     "t": "FortiLink"
+    },
+    {
+     "c": "diagnose switch pdu-counters list",
+     "d": "Shows non-zero protocol packet counters per port (STP, LACP, LLDP, IGMP and more).",
+     "w": "You want to know whether protocol packets arrive.",
+     "u": "diagnose switch pdu-counters clear first, then list.",
+     "t": "Debug"
+    },
+    {
+     "c": "diagnose bpdu-guard display status",
+     "d": "Shows BPDU guard state.",
+     "w": "A port went down after an unexpected switch was plugged in.",
+     "u": "Run it on its own.",
+     "t": "VLAN & STP"
+    },
+    {
+     "c": "diagnose loop-guard status",
+     "d": "Shows ports with loop guard enabled.",
+     "w": "You think a loop disabled a port.",
+     "u": "Reset with execute loop-guard reset after fixing the loop.",
+     "t": "Ports & links"
+    },
+    {
+     "c": "diagnose flapguard status",
+     "d": "Shows flap guard state for all ports.",
+     "w": "A port keeps going up and down.",
+     "u": "Reset with execute flapguard reset <port> after fixing it.",
+     "t": "Ports & links"
+    },
+    {
+     "c": "diagnose ip arp list",
+     "d": "Shows the ARP table from the diagnose side.",
+     "w": "You check a neighbour's MAC from the switch itself.",
+     "u": "Add a flush with diagnose ip arp flush <interface> to refresh.",
+     "t": "Debug"
+    },
+    {
+     "c": "diagnose ip route list",
+     "d": "Shows routes known to the kernel.",
+     "w": "You want to compare with get router info routing-table.",
+     "u": "Run it on its own.",
+     "t": "Routing"
+    },
+    {
+     "c": "diagnose sniffer packet <interface|any> <filter|none> <verbose 1-6> <count> [<timestamp>]",
+     "d": "Captures packets on the switch's own interfaces.",
+     "w": "You want to see traffic to or from the switch itself.",
+     "u": "diagnose sniffer packet mgmt 'host 10.0.0.1' 4 20. Stop with Ctrl+C.",
+     "t": "Debug"
+    },
+    {
+     "c": "diagnose sys top <delay> <lines>",
+     "d": "Shows running processes by CPU and memory.",
+     "w": "CPU is high and you want to know which process.",
+     "u": "diagnose sys top 2 20 (delay in seconds, then number of lines). Press Ctrl+C to stop.",
+     "t": "System"
+    },
+    {
+     "c": "diagnose sys fan status",
+     "d": "Shows fan state.",
+     "w": "The switch is hot or loud.",
+     "u": "Run it on its own.",
+     "t": "System"
+    },
+    {
+     "c": "diagnose sys psu status",
+     "d": "Shows power supply state.",
+     "w": "An alarm or LED shows a PSU problem.",
+     "u": "Run it on its own.",
+     "t": "System"
+    },
+    {
+     "c": "diagnose sys pcb temp",
+     "d": "Shows the board temperature.",
+     "w": "You suspect overheating.",
+     "u": "Run it on its own. Check airflow if it is high.",
+     "t": "System"
+    },
+    {
+     "c": "diagnose sys firmware info",
+     "d": "Shows whether the BIOS and firmware images have valid signatures.",
+     "w": "You check image integrity after an upgrade.",
+     "u": "Run it on its own.",
+     "t": "Maintenance"
+    },
+    {
+     "c": "diagnose sys ntp status",
+     "d": "Shows NTP sync state.",
+     "w": "The clock is wrong.",
+     "u": "Run it on its own after setting config system ntp.",
+     "t": "System"
+    },
+    {
+     "c": "diagnose debug application <application> [<level>]",
+     "d": "Sets the debug level for a daemon.",
+     "w": "Support asks for debugs, or you trace a protocol.",
+     "u": "Set the level, then diagnose debug enable. Finish with diagnose debug disable and diagnose debug reset.",
+     "t": "Debug"
+    },
+    {
+     "c": "diagnose debug enable",
+     "d": "Turns debug output on.",
+     "w": "After choosing what to debug.",
+     "u": "Always finish with diagnose debug disable.",
+     "t": "Debug"
+    },
+    {
+     "c": "diagnose debug disable",
+     "d": "Turns debug output off.",
+     "w": "When you have finished debugging.",
+     "u": "Then diagnose debug reset to return to defaults.",
+     "t": "Debug"
+    },
+    {
+     "c": "diagnose debug crashlog get",
+     "d": "Displays the crash log.",
+     "w": "The switch rebooted by itself.",
+     "u": "Also: read, clear.",
+     "t": "Debug"
+    }
+   ]
+  }
+ ]
+}

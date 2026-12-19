@@ -224,7 +224,7 @@ async function renderHome(){
   show("home");
   const days = new Set(state.sessions.map(s => new Date(s.ts).toDateString()));
   let streak = 0; for (let d = new Date(); days.has(d.toDateString()); d.setDate(d.getDate()-1)) streak++;
-  $("#streak").textContent = state.sessions.length ? `${streak} day streak · ${state.answers.length} questions answered in total` : "Welcome. Start with the FortiManager level check (or the FortiGate or PowerShell one). The Commands tab has a CLI cheat sheet for both.";
+  $("#streak").textContent = state.sessions.length ? `${streak} day streak · ${state.answers.length} questions answered in total` : "Welcome. Start with the FortiManager level check (or the FortiGate or PowerShell one). The Commands tab has CLI cheat sheets for FortiGate, FortiManager, FortiAnalyzer, FortiSwitch and FortiAP.";
 
   for (const e of index) await setIds(e);
   let cur = index.find(e => answeredIn(e.id).size < e.ids.length) || index[index.length-1];
@@ -384,8 +384,9 @@ function renderStats(){
 }
 
 /* ---------- commands tab ---------- */
-const CMD_FILES = {fortigate: "commands/fortigate.json", fortimanager: "commands/fortimanager.json", powershell: "commands/powershell.json"};
-const CMD_NAMES = {fortigate: "FortiGate", fortimanager: "FortiManager", powershell: "PowerShell"};
+const CMD_FILES = {fortigate: "commands/fortigate.json", fortimanager: "commands/fortimanager.json", fortianalyzer: "commands/fortianalyzer.json", fortiswitch: "commands/fortiswitch.json", fortiap: "commands/fortiap.json", powershell: "commands/powershell.json"};
+const CMD_NAMES = {fortigate: "FortiGate", fortimanager: "FortiManager", fortianalyzer: "FortiAnalyzer", fortiswitch: "FortiSwitch", fortiap: "FortiAP", powershell: "PowerShell"};
+const CMD_SUBJECTS = ["fortigate", "fortimanager", "fortianalyzer", "fortiswitch", "fortiap"];
 const cmdData = {}, cmdSel = {subj: state.cmdSubj || "fortigate", grp: "all", top: "all", q: ""};
 document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => {
   const t = b.dataset.tab;
@@ -403,7 +404,7 @@ async function renderCmds(){
   show("cmds");
   const ps = cmdSel.subj === "powershell";
   document.querySelectorAll("#cmds [data-tab]").forEach(t => t.setAttribute("aria-selected", t.dataset.tab === (ps ? "ps" : "cmds")));
-  $("#cSubj").innerHTML = (ps ? [] : Object.keys(CMD_FILES).filter(k => k !== "powershell")).map(k => `<button class="chip" aria-pressed="${cmdSel.subj === k}" data-subj="${k}">${CMD_NAMES[k]}</button>`).join("");
+  $("#cSubj").innerHTML = (ps ? [] : CMD_SUBJECTS).map(k => `<button class="chip" aria-pressed="${cmdSel.subj === k}" data-subj="${k}">${CMD_NAMES[k]}</button>`).join("");
   document.querySelectorAll("[data-subj]").forEach(b => b.onclick = () => { cmdSel.subj = b.dataset.subj; cmdSel.grp = "all"; cmdSel.top = "all"; state.cmdSubj = cmdSel.subj; save(); renderCmds(); });
   if (!cmdData[cmdSel.subj]) {
     $("#cList").innerHTML = "<p class='muted'>Loading…</p>";
@@ -414,7 +415,7 @@ async function renderCmds(){
 }
 function drawCmds(){
   const d = cmdData[cmdSel.subj]; if (!d) return;
-  const hit = (c) => (cmdSel.top === "all" || c.t === cmdSel.top) && (!cmdSel.q || c.c.toLowerCase().includes(cmdSel.q) || c.d.toLowerCase().includes(cmdSel.q) || (c.t || "").toLowerCase().includes(cmdSel.q));
+  const hit = (c) => (cmdSel.top === "all" || c.t === cmdSel.top) && (!cmdSel.q || c.c.toLowerCase().includes(cmdSel.q) || c.d.toLowerCase().includes(cmdSel.q) || (c.t || "").toLowerCase().includes(cmdSel.q) || (c.w || "").toLowerCase().includes(cmdSel.q) || (c.u || "").toLowerCase().includes(cmdSel.q));
   const tops = d.topics || [];
   $("#cTopics").innerHTML = tops.length ? ["all", ...tops].map(t => `<button class="chip" aria-pressed="${cmdSel.top === t}" data-top="${esc(t)}">${t === "all" ? "All topics" : esc(t)}</button>`).join("") : "";
   document.querySelectorAll("[data-top]").forEach(b => b.onclick = () => { cmdSel.top = b.dataset.top; drawCmds(); });
@@ -426,7 +427,7 @@ function drawCmds(){
   const out = d.groups.filter(g => cmdSel.grp === "all" || g.id === cmdSel.grp).map(g => {
     const list = g.cmds.filter(hit); if (!list.length) return "";
     return `<div class="ghead"><h2 style="margin:0">${esc(g.title)}</h2><span class="small muted">${list.length}</span></div>` + list.map(c =>
-      `<div class="card cmdcard"><button class="cmd" data-copy="${esc(c.c)}" aria-label="Copy command">${esc(c.c)}</button><p class="small">${c.t ? `<span class="tag">${esc(c.t)}</span>` : ""}${esc(c.d)}${c.p ? ` <span class="muted">(${bookRef(c.p)})</span>` : ""}</p></div>`).join("");
+      `<div class="card cmdcard"><button class="cmd" data-copy="${esc(c.c)}" aria-label="Copy command">${esc(c.c)}</button><p class="small">${c.t ? `<span class="tag">${esc(c.t)}</span>` : ""}${c.w || c.u ? "<b>What:</b> " : ""}${esc(c.d)}${c.p ? ` <span class="muted">(${bookRef(c.p)})</span>` : ""}</p>${c.w ? `<p class="small"><b>When:</b> ${esc(c.w)}</p>` : ""}${c.u ? `<p class="small"><b>How:</b> ${esc(c.u)}</p>` : ""}</div>`).join("");
   }).join("");
   $("#cList").innerHTML = out || "<p class='muted'>No commands match that search.</p>";
   document.querySelectorAll("[data-copy]").forEach(b => b.onclick = async () => {

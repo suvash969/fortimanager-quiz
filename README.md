@@ -9,7 +9,7 @@ About 30 minutes a day, every answer explained, and a results code that tunes th
    Tick **I'm guessing** when you are not sure (a lucky guess is still a weak spot).
 3. After a session tap **Copy new results** and paste the code into the chat. It starts with `FMGQ1:`.
 
-The **Commands** tab is a CLI cheat sheet for FortiGate and FortiManager, ordered execute, get, show, config, diagnose, with a one-line explanation for each. Tap a command to copy it.
+The **Commands** tab is a CLI cheat sheet for FortiGate, FortiManager, FortiAnalyzer, FortiSwitch and FortiAP, ordered execute, get, show, config, diagnose. Newer lists say what each command does, when to use it and how. Tap a command to copy it.
 
 The **Notes** tab opens or downloads the FortiManager study notes PDF (`notes/`).
 
