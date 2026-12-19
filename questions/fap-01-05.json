@@ -1,0 +1,597 @@
+[
+ [
+  "a01-01",
+  1,
+  "access",
+  "How do you open the CLI of a managed FortiAP from the FortiGate GUI?",
+  [
+   "WiFi and Switch Controller > Managed FortiAPs, right-click the AP, Connect to CLI",
+   "System > Administrators > Open AP console",
+   "Security Fabric > Physical Topology > AP shell",
+   "Log & Report > Wireless > CLI"
+  ],
+  [
+   0
+  ],
+  "The FortiGate opens a CLI console to the AP from the Managed FortiAPs list. Type `exit` to leave.",
+  ""
+ ],
+ [
+  "a01-02",
+  1,
+  "access",
+  "What is the default login on a FortiAP's CLI?",
+  [
+   "Username admin and no password",
+   "Username admin and password fortinet",
+   "Username root and password admin",
+   "No login is needed"
+  ],
+  [
+   0
+  ],
+  "The default CLI login is `admin` with no password. Set one with `passwd`.",
+  ""
+ ],
+ [
+  "a01-03",
+  2,
+  "access",
+  "You stage a new FortiAP directly from your PC. What do you set your PC's address to and what do you connect to?",
+  [
+   "Your PC to 192.168.1.3, then SSH to 192.168.1.2",
+   "Your PC to 10.0.0.1, then SSH to 10.0.0.2",
+   "Your PC to 192.168.0.2, then SSH to 192.168.0.1",
+   "Your PC to DHCP, then SSH to the AP's name"
+  ],
+  [
+   0
+  ],
+  "A standalone FortiAP uses 192.168.1.2 by default. Put your PC on 192.168.1.3 and make sure no DHCP server is on the cable.",
+  ""
+ ],
+ [
+  "a01-04",
+  2,
+  "access",
+  "Why must there be no DHCP server on the cable when you use the AP's default static address?",
+  [
+   "The static address only works when no DHCP server hands out an address to the AP",
+   "DHCP would erase the AP's firmware",
+   "DHCP blocks SSH on the AP",
+   "The AP refuses to boot with DHCP"
+  ],
+  [
+   0
+  ],
+  "The documented direct access method needs a private network with no DHCP server, otherwise the AP takes a DHCP address.",
+  ""
+ ],
+ [
+  "a01-05",
+  1,
+  "passwd",
+  "After running `passwd` on a FortiAP, what must you do for the password to be kept?",
+  [
+   "Save with `cfg -c`",
+   "Run `cw_diag help`",
+   "Run `fap-tech`",
+   "Nothing, it saves itself"
+  ],
+  [
+   0
+  ],
+  "Changes are only kept after `cfg -c` (commit to flash). Restart the AP so the change takes effect.",
+  ""
+ ],
+ [
+  "a01-06",
+  3,
+  "console",
+  "Console output from a FortiAP is garbled. Which command sets the console baud rate?",
+  [
+   "`cw_diag baudrate <rate>`",
+   "`cfg -a BAUD=9600`",
+   "`fap-tech baudrate`",
+   "`passwd baudrate`"
+  ],
+  [
+   0
+  ],
+  "`cw_diag baudrate` accepts 9600, 19200, 38400, 57600 or 115200.",
+  ""
+ ],
+ [
+  "a01-07",
+  2,
+  "timeout",
+  "Which command sets the idle timeout of the AP's shell in minutes?",
+  [
+   "`cw_diag admin-timeout <minutes>`",
+   "`cfg -a TIMEOUT=30`",
+   "`cw_diag uptime`",
+   "`passwd timeout`"
+  ],
+  [
+   0
+  ],
+  "`cw_diag admin-timeout 30` sets a 30 minute idle timeout.",
+  ""
+ ],
+ [
+  "a02-01",
+  1,
+  "cfg",
+  "Which command lists the FortiAP's popular settings and any that differ from the defaults?",
+  [
+   "`cfg -s`",
+   "`cfg -e`",
+   "`cfg -x`",
+   "`cfg -c`"
+  ],
+  [
+   0
+  ],
+  "`cfg -s` lists the popular variables and any not at default. `-e` exports, `-x` resets, `-c` commits.",
+  ""
+ ],
+ [
+  "a02-02",
+  1,
+  "cfg",
+  "How do you save changes made with `cfg -a` to flash?",
+  [
+   "`cfg -c`",
+   "`cfg -s`",
+   "`cfg -h`",
+   "`cfg -r`"
+  ],
+  [
+   0
+  ],
+  "`cfg -c` commits the change to flash. Without it the change is lost on reboot.",
+  ""
+ ],
+ [
+  "a02-03",
+  2,
+  "cfg",
+  "What does `cfg -x` do?",
+  [
+   "Resets the settings to factory defaults",
+   "Exports the settings",
+   "Commits the settings",
+   "Shows help"
+  ],
+  [
+   0
+  ],
+  "`cfg -x` resets to defaults. Record `cfg -s` first.",
+  ""
+ ],
+ [
+  "a02-04",
+  2,
+  "cfg",
+  "You set a variable by mistake and want to remove it. Which command?",
+  [
+   "`cfg -r <var>`",
+   "`cfg -a <var>`",
+   "`cfg -e <var>`",
+   "`cfg -c <var>`"
+  ],
+  [
+   0
+  ],
+  "`cfg -r` removes a variable from the saved settings. Then `cfg -c` to save.",
+  ""
+ ],
+ [
+  "a02-05",
+  2,
+  "cfg",
+  "How should you write a variable with `cfg -a`?",
+  [
+   "As name=value with no spaces",
+   "As name value with a space",
+   "As name:value",
+   "As two separate commands"
+  ],
+  [
+   0
+  ],
+  "The syntax is `cfg -a var=value`. See `cfg -h` for the variable names.",
+  ""
+ ],
+ [
+  "a02-06",
+  1,
+  "cfg",
+  "You want a copy of the AP's settings before making changes. Which command?",
+  [
+   "`cfg -e`",
+   "`cfg -x`",
+   "`cfg -r`",
+   "`fap-tech`"
+  ],
+  [
+   0
+  ],
+  "`cfg -e` exports the variables so you can keep a copy.",
+  ""
+ ],
+ [
+  "a02-07",
+  3,
+  "support",
+  "Fortinet support asks for diagnostic logs from an AP. Which command prints a consolidated bundle?",
+  [
+   "`fap-tech`",
+   "`cfg -s`",
+   "`cw_diag help`",
+   "`cw_diag uptime`"
+  ],
+  [
+   0
+  ],
+  "`fap-tech` shows consolidated log output for debugging. Save the output of the session.",
+  ""
+ ],
+ [
+  "a03-01",
+  1,
+  "state",
+  "Which command shows the real-time CAPWAP connection status from the AP to its controller?",
+  [
+   "`cw_diag -c acs-chan-stats`",
+   "`cw_diag -c ap-scan`",
+   "`cw_diag -c temperature`",
+   "`cw_diag -c wids`"
+  ],
+  [
+   0
+  ],
+  "The documentation describes `acs-chan-stats` as the real-time CAPWAP connection status to the AC (the controller).",
+  ""
+ ],
+ [
+  "a03-02",
+  2,
+  "state",
+  "What does `cw_diag uptime` show?",
+  [
+   "How long the AP's wireless daemon has been running",
+   "How long the AP has been powered on, exactly",
+   "How long a client has been connected",
+   "The time since the last firmware upgrade"
+  ],
+  [
+   0
+  ],
+  "The docs say: show daemon uptime. A short value means the daemon, or the whole AP, restarted recently. It is not the exact power-on time.",
+  ""
+ ],
+ [
+  "a03-03",
+  2,
+  "state",
+  "Which command shows the radio configuration parameters the AP holds?",
+  [
+   "`cw_diag -c radio-cfg`",
+   "`cw_diag -c vap-cfg`",
+   "`cw_diag -c mesh`",
+   "`cw_diag -c sta-scan`"
+  ],
+  [
+   0
+  ],
+  "`radio-cfg` shows current radio parameters in the control plane. `vap-cfg` shows the VAPs (SSIDs).",
+  ""
+ ],
+ [
+  "a03-04",
+  2,
+  "state",
+  "Which command shows the VAPs (SSIDs) configured in the AP's control plane?",
+  [
+   "`cw_diag -c vap-cfg`",
+   "`cw_diag -c radio-cfg`",
+   "`cw_diag -c darrp`",
+   "`cw_diag -c temperature`"
+  ],
+  [
+   0
+  ],
+  "`vap-cfg` shows the current VAPs (SSIDs) in the control plane. `radio-cfg` shows the radio parameters.",
+  ""
+ ],
+ [
+  "a03-05",
+  2,
+  "darrp",
+  "What does `cw_diag -c darrp` show?",
+  [
+   "The radio channel currently set by DARRP",
+   "The list of clients",
+   "The AP's CPU temperature",
+   "The mesh candidates"
+  ],
+  [
+   0
+  ],
+  "DARRP is automatic radio resource provisioning. The command shows the radio channel it has chosen.",
+  ""
+ ],
+ [
+  "a03-06",
+  1,
+  "temp",
+  "An AP reboots in a hot space. Which command shows its CPU temperature?",
+  [
+   "`cw_diag -c temperature`",
+   "`cw_diag uptime`",
+   "`cw_diag -c atf`",
+   "`cw_diag baudrate`"
+  ],
+  [
+   0
+  ],
+  "`cw_diag -c temperature` shows the CPU operating temperature.",
+  ""
+ ],
+ [
+  "a03-07",
+  3,
+  "ping",
+  "`cw_diag debug ping_ac` is off by default. What does it enable?",
+  [
+   "A ping check from the AP to its controller (AC) IP",
+   "A ping to every client",
+   "A packet capture on the radio",
+   "Logging to a TFTP server"
+  ],
+  [
+   0
+  ],
+  "It enables the AP's ping check to the AC IP and sets the check interval. Run `cw_diag help` for the exact arguments.",
+  ""
+ ],
+ [
+  "a04-01",
+  1,
+  "scan",
+  "Which command shows other APs that your AP can see, useful for finding interference or rogue APs?",
+  [
+   "`cw_diag -c ap-scan`",
+   "`cw_diag -c sta-scan`",
+   "`cw_diag -c mesh`",
+   "`cw_diag -c snmp`"
+  ],
+  [
+   0
+  ],
+  "`ap-scan` shows scanned APs. `sta-scan` shows scanned client stations.",
+  ""
+ ],
+ [
+  "a04-02",
+  2,
+  "scan",
+  "What does `cw_diag -c scan-clr-all` do?",
+  [
+   "Flushes all scanned APs, stations and ARPs so you get fresh results",
+   "Clears the AP's configuration",
+   "Disconnects every client",
+   "Resets the radios to defaults"
+  ],
+  [
+   0
+  ],
+  "It flushes all scanned APs, stations and ARPs. Re-run the scan lists afterwards for fresh results.",
+  ""
+ ],
+ [
+  "a04-03",
+  2,
+  "wids",
+  "Which command shows wireless intrusion detection results?",
+  [
+   "`cw_diag -c wids`",
+   "`cw_diag -c atf`",
+   "`cw_diag -c bonjour`",
+   "`cw_diag -c k-lan-host`"
+  ],
+  [
+   0
+  ],
+  "`cw_diag -c wids` shows scanned WIDS detections.",
+  ""
+ ],
+ [
+  "a04-04",
+  2,
+  "mesh",
+  "A mesh AP will not connect. Which command shows mesh status?",
+  [
+   "`cw_diag -c mesh`",
+   "`cw_diag -c ble-scan`",
+   "`cw_diag -c darrp`",
+   "`cw_diag -c vlan-probe-rpt`"
+  ],
+  [
+   0
+  ],
+  "`cw_diag -c mesh` shows mesh status, and `mesh-ap` shows candidate mesh APs.",
+  ""
+ ],
+ [
+  "a04-05",
+  3,
+  "vlan",
+  "How do you start a VLAN probe on a FortiAP?",
+  [
+   "`cw_diag -c vlan-probe-cmd 0 ...` (action 0 starts, 1 stops), then read `vlan-probe-rpt`",
+   "`cw_diag -c vlan-probe-rpt 0`",
+   "`cfg -a VLAN=probe`",
+   "`fap-tech vlan`"
+  ],
+  [
+   0
+  ],
+  "In `vlan-probe-cmd` action 0 starts and 1 stops the probe. Read the result with `cw_diag -c vlan-probe-rpt`.",
+  ""
+ ],
+ [
+  "a04-06",
+  3,
+  "sniff",
+  "Before you enable packet sniffing on the AP, what should you set?",
+  [
+   "The sniff server IP and port with `cw_diag sniff-cfg <ip> <port>`",
+   "The AP's password",
+   "The console baud rate",
+   "The mesh SSID"
+  ],
+  [
+   0
+  ],
+  "`sniff-cfg` sets the server that receives the sniffed packets. Then enable sniffing with `cw_diag sniff`.",
+  ""
+ ],
+ [
+  "a04-07",
+  3,
+  "dump",
+  "What does `cw_diag wlanfw-dump <tftp-ip>` do?",
+  [
+   "Uploads Target Assert logs to a TFTP server",
+   "Backs up the configuration",
+   "Upgrades the firmware from TFTP",
+   "Shows client statistics"
+  ],
+  [
+   0
+  ],
+  "It uploads the wireless firmware's Target Assert logs to a TFTP server. Support may ask for it after a radio crash.",
+  ""
+ ],
+ [
+  "a05-01",
+  1,
+  "wlac",
+  "On the FortiGate, which command lists the virtual APs (SSIDs) and the APs broadcasting each one?",
+  [
+   "`diagnose wireless-controller wlac -c vap`",
+   "`get system interface`",
+   "`diagnose wireless-controller wlac help`",
+   "`diagnose sys top`"
+  ],
+  [
+   0
+  ],
+  "`wlac -c vap` lists the VAPs with MAC, BSSID, SSID, interface and the IPs of the APs broadcasting them.",
+  ""
+ ],
+ [
+  "a05-02",
+  2,
+  "wlac",
+  "Which FortiGate command lists the options of the wireless controller debug tool?",
+  [
+   "`diagnose wireless-controller wlac help`",
+   "`get wireless-controller help`",
+   "`execute wireless-controller list`",
+   "`diagnose debug wlac`"
+  ],
+  [
+   0
+  ],
+  "`diagnose wireless-controller wlac help` lists the options.",
+  ""
+ ],
+ [
+  "a05-03",
+  3,
+  "wlac",
+  "Extended station, VAP and radio data in `wlac -d` output needs which setting?",
+  [
+   "`set ext-info-enable enable` in the wtp-profile",
+   "`set lldp enable` in the wtp-profile",
+   "`cfg -a EXT=1` on the AP",
+   "`diagnose debug enable` only"
+  ],
+  [
+   0
+  ],
+  "The extended information is controlled by `ext-info-enable` in the FortiAP profile.",
+  ""
+ ],
+ [
+  "a05-04",
+  2,
+  "reset",
+  "On the FortiGate, which command reboots a managed FortiAP?",
+  [
+   "`execute wireless-controller reset-wtp <serial>`",
+   "`diagnose wireless-controller wlac reboot`",
+   "`cfg -x`",
+   "`execute reboot ap`"
+  ],
+  [
+   0
+  ],
+  "`execute wireless-controller reset-wtp` reboots managed APs (`<serial>`, a WTP group or `all`). Using `all` reboots every AP, so avoid it in working hours.",
+  ""
+ ],
+ [
+  "a05-05",
+  2,
+  "join",
+  "An AP will not join the FortiGate. Which debug is used for the AP join process?",
+  [
+   "`diagnose debug application cw_acd`",
+   "`diagnose debug application sslvpn -1`",
+   "`diagnose debug application ike -1`",
+   "`diagnose debug application hasync -1`"
+  ],
+  [
+   0
+  ],
+  "`cw_acd` is the AP controller daemon. Run it, then `diagnose debug enable`, and finish with `diagnose debug disable` and `diagnose debug reset`.",
+  ""
+ ],
+ [
+  "a05-06",
+  1,
+  "status",
+  "Which FortiGate command shows managed FortiAP state, IP and firmware?",
+  [
+   "`get wireless-controller wtp-status`",
+   "`get system status`",
+   "`cw_diag -c mesh`",
+   "`cfg -s`"
+  ],
+  [
+   0
+  ],
+  "`get wireless-controller wtp-status` shows the managed APs from the controller side.",
+  ""
+ ],
+ [
+  "a05-07",
+  3,
+  "lldp",
+  "How do you turn on LLDP for the APs in a FortiGate AP profile?",
+  [
+   "`config wireless-controller wtp-profile`, edit the profile, `set lldp enable`",
+   "`cfg -a LLDP=1` on every AP",
+   "`config system global`, `set lldp enable`",
+   "`execute wireless-controller lldp`"
+  ],
+  [
+   0
+  ],
+  "LLDP is set in the wtp-profile. Switches can then see the AP in their LLDP neighbour output.",
+  ""
+ ]
+]

@@ -1,0 +1,716 @@
+[
+ [
+  "l01-01",
+  1,
+  "status",
+  "Which command shows the FortiAnalyzer's version, serial number, hostname and licence status?",
+  [
+   "`get system status`",
+   "`diagnose system raid status`",
+   "`execute lvm info`",
+   "`get system log settings`"
+  ],
+  [
+   0
+  ],
+  "`get system status` is the first command on a FortiAnalyzer. The others are for RAID, LVM and log settings.",
+  ""
+ ],
+ [
+  "l01-02",
+  1,
+  "performance",
+  "Which command shows CPU, memory, hard disk and flash use?",
+  [
+   "`get system performance`",
+   "`get system status`",
+   "`diagnose fortilogd lograte`",
+   "`execute top`"
+  ],
+  [
+   0
+  ],
+  "`get system performance` shows CPU, memory, hard disk (with IO statistics) and flash disk use.",
+  ""
+ ],
+ [
+  "l01-03",
+  2,
+  "reboot",
+  "What happens when you run `execute reboot` on a FortiAnalyzer?",
+  [
+   "All sessions are disconnected while it restarts",
+   "Only the log database restarts",
+   "Only the GUI restarts",
+   "Logs are deleted"
+  ],
+  [
+   0
+  ],
+  "The reboot disconnects all sessions. What a FortiGate does with logs it cannot deliver meanwhile depends on its own buffering settings.",
+  ""
+ ],
+ [
+  "l01-04",
+  2,
+  "date",
+  "Which format does `execute date` use?",
+  [
+   "mm/dd/yyyy, for example 9/29/2020",
+   "dd.mm.yyyy",
+   "yyyy-mm-dd only",
+   "Unix timestamp"
+  ],
+  [
+   0
+  ],
+  "`execute date [<date_str>]` uses the example format 9/29/2020. It is better to use NTP.",
+  ""
+ ],
+ [
+  "l01-05",
+  2,
+  "ntp",
+  "Which command shows whether the FortiAnalyzer clock is synchronised?",
+  [
+   "`diagnose system ntp status`",
+   "`get system dns`",
+   "`execute time`",
+   "`get system status`"
+  ],
+  [
+   0
+  ],
+  "`diagnose system ntp status` shows the NTP sync state. `get system ntp` shows only the settings.",
+  ""
+ ],
+ [
+  "l01-06",
+  1,
+  "process",
+  "The unit is slow. Which command shows the busiest processes?",
+  [
+   "`execute top`",
+   "`get system dns`",
+   "`execute ping`",
+   "`diagnose test connection mailserver`"
+  ],
+  [
+   0
+  ],
+  "`execute top` shows running processes. `execute iotop` shows which are using the disk.",
+  ""
+ ],
+ [
+  "l01-07",
+  3,
+  "tac",
+  "You open a Fortinet support case. Which command collects a report for support?",
+  [
+   "`execute tac report`",
+   "`execute backup logs all`",
+   "`diagnose debug info`",
+   "`execute sql-report run`"
+  ],
+  [
+   0
+  ],
+  "`execute tac report [logarchive]` collects a report for TAC. `execute tac upload` sends it and `tac cleanup` removes old ones.",
+  ""
+ ],
+ [
+  "l02-01",
+  1,
+  "logflow",
+  "A FortiGate says it sends logs but you see none. Which command lists the devices connected to the log receiving daemon?",
+  [
+   "`diagnose test application oftpd 3`",
+   "`diagnose system raid status`",
+   "`get system ha`",
+   "`execute log device logstore list`"
+  ],
+  [
+   0
+  ],
+  "`diagnose test application oftpd 3` shows connected device names and IPs for the log receiving daemon.",
+  ""
+ ],
+ [
+  "l02-02",
+  2,
+  "lograte",
+  "Which command shows the incoming log rate?",
+  [
+   "`diagnose fortilogd lograte`",
+   "`get system performance`",
+   "`diagnose sql show db-size`",
+   "`execute log-integrity`"
+  ],
+  [
+   0
+  ],
+  "`diagnose fortilogd lograte` shows the rate. Variants include `lograte-device`, `lograte-adom`, `lograte-total` and `lograte-type`.",
+  ""
+ ],
+ [
+  "l02-03",
+  2,
+  "lograte",
+  "You want to find the noisiest device. Which command fits?",
+  [
+   "`diagnose fortilogd lograte-device`",
+   "`diagnose fortilogd lograte-adom`",
+   "`diagnose system disk info`",
+   "`execute iotop`"
+  ],
+  [
+   0
+  ],
+  "`lograte-device [filter]` shows the log rate per device. `lograte-adom` is per ADOM.",
+  ""
+ ],
+ [
+  "l02-04",
+  2,
+  "devices",
+  "Which command lists the devices in the device database and their state?",
+  [
+   "`diagnose dvm device list`",
+   "`get system admin user`",
+   "`diagnose system route list`",
+   "`execute sensor list`"
+  ],
+  [
+   0
+  ],
+  "`diagnose dvm device list <device> <vdom>` lists devices. `diagnose dvm adom list` lists ADOMs.",
+  ""
+ ],
+ [
+  "l02-05",
+  3,
+  "fgfm",
+  "Which command lists FGFM sessions to managed FortiGates?",
+  [
+   "`diagnose fgfm session-list`",
+   "`execute fgfm`",
+   "`get system csf`",
+   "`diagnose sniffer packet`"
+  ],
+  [
+   0
+  ],
+  "`diagnose fgfm session-list` shows the management tunnels.",
+  ""
+ ],
+ [
+  "l02-06",
+  3,
+  "debug",
+  "How do you filter oftpd debug to one device?",
+  [
+   "`diagnose debug application oftpd <level> <ip|serial|name>`",
+   "`diagnose debug application oftpd -1 all`",
+   "`execute log device permissions`",
+   "`diagnose test connection syslogserver`"
+  ],
+  [
+   0
+  ],
+  "The device filter is an IPv4 address, serial or name after the level. Use level 0 to 8, then `diagnose debug enable`, and finish with `disable` and `reset`.",
+  ""
+ ],
+ [
+  "l02-07",
+  2,
+  "forward",
+  "Which command shows log forwarding settings?",
+  [
+   "`get system log-forward`",
+   "`get system backup all-settings`",
+   "`get system ntp`",
+   "`get system snmp sysinfo`"
+  ],
+  [
+   0
+  ],
+  "`get system log-forward [id]` shows how logs are forwarded to another FortiAnalyzer or server.",
+  ""
+ ],
+ [
+  "l03-01",
+  1,
+  "disk",
+  "Which command shows the health of the disks on a hardware FortiAnalyzer?",
+  [
+   "`diagnose system disk health`",
+   "`execute lvm info`",
+   "`get system loglimits`",
+   "`execute iotop`"
+  ],
+  [
+   0
+  ],
+  "`diagnose system disk health` shows the SMART health status. It works on hardware models only.",
+  ""
+ ],
+ [
+  "l03-02",
+  2,
+  "disk",
+  "On a FortiAnalyzer VM, which `diagnose system disk` command works?",
+  [
+   "`diagnose system disk usage`",
+   "`diagnose system disk health`",
+   "`diagnose system disk info`",
+   "`diagnose system disk errors`"
+  ],
+  [
+   0
+  ],
+  "A VM only supports `diagnose system disk usage`. The others need hardware.",
+  ""
+ ],
+ [
+  "l03-03",
+  2,
+  "quota",
+  "How do you limit the disk space used by one device's logs?",
+  [
+   "`execute log device disk-quota <device-id> <value>`",
+   "`execute log device permissions <device-id> quota`",
+   "`config system log settings`, `set quota`",
+   "`diagnose auto-delete log-files`"
+  ],
+  [
+   0
+  ],
+  "`execute log device disk-quota <device-id> <value>` sets the quota in MB. `All` can be used for every device.",
+  ""
+ ],
+ [
+  "l03-04",
+  3,
+  "perm",
+  "Which are valid permissions for `execute log device permissions`?",
+  [
+   "all, logs, content, quar, ips",
+   "read, write, delete",
+   "admin, user, guest",
+   "on, off, auto"
+  ],
+  [
+   0
+  ],
+  "The permissions are all, logs, content, quar and ips. Use `All` as the device ID for every device.",
+  ""
+ ],
+ [
+  "l03-05",
+  2,
+  "raid",
+  "On a hardware FortiAnalyzer, which command shows RAID state?",
+  [
+   "`diagnose system raid status`",
+   "`execute lvm info`",
+   "`get system performance`",
+   "`diagnose sql process list`"
+  ],
+  [
+   0
+  ],
+  "`diagnose system raid status` is for hardware RAID models. `execute lvm info` is for VM models.",
+  ""
+ ],
+ [
+  "l03-06",
+  3,
+  "format",
+  "Which statement about `execute format disk` is correct?",
+  [
+   "It erases device settings and images, databases and log data, and keeps the IP address and routing",
+   "It only deletes old logs",
+   "It keeps all the logs",
+   "It works the same in an HA cluster"
+  ],
+  [
+   0
+  ],
+  "It is a standalone-only command that erases the settings, images, databases and logs. It asks for confirmation. Back up first.",
+  ""
+ ],
+ [
+  "l03-07",
+  2,
+  "lvm",
+  "Which command shows logical volume information on a FortiAnalyzer VM?",
+  [
+   "`execute lvm info`",
+   "`diagnose system raid hwinfo`",
+   "`execute raid add-disk`",
+   "`get system loglimits`"
+  ],
+  [
+   0
+  ],
+  "`execute lvm info` is for VM models. `execute lvm extend` extends the volume after you add disk.",
+  ""
+ ],
+ [
+  "l04-01",
+  2,
+  "rebuild",
+  "What does `execute sql-local rebuild-db` do?",
+  [
+   "Removes the SQL database and rebuilds it from the stored logs, then reboots",
+   "Deletes all logs",
+   "Backs up the SQL database",
+   "Only restarts the report daemon"
+  ],
+  [
+   0
+  ],
+  "The database is rebuilt from log data and the unit reboots. FortiView, Log View, Event Management and Reports are unavailable until it finishes.",
+  ""
+ ],
+ [
+  "l04-02",
+  2,
+  "rebuild",
+  "How do you check the progress of an SQL database rebuild?",
+  [
+   "`diagnose sql status rebuild-db`",
+   "`diagnose sql show db-size`",
+   "`execute sql-report list`",
+   "`diagnose report status`"
+  ],
+  [
+   0
+  ],
+  "`diagnose sql status rebuild-db` shows the rebuild state.",
+  ""
+ ],
+ [
+  "l04-03",
+  1,
+  "reports",
+  "Which command lists the reports in an ADOM?",
+  [
+   "`execute sql-report list <adom>`",
+   "`diagnose report status`",
+   "`get system report setting`",
+   "`execute sql-report run <adom>`"
+  ],
+  [
+   0
+  ],
+  "`execute sql-report list <adom>` lists them. `run` runs a report schedule once.",
+  ""
+ ],
+ [
+  "l04-04",
+  2,
+  "reports",
+  "A report seems stuck. Which command shows pending and running reports?",
+  [
+   "`diagnose report status`",
+   "`execute sql-report list-fonts`",
+   "`diagnose sql show db-size`",
+   "`get system report setting`"
+  ],
+  [
+   0
+  ],
+  "`diagnose report status [pending | running]` shows queued and running reports.",
+  ""
+ ],
+ [
+  "l04-05",
+  2,
+  "sqlproc",
+  "Reports are slow. Which command lists the SQL queries that are running?",
+  [
+   "`diagnose sql process list`",
+   "`diagnose sql show db-size`",
+   "`execute sql-query-dataset`",
+   "`diagnose test search list`"
+  ],
+  [
+   0
+  ],
+  "`diagnose sql process list` lists them. `diagnose sql process kill <pid>` stops one.",
+  ""
+ ],
+ [
+  "l04-06",
+  3,
+  "query",
+  "`execute sql-query-generic <sql>` is used to...",
+  [
+   "Run an SQL statement against the log database",
+   "Rebuild the database",
+   "Create a report schedule",
+   "Restore logs from a backup"
+  ],
+  [
+   0
+  ],
+  "The SQL statement is the argument (`execute sql-query-generic <string>`). Best practice, not from the manual: use read-only SELECT queries in a quiet period.",
+  ""
+ ],
+ [
+  "l04-07",
+  3,
+  "size",
+  "Which command shows the size of the SQL database?",
+  [
+   "`diagnose sql show db-size`",
+   "`get system loglimits`",
+   "`diagnose system disk info`",
+   "`execute lvm info`"
+  ],
+  [
+   0
+  ],
+  "`diagnose sql show db-size` shows the database size.",
+  ""
+ ],
+ [
+  "l05-01",
+  1,
+  "backup",
+  "Which command backs up the FortiAnalyzer configuration to a server?",
+  [
+   "`execute backup all-settings ftp|scp|sftp ...`",
+   "`execute backup logs all`",
+   "`execute migrate all-settings`",
+   "`execute tac report`"
+  ],
+  [
+   0
+  ],
+  "`execute backup all-settings` backs up the configuration. `backup logs` backs up logs, which is a different thing.",
+  ""
+ ],
+ [
+  "l05-02",
+  2,
+  "backup",
+  "What does the optional encryption password on `execute backup all-settings` do?",
+  [
+   "Protects the backup file",
+   "Encrypts the logs on disk",
+   "Sets the admin password",
+   "Signs the firmware"
+  ],
+  [
+   0
+  ],
+  "The backup can be protected with an encryption password. Use the same one when you restore.",
+  ""
+ ],
+ [
+  "l05-03",
+  3,
+  "restore",
+  "What does `execute restore all-settings` replace?",
+  [
+   "All current settings, including admin accounts and passwords",
+   "Only the interface settings",
+   "Only the log settings",
+   "Nothing until you reboot manually"
+  ],
+  [
+   0
+  ],
+  "It replaces all settings, disconnects all sessions and restarts. Back up first.",
+  ""
+ ],
+ [
+  "l05-04",
+  2,
+  "reset",
+  "You want to reset the unit but stay reachable. Which command keeps IP and routing?",
+  [
+   "`execute reset all-except-ip`",
+   "`execute reset all-settings`",
+   "`execute format disk`",
+   "`execute shutdown`"
+  ],
+  [
+   0
+  ],
+  "`all-except-ip` keeps the current IP address and route information. `all-settings` erases the IPs as well.",
+  ""
+ ],
+ [
+  "l05-05",
+  2,
+  "ha",
+  "Which command shows the state of a FortiAnalyzer HA cluster?",
+  [
+   "`diagnose ha status`",
+   "`diagnose system raid status`",
+   "`get system performance`",
+   "`diagnose license update`"
+  ],
+  [
+   0
+  ],
+  "`diagnose ha status` shows the HA state.",
+  ""
+ ],
+ [
+  "l05-06",
+  3,
+  "vmlic",
+  "A new FortiAnalyzer VM needs a licence. Which command applies a licence token?",
+  [
+   "`execute vm-license <token>`",
+   "`execute factory-license <key>`",
+   "`execute api-user generate-key`",
+   "`execute add-on-license`"
+  ],
+  [
+   0
+  ],
+  "`execute vm-license <token>` applies a VM licence token. `execute add-vm-license` installs a licence file. `factory-license` is a hidden command for keys from Fortinet.",
+  ""
+ ],
+ [
+  "l05-07",
+  3,
+  "image",
+  "You are upgrading FortiAnalyzer firmware by TFTP. Which command?",
+  [
+   "`execute restore image tftp <file> <ip>`",
+   "`execute backup image tftp`",
+   "`execute bootimage tftp`",
+   "`execute migrate image`"
+  ],
+  [
+   0
+  ],
+  "`execute restore image` loads the firmware, and the unit reboots. Back up first.",
+  ""
+ ],
+ [
+  "l06-01",
+  1,
+  "ping",
+  "Which command tests reachability from the FortiAnalyzer to a FortiGate?",
+  [
+   "`execute ping <ip|hostname>`",
+   "`diagnose test ping`",
+   "`get system ping`",
+   "`execute test connection`"
+  ],
+  [
+   0
+  ],
+  "`execute ping` sends ICMP echo from the FortiAnalyzer. IPv6 uses `execute ping6`.",
+  ""
+ ],
+ [
+  "l06-02",
+  2,
+  "route",
+  "A default route on a FortiAnalyzer needs which destination in `config system route`?",
+  [
+   "`set dst 0.0.0.0 0.0.0.0`",
+   "`set dst default`",
+   "`set dst 255.255.255.255`",
+   "`set dst any`"
+  ],
+  [
+   0
+  ],
+  "A default route uses `set dst 0.0.0.0 0.0.0.0` with a gateway and device.",
+  ""
+ ],
+ [
+  "l06-03",
+  2,
+  "iface",
+  "Which `config system interface` setting lists the services allowed on an interface?",
+  [
+   "`set allowaccess`",
+   "`set services`",
+   "`set permit`",
+   "`set access-list`"
+  ],
+  [
+   0
+  ],
+  "Use `set allowaccess ping https ssh` and allow only what you need.",
+  ""
+ ],
+ [
+  "l06-04",
+  2,
+  "sniffer",
+  "Which command captures packets to see whether a FortiGate's FGFM traffic arrives?",
+  [
+   "`diagnose sniffer packet port1 'tcp port 541' ...`",
+   "`diagnose test connection fortianalyzer`",
+   "`execute ping`",
+   "`diagnose fmnetwork arp list`"
+  ],
+  [
+   0
+  ],
+  "A sniffer on the interface with the filter `tcp port 541` shows FGFM traffic. Stop with Ctrl+C.",
+  ""
+ ],
+ [
+  "l06-05",
+  3,
+  "admin",
+  "How do you limit where an administrator can log in from?",
+  [
+   "Set `trusthost1` (and more) on the admin user",
+   "Set a longer password",
+   "Set the console baud rate",
+   "Disable the admin profile"
+  ],
+  [
+   0
+  ],
+  "`set trusthost1 <ip> <mask>` limits the addresses the admin can log in from.",
+  ""
+ ],
+ [
+  "l06-06",
+  3,
+  "debug",
+  "What is the right order to finish a debug session?",
+  [
+   "`diagnose debug disable`, then `diagnose debug reset`",
+   "`diagnose debug enable`, then `execute reboot`",
+   "Close the terminal only",
+   "`diagnose debug reset` before `disable` is required"
+  ],
+  [
+   0
+  ],
+  "Turn debug off with `diagnose debug disable`, then clear the settings with `diagnose debug reset`.",
+  ""
+ ],
+ [
+  "l06-07",
+  3,
+  "apikey",
+  "Which command creates an API key for an API user on a FortiAnalyzer?",
+  [
+   "`execute api-user generate-key <name>`",
+   "`config system admin api-key`",
+   "`execute certificate local generate`",
+   "`diagnose system admin-session list`"
+  ],
+  [
+   0
+  ],
+  "`execute api-user generate-key <name>` generates the key. Copy it and store it safely.",
+  ""
+ ]
+]

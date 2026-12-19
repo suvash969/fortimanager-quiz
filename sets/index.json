@@ -28,5 +28,23 @@
   "title": "PowerShell level check",
   "file": "sets/ps-level-check.json",
   "count": 42
+ },
+ {
+  "id": "fsw-level-check",
+  "title": "FortiSwitch level check",
+  "file": "sets/fsw-level-check.json",
+  "count": 42
+ },
+ {
+  "id": "fap-level-check",
+  "title": "FortiAP level check",
+  "file": "sets/fap-level-check.json",
+  "count": 35
+ },
+ {
+  "id": "faz-level-check",
+  "title": "FortiAnalyzer level check",
+  "file": "sets/faz-level-check.json",
+  "count": 42
  }
 ]

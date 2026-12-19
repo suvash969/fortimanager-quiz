@@ -1,0 +1,716 @@
+[
+ [
+  "s01-01",
+  1,
+  "status",
+  "Which command shows a FortiSwitch's firmware version and serial number?",
+  [
+   "`get system status`",
+   "`show version`",
+   "`diagnose switch version`",
+   "`execute revision`"
+  ],
+  [
+   0
+  ],
+  "`get system status` shows firmware version, build, serial number and more. `execute revision` manages configuration and image files, and the others are not FortiSwitchOS commands.",
+  ""
+ ],
+ [
+  "s01-02",
+  1,
+  "fortilink",
+  "You run `execute switch-controller get-conn-status` on a FortiSwitch. What does it tell you?",
+  [
+   "The status of the FortiLink connection to the managing FortiGate",
+   "The status of every port on the switch",
+   "Whether the switch has the latest firmware",
+   "The list of devices plugged into the switch"
+  ],
+  [
+   0
+  ],
+  "It shows the FortiLink connection status and is valid only when a FortiGate manages the switch.",
+  ""
+ ],
+ [
+  "s01-03",
+  2,
+  "hardware",
+  "Which command shows hardware details of a FortiSwitch such as ASIC version, CPU type, memory and flash size?",
+  [
+   "`get hardware status`",
+   "`get system performance status`",
+   "`get system status`",
+   "`diagnose sys firmware info`"
+  ],
+  [
+   0
+  ],
+  "`get hardware status` reports the ASIC version, CPU type, memory and flash size. `get system performance status` shows CPU and memory use, `get system status` shows firmware and serial number, and `diagnose sys firmware info` checks image signatures.",
+  ""
+ ],
+ [
+  "s01-04",
+  2,
+  "performance",
+  "A switch feels slow. Which command shows CPU, memory and uptime?",
+  [
+   "`get system performance status`",
+   "`get hardware status`",
+   "`diagnose switch physical-ports summary`",
+   "`get system arp`"
+  ],
+  [
+   0
+  ],
+  "`get system performance status` gives CPU, memory and uptime. `get hardware status` shows hardware facts such as ASIC and flash.",
+  ""
+ ],
+ [
+  "s01-05",
+  2,
+  "config-save",
+  "`cfg-save` is left at its default on a FortiSwitch. What does `execute cfg save` do?",
+  [
+   "Nothing, because the default automatic mode already saves changes as you make them",
+   "It saves the config and reboots the switch",
+   "It backs up the config to a TFTP server",
+   "It restores the last saved config"
+  ],
+  [
+   0
+  ],
+  "In the default automatic mode every change is saved as you make it. `execute cfg save` matters only in manual or revert mode.",
+  ""
+ ],
+ [
+  "s01-06",
+  3,
+  "fortilink",
+  "A new inter-switch link will not come up after a swap. Which command re-authenticates FortiLink secured fabric peers on a port?",
+  [
+   "`execute fortilink-auth reauth physical-port <port>`",
+   "`execute fortilink-auth clearstat physical-port <port>`",
+   "`execute 802-1x clear interface <port>`",
+   "`diagnose switch fortilink-auth status <port>`"
+  ],
+  [
+   0
+  ],
+  "`reauth` re-authenticates the peer. `clearstat` only clears statistics, `802-1x clear` is for 802.1X sessions, and `status` only displays state.",
+  ""
+ ],
+ [
+  "s01-07",
+  3,
+  "backup",
+  "Which command backs up a FortiSwitch configuration to a TFTP server?",
+  [
+   "`execute backup config tftp <file> <server-ip>`",
+   "`execute upload config tftp <server-ip> <file>`",
+   "`diagnose backup config tftp <file>`",
+   "`execute cfg save tftp <file>`"
+  ],
+  [
+   0
+  ],
+  "`execute backup config` supports flash, FTP, SFTP and TFTP. `execute cfg save` only saves the running config in manual or revert mode.",
+  ""
+ ],
+ [
+  "s02-01",
+  1,
+  "ports",
+  "Which command gives a one-line summary per port: status, VLAN, speed and duplex?",
+  [
+   "`diagnose switch physical-ports summary`",
+   "`get system interface physical`",
+   "`diagnose switch mac-address list`",
+   "`get switch lldp neighbors-summary`"
+  ],
+  [
+   0
+  ],
+  "`diagnose switch physical-ports summary [<port>]` lists status, VLAN, duplex and speed. `get system interface physical` lists information about the physical network interfaces, not a per-port VLAN and speed summary.",
+  ""
+ ],
+ [
+  "s02-02",
+  2,
+  "ports",
+  "A copper link is down and you suspect the cable. Which command runs a cable test?",
+  [
+   "`diagnose switch physical-ports cable-diag <port>`",
+   "`execute ping-options df-bit yes`",
+   "`diagnose switch physical-ports led-flash 5`",
+   "`diagnose switch physical-ports mapping`"
+  ],
+  [
+   0
+  ],
+  "`cable-diag` runs a TDR (time-domain reflectometer) test on the port. `led-flash` only flashes the LEDs.",
+  ""
+ ],
+ [
+  "s02-03",
+  1,
+  "ports",
+  "You must find the right switch in a crowded rack. Which command helps?",
+  [
+   "`diagnose switch physical-ports led-flash 5`",
+   "`diagnose sys fan status`",
+   "`execute poe-reset 5`",
+   "`diagnose switch physical-ports mapping`"
+  ],
+  [
+   0
+  ],
+  "`led-flash` flashes all port LEDs for 5, 15, 30 or 60 minutes. `disable` stops it.",
+  ""
+ ],
+ [
+  "s02-04",
+  2,
+  "counters",
+  "To read port error counters, which command can hide the counters that are zero?",
+  [
+   "`diagnose switch physical-ports port-stats non-zero`",
+   "`diagnose switch physical-ports list non-zero`",
+   "`get switch physical-port non-zero`",
+   "`diagnose sys top non-zero`"
+  ],
+  [
+   0
+  ],
+  "`port-stats [<port_list> | non-zero]` lists counters, and `non-zero` hides the empty ones.",
+  ""
+ ],
+ [
+  "s02-05",
+  3,
+  "counters",
+  "You cleared counters with `diagnose switch physical-ports stats clear-local`. Which command should you use to read them afterwards?",
+  [
+   "`diagnose switch physical-ports stats list`",
+   "`diagnose switch physical-ports cable-diag`",
+   "`diagnose switch physical-ports datarate`",
+   "`get switch interface`"
+  ],
+  [
+   0
+  ],
+  "`stats clear-local` deletes the received and transmitted statistics for the local session only, and `stats list` shows them. `datarate` shows packets and rate.",
+  ""
+ ],
+ [
+  "s02-06",
+  2,
+  "optics",
+  "A fibre link will not come up. Which command shows information about the SFP modules?",
+  [
+   "`get switch modules summary`",
+   "`diagnose switch physical-ports cable-diag`",
+   "`get switch interface`",
+   "`diagnose sys pcb temp`"
+  ],
+  [
+   0
+  ],
+  "`get switch modules {detail|limits|status|summary} [<port>]` shows module information. `cable-diag` is for copper.",
+  ""
+ ],
+ [
+  "s02-07",
+  3,
+  "guard",
+  "A port was shut down by flap guard and you have fixed the cable. How do you bring it back?",
+  [
+   "`execute flapguard reset <port>`",
+   "`execute loop-guard reset <port>`",
+   "`execute poe-reset <port>`",
+   "`diagnose flapguard status`"
+  ],
+  [
+   0
+  ],
+  "`execute flapguard reset <port>` resets a port that flap guard triggered. `loop-guard reset` is for loop guard, and `diagnose flapguard status` only shows state.",
+  ""
+ ],
+ [
+  "s03-01",
+  1,
+  "mac-table",
+  "Which command shows which MAC address is on which port and VLAN?",
+  [
+   "`diagnose switch mac-address list`",
+   "`get system arp`",
+   "`get switch vlan`",
+   "`diagnose ip arp list`"
+  ],
+  [
+   0
+  ],
+  "`diagnose switch mac-address list` is the switch MAC table. `get system arp` is the ARP table of the switch's own management interface.",
+  ""
+ ],
+ [
+  "s03-02",
+  2,
+  "mac-table",
+  "A device moved to another port but traffic still goes to the old one. What is the least disruptive fix?",
+  [
+   "Clear its MAC entry, for example `execute mac clear by-mac-address <mac>`",
+   "Reboot the switch",
+   "Factory reset the switch",
+   "Run `execute ssh-regen-keys`"
+  ],
+  [
+   0
+  ],
+  "`execute mac clear` clears all entries or those by interface, MAC address or VLAN. A reboot or factory reset would also clear them but is far too disruptive.",
+  ""
+ ],
+ [
+  "s03-03",
+  2,
+  "vlan",
+  "When you configure `set allowed-vlans` and `set native-vlan` on a port, what must be true first?",
+  [
+   "The VLANs must already exist (config switch vlan)",
+   "The port must be shut down",
+   "The switch must be managed by a FortiGate",
+   "The VLANs must be in an STP instance"
+  ],
+  [
+   0
+  ],
+  "The VLAN must exist first. `native-vlan` is the untagged VLAN and `allowed-vlans` is the list of VLANs permitted on the port.",
+  ""
+ ],
+ [
+  "s03-04",
+  2,
+  "stp",
+  "To make a particular switch the STP root, what do you do with its priority?",
+  [
+   "Set a lower number",
+   "Set a higher number",
+   "Set it to 0 on every switch",
+   "Leave it at the default"
+  ],
+  [
+   0
+  ],
+  "The lowest priority wins the root election. The default is 32768.",
+  ""
+ ],
+ [
+  "s03-05",
+  3,
+  "stp",
+  "Which of these is a valid STP priority on a FortiSwitch?",
+  [
+   "4096",
+   "5000",
+   "10000",
+   "40000"
+  ],
+  [
+   0
+  ],
+  "Priority must be a multiple of 4096, for example 4096, 8192 or 32768 (the default). 5000, 10000 and 40000 are not multiples.",
+  ""
+ ],
+ [
+  "s03-06",
+  2,
+  "stp",
+  "A port went down after someone plugged in an unexpected switch. Which command shows BPDU guard state?",
+  [
+   "`diagnose bpdu-guard display status`",
+   "`diagnose loop-guard status`",
+   "`diagnose flapguard status`",
+   "`get switch vlan`"
+  ],
+  [
+   0
+  ],
+  "`diagnose bpdu-guard display status` shows the STP BPDU guard state. Loop guard and flap guard are different protections.",
+  ""
+ ],
+ [
+  "s03-07",
+  3,
+  "lldp",
+  "How do you see what is connected to each port using LLDP?",
+  [
+   "`get switch lldp neighbors-summary`",
+   "`get switch lldp neighbors-detail` with no port",
+   "`diagnose switch mac-address list`",
+   "`get system arp`"
+  ],
+  [
+   0
+  ],
+  "`neighbors-summary` lists all neighbours. `neighbors-detail` needs a physical port name.",
+  ""
+ ],
+ [
+  "s04-01",
+  1,
+  "trunk",
+  "Which command shows the state of trunks and their members?",
+  [
+   "`diagnose switch trunk summary`",
+   "`get system interface physical`",
+   "`diagnose switch mac-address list`",
+   "`get switch vlan`"
+  ],
+  [
+   0
+  ],
+  "`diagnose switch trunk summary [<trunk_name>]` shows the live state. `diagnose switch trunk list` gives more detail.",
+  ""
+ ],
+ [
+  "s04-02",
+  2,
+  "trunk",
+  "A trunk is configured with `config switch trunk`. How do you add ports to it?",
+  [
+   "With `set members <port> <port>`",
+   "With `set ports`",
+   "With `set native-vlan`",
+   "With `execute trunk add`"
+  ],
+  [
+   0
+  ],
+  "Trunk members are set with `set members`. Both ends must match.",
+  ""
+ ],
+ [
+  "s04-03",
+  2,
+  "trunk",
+  "Which command shows only which trunks have been configured for link aggregation?",
+  [
+   "`get switch trunk`",
+   "`diagnose sys top`",
+   "`get switch lldp neighbors-summary`",
+   "`diagnose switch pdu-counters list`"
+  ],
+  [
+   0
+  ],
+  "`get switch trunk` shows the configured trunks. For live state use `diagnose switch trunk summary`.",
+  ""
+ ],
+ [
+  "s04-04",
+  3,
+  "mclag",
+  "Which command shows information for one MCLAG trunk?",
+  [
+   "`diagnose switch mclag list <trunk_name>`",
+   "`diagnose switch mclag` with no keyword",
+   "`get switch trunk mclag`",
+   "`execute mclag status`"
+  ],
+  [
+   0
+  ],
+  "`diagnose switch mclag list <trunk_name>` shows information for one MCLAG trunk. Other subcommands are `icl`, `clear-stats` and `peer-consistency-check`.",
+  ""
+ ],
+ [
+  "s04-05",
+  3,
+  "mclag",
+  "What does `diagnose switch mclag peer-consistency-check` help with?",
+  [
+   "Checking that the two MCLAG peers are configured consistently",
+   "Clearing MCLAG statistics",
+   "Listing MAC addresses",
+   "Resetting the inter-chassis link"
+  ],
+  [
+   0
+  ],
+  "It checks that the MCLAG pair agrees. `clear-stats` clears statistics instead.",
+  ""
+ ],
+ [
+  "s04-06",
+  2,
+  "pdu",
+  "To see whether protocol packets such as STP, LACP and LLDP arrive on ports, which command do you use?",
+  [
+   "`diagnose switch pdu-counters list`",
+   "`diagnose switch trunk list`",
+   "`diagnose switch physical-ports led-flash 5`",
+   "`get switch lldp neighbors-summary`"
+  ],
+  [
+   0
+  ],
+  "`diagnose switch pdu-counters list` shows non-zero protocol packet counters per port. `clear` resets them.",
+  ""
+ ],
+ [
+  "s04-07",
+  3,
+  "troubleshoot",
+  "One member of a trunk carries no traffic. Which first check fits best?",
+  [
+   "`diagnose switch trunk summary` for the trunk, and the same on the other end",
+   "Factory reset the switch",
+   "`execute ssh-regen-keys`",
+   "`execute set-next-reboot secondary`"
+  ],
+  [
+   0
+  ],
+  "Check the live trunk state on both ends. A member that is not active points to a LACP or cabling mismatch.",
+  ""
+ ],
+ [
+  "s05-01",
+  1,
+  "poe",
+  "A PoE device is hung and needs a power cycle without visiting. Which command resets PoE on one port?",
+  [
+   "`execute poe-reset port5`",
+   "`execute reboot`",
+   "`diagnose switch poe status port5`",
+   "`get switch poe inline`"
+  ],
+  [
+   0
+  ],
+  "`execute poe-reset <port>` power-cycles PoE on that port. The device reboots.",
+  ""
+ ],
+ [
+  "s05-02",
+  2,
+  "poe",
+  "Which command shows PoE detail for a single port?",
+  [
+   "`diagnose switch poe status <port>`",
+   "`get switch poe inline`",
+   "`diagnose sys psu status`",
+   "`diagnose switch physical-ports summary`"
+  ],
+  [
+   0
+  ],
+  "`diagnose switch poe status <port>` shows one port. `get switch poe inline` shows the PoE functions of the switch as a whole.",
+  ""
+ ],
+ [
+  "s05-03",
+  2,
+  "8021x",
+  "Which command shows the 802.1X authentication state of a port?",
+  [
+   "`diagnose switch 802-1x status [<port>]`",
+   "`get switch acl`",
+   "`diagnose bpdu-guard display status`",
+   "`diagnose switch mac-address list`"
+  ],
+  [
+   0
+  ],
+  "`diagnose switch 802-1x status` shows the state. `execute 802-1x clear interface` clears the authorised sessions.",
+  ""
+ ],
+ [
+  "s05-04",
+  2,
+  "sticky",
+  "What does `execute sticky-mac save all` do?",
+  [
+   "Saves the learned sticky MACs into the switch configuration",
+   "Learns new sticky MACs",
+   "Deletes all learned MACs",
+   "Backs up the config to flash"
+  ],
+  [
+   0
+  ],
+  "It writes the dynamically learned sticky MACs into the saved configuration. `delete-unsaved` removes the ones you did not save.",
+  ""
+ ],
+ [
+  "s05-05",
+  3,
+  "storm",
+  "Storm control on a FortiSwitch limits which kinds of traffic?",
+  [
+   "Broadcast, unknown-multicast and unknown-unicast",
+   "Only TCP traffic",
+   "Only management traffic",
+   "Only traffic on trunks"
+  ],
+  [
+   0
+  ],
+  "Storm control limits broadcast, unknown-multicast and unknown-unicast, with a rate in packets per second.",
+  ""
+ ],
+ [
+  "s05-06",
+  2,
+  "admin",
+  "Another administrator's session must be ended. Which command does it?",
+  [
+   "`execute disconnect-admin-session <index>`",
+   "`execute reboot`",
+   "`get system admin status`",
+   "`execute ssh-regen-keys`"
+  ],
+  [
+   0
+  ],
+  "`execute disconnect-admin-session` logs another admin out. Use `?` to list sessions and their indexes.",
+  ""
+ ],
+ [
+  "s05-07",
+  3,
+  "ssh",
+  "What happens when you run `execute ssh-regen-keys`?",
+  [
+   "The SSH server restarts and current SSH connections drop",
+   "Only the admin password changes",
+   "Nothing is visible to administrators",
+   "The switch reboots"
+  ],
+  [
+   0
+  ],
+  "The SSH host keys are regenerated, the SSH server restarts and current sessions are disconnected. Admins will see a changed host key warning.",
+  ""
+ ],
+ [
+  "s06-01",
+  1,
+  "ping",
+  "Which command lets you ping from the switch itself?",
+  [
+   "`execute ping <ip>`",
+   "`diagnose ping <ip>`",
+   "`get system ping <ip>`",
+   "`execute test connection <ip>`"
+  ],
+  [
+   0
+  ],
+  "`execute ping` sends ICMP echo from the switch. `execute ping-options` sets options such as data size and DF bit.",
+  ""
+ ],
+ [
+  "s06-02",
+  2,
+  "mtu",
+  "How would you test a 1500-byte path from the switch?",
+  [
+   "Use `execute ping-options` to set data-size 1472 and df-bit yes, then ping",
+   "Use `diagnose sys top`",
+   "Use `get system arp`",
+   "Use `execute poe-reset`"
+  ],
+  [
+   0
+  ],
+  "1472 bytes of data plus 28 bytes of headers makes 1500. The DF bit stops fragmentation, so a failure shows the path MTU is smaller.",
+  ""
+ ],
+ [
+  "s06-03",
+  2,
+  "firmware",
+  "You want new firmware downloaded now but rebooted later. Which command fits?",
+  [
+   "`execute stage image tftp <file> <server-ip>`",
+   "`execute restore image tftp <file> <server-ip>`",
+   "`execute set-next-reboot primary`",
+   "`execute cfg save`"
+  ],
+  [
+   0
+  ],
+  "`execute stage image` downloads and stages without restarting. `execute restore image` changes the firmware and reboots.",
+  ""
+ ],
+ [
+  "s06-04",
+  2,
+  "firmware",
+  "After an upgrade you want the next boot to use the other firmware partition. Which command?",
+  [
+   "`execute set-next-reboot secondary`",
+   "`execute cfg reload`",
+   "`execute factoryreset`",
+   "`execute revision list config`"
+  ],
+  [
+   0
+  ],
+  "`execute set-next-reboot <primary | secondary>` picks the flash partition for the next reboot. Image rotation must be off first.",
+  ""
+ ],
+ [
+  "s06-05",
+  1,
+  "factory",
+  "What does `execute factoryreset` do?",
+  [
+   "Resets the configuration to factory defaults",
+   "Reboots without changing config",
+   "Clears only the MAC table",
+   "Restores the last backup"
+  ],
+  [
+   0
+  ],
+  "It resets the config to factory defaults, so back up first.",
+  ""
+ ],
+ [
+  "s06-06",
+  3,
+  "debug",
+  "You finished debugging on a switch. What is the right way to stop?",
+  [
+   "`diagnose debug disable`, then reset the debug settings",
+   "Just close the SSH session and leave debug on",
+   "`execute reboot`",
+   "`diagnose debug enable`"
+  ],
+  [
+   0
+  ],
+  "Always turn debug off (`diagnose debug disable`) and clear settings with `diagnose debug reset`.",
+  ""
+ ],
+ [
+  "s06-07",
+  3,
+  "sniffer",
+  "How do you stop a `diagnose sniffer packet` capture early?",
+  [
+   "Press Ctrl+C",
+   "Type `exit` while it runs",
+   "Run `execute reboot`",
+   "Wait for it to timeout after one minute"
+  ],
+  [
+   0
+  ],
+  "The capture ends when the packet count is reached or you press Ctrl+C. Use a filter and a count to limit it.",
+  ""
+ ]
+]
