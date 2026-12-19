@@ -191,6 +191,9 @@ const CHAP = {"01":"Intro & initial setup","02":"Administration & ADOMs","03":"D
  "z01":"Start & context","z02":"VNets & addressing","z03":"NSGs & firewalls","z04":"Routing & BGP","z05":"Gateways, VPN & services","z06":"Network Watcher & changes"};
 const bookRef = (p) => (/^Lab/.test(p) ? "" : "Book ") + esc(p);
 const chapName = (c) => c[0] === "g" ? "FortiGate ch " + c.slice(1) : c[0] === "p" ? "PowerShell ch " + c.slice(1) : c[0] === "s" ? "FortiSwitch ch " + c.slice(1) : c[0] === "a" ? "FortiAP ch " + c.slice(1) : c[0] === "l" ? "FortiAnalyzer ch " + c.slice(1) : c[0] === "z" ? "Azure ch " + c.slice(1) : "FortiManager ch " + c;
+let gloss = {}, glossRe = null;
+const termKeys = (text) => glossRe ? [...new Set([...text.matchAll(glossRe)].map(m => m[1]))] : [];
+const termsHtml = (keys) => keys.length ? `<div class="small muted" style="margin-top:6px"><b>Terms:</b> ${keys.map(k => `<b>${esc(k)}</b> = ${esc(gloss[k][0])} (${esc(gloss[k][1])})`).join("; ")}</div>` : "";
 const KEY = "fmgquiz.v1";
 const $ = (s) => document.querySelector(s);
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -213,6 +216,7 @@ async function boot(){
   try {
     const [b, i] = await Promise.all([fetch("questions/bank.json").then(r => r.json()), fetch("sets/index.json").then(r => r.json())]);
     bank = b; byId = Object.fromEntries(b.map(q => [q.id, q])); index = i;
+    try { gloss = await fetch("questions/glossary.json").then(r => r.json()); glossRe = new RegExp("(?<![A-Za-z0-9_])(" + Object.keys(gloss).sort((x, y) => y.length - x.length).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")s?(?![A-Za-z0-9_])", "g"); } catch(e) {}
   } catch(e){
     $("#today").innerHTML = "<b>Could not load the questions.</b><p class='muted small'>Open the app once while online. After that it works offline.</p>";
     return;
@@ -305,6 +309,7 @@ function ask(){
     <div class="qtext">${fmt(q.q)}</div>
     ${multi ? `<p class="small muted" style="margin:2px 0">Choose ${q.a.length}.</p>` : ""}
     <div id="opts">${S.order.map((k, n) => `<button class="opt" aria-pressed="false" data-k="${k}"><span class="k">${"ABCDEF"[n]}</span><span>${fmt(q.o[k])}</span></button>`).join("")}</div>
+    ${termsHtml(S.terms = termKeys([q.q, ...q.o].join(" \n ")))}
     <div id="fb"></div>`;
   document.querySelectorAll(".opt").forEach(b => b.onclick = () => {
     if (S.checked) return;
@@ -330,7 +335,7 @@ $("#check").onclick = () => {
     else if (S.pick.has(k)) o.classList.add("wrong");
     else if (right.has(k)) o.classList.add("missed");
   });
-  $("#fb").innerHTML = `<div class="fb ${ok ? "" : "bad"}"><b>${ok ? "✓ Correct" : "✗ Not quite"}</b>${ok ? "" : " (the right answer is outlined in green)"}<br>${fmt(q.e)}<div class="small muted" style="margin-top:4px">${q.p ? bookRef(q.p) : ""}</div></div>`;
+  $("#fb").innerHTML = `<div class="fb ${ok ? "" : "bad"}"><b>${ok ? "✓ Correct" : "✗ Not quite"}</b>${ok ? "" : " (the right answer is outlined in green)"}<br>${fmt(q.e)}<div class="small muted" style="margin-top:4px">${q.p ? bookRef(q.p) : ""}</div>${termsHtml(termKeys(q.e).filter(k => !(S.terms || []).includes(k)))}</div>`;
   $("#check").hidden = true; $("#next").hidden = false; $("#next").focus();
 };
 $("#next").onclick = () => { S.i++; S.i >= S.queue.length ? end("Set finished. Well done.") : ask(); };
@@ -431,7 +436,7 @@ function drawCmds(){
   const out = d.groups.filter(g => cmdSel.grp === "all" || g.id === cmdSel.grp).map(g => {
     const list = g.cmds.filter(hit); if (!list.length) return "";
     return `<div class="ghead"><h2 style="margin:0">${esc(g.title)}</h2><span class="small muted">${list.length}</span></div>` + list.map(c =>
-      `<div class="card cmdcard"><button class="cmd" data-copy="${esc(c.c)}" aria-label="Copy command">${esc(c.c)}</button><p class="small">${c.t ? `<span class="tag">${esc(c.t)}</span>` : ""}${c.w || c.u ? "<b>What:</b> " : ""}${esc(c.d)}${c.p ? ` <span class="muted">(${bookRef(c.p)})</span>` : ""}</p>${c.w ? `<p class="small"><b>When:</b> ${esc(c.w)}</p>` : ""}${c.u ? `<p class="small"><b>How:</b> ${esc(c.u)}</p>` : ""}</div>`).join("");
+      `<div class="card cmdcard"><button class="cmd" data-copy="${esc(c.c)}" aria-label="Copy command">${esc(c.c)}</button><p class="small">${c.t ? `<span class="tag">${esc(c.t)}</span>` : ""}${c.w || c.u ? "<b>What:</b> " : ""}${esc(c.d)}${c.p ? ` <span class="muted">(${bookRef(c.p)})</span>` : ""}</p>${c.w ? `<p class="small"><b>When:</b> ${esc(c.w)}</p>` : ""}${c.u ? `<p class="small"><b>How:</b> ${esc(c.u)}</p>` : ""}${termsHtml(termKeys([c.c, c.d, c.w || "", c.u || ""].join(" \n ")))}</div>`).join("");
   }).join("");
   $("#cList").innerHTML = out || "<p class='muted'>No commands match that search.</p>";
   document.querySelectorAll("[data-copy]").forEach(b => b.onclick = async () => {

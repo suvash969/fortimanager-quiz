@@ -1,0 +1,798 @@
+{
+ "ADOM": [
+  "administrative domain",
+  "a FortiManager container that groups devices with their own policies and settings"
+ ],
+ "HA": [
+  "high availability",
+  "two or more units working together so one takes over if the other fails"
+ ],
+ "IP": [
+  "Internet Protocol",
+  "the addressing system that gives each device a network address"
+ ],
+ "IPv4": [
+  "Internet Protocol version 4",
+  "the older address style, such as 192.168.1.1"
+ ],
+ "IPv6": [
+  "Internet Protocol version 6",
+  "the newer, longer address style"
+ ],
+ "FGFM": [
+  "FortiGate to FortiManager protocol",
+  "the management tunnel (TCP 541) between a FortiGate and FortiManager"
+ ],
+ "VPN": [
+  "virtual private network",
+  "an encrypted tunnel across another network, such as the internet"
+ ],
+ "CLI": [
+  "command-line interface",
+  "typing commands instead of using the web page"
+ ],
+ "GUI": [
+  "graphical user interface",
+  "the web page you click through"
+ ],
+ "IPS": [
+  "intrusion prevention system",
+  "detects and blocks known attack patterns in traffic"
+ ],
+ "NAT": [
+  "network address translation",
+  "rewrites addresses as traffic crosses the firewall"
+ ],
+ "SNAT": [
+  "source network address translation",
+  "rewrites the source address of traffic"
+ ],
+ "DNAT": [
+  "destination network address translation",
+  "rewrites the destination address, for example to reach an internal server"
+ ],
+ "VIP": [
+  "virtual IP",
+  "an external address that FortiGate maps to an internal server's private address"
+ ],
+ "DNS": [
+  "Domain Name System",
+  "turns names into IP addresses"
+ ],
+ "DDNS": [
+  "dynamic Domain Name System",
+  "keeps a name pointing at an address that changes"
+ ],
+ "DB": [
+  "database",
+  "where the configuration or data is stored"
+ ],
+ "TCP": [
+  "Transmission Control Protocol",
+  "reliable, connection-based transport"
+ ],
+ "UDP": [
+  "User Datagram Protocol",
+  "fast transport with no connection set-up"
+ ],
+ "ICMP": [
+  "Internet Control Message Protocol",
+  "the protocol behind ping and error messages"
+ ],
+ "SSH": [
+  "Secure Shell",
+  "encrypted remote command-line access"
+ ],
+ "SCP": [
+  "Secure Copy Protocol",
+  "copies files over SSH"
+ ],
+ "SFTP": [
+  "SSH File Transfer Protocol",
+  "transfers files over SSH"
+ ],
+ "TFTP": [
+  "Trivial File Transfer Protocol",
+  "simple file transfer with no login"
+ ],
+ "FTP": [
+  "File Transfer Protocol",
+  "transfers files, with no encryption"
+ ],
+ "HTTP": [
+  "Hypertext Transfer Protocol",
+  "the protocol of web pages"
+ ],
+ "HTTPS": [
+  "Hypertext Transfer Protocol Secure",
+  "web traffic encrypted with TLS"
+ ],
+ "SSL": [
+  "Secure Sockets Layer",
+  "the older name for encrypted web traffic, now called TLS"
+ ],
+ "TLS": [
+  "Transport Layer Security",
+  "the encryption used for HTTPS and similar traffic"
+ ],
+ "AP": [
+  "access point",
+  "a device that provides Wi-Fi"
+ ],
+ "DHCP": [
+  "Dynamic Host Configuration Protocol",
+  "hands out IP addresses automatically"
+ ],
+ "WAN": [
+  "wide area network",
+  "the link to the internet or another site"
+ ],
+ "LAN": [
+  "local area network",
+  "the internal network at one site"
+ ],
+ "AV": [
+  "antivirus",
+  "scans traffic for malware"
+ ],
+ "FDS": [
+  "FortiGuard Distribution Server",
+  "a server that supplies FortiGuard updates (FortiManager can act as one)"
+ ],
+ "FDN": [
+  "FortiGuard Distribution Network",
+  "Fortinet's public network of update servers"
+ ],
+ "FGD": [
+  "FortiGuard",
+  "the Fortinet service for web filtering and similar lookups"
+ ],
+ "FGT": [
+  "FortiGate",
+  "Fortinet's firewall"
+ ],
+ "FMG": [
+  "FortiManager",
+  "Fortinet's central management system"
+ ],
+ "PC": [
+  "personal computer",
+  "an ordinary workstation"
+ ],
+ "VDOM": [
+  "virtual domain",
+  "a virtual firewall inside one FortiGate"
+ ],
+ "VLAN": [
+  "virtual local area network",
+  "splits one switch into separate networks, marked by a tag"
+ ],
+ "ID": [
+  "identifier",
+  "a unique name or number"
+ ],
+ "VM": [
+  "virtual machine",
+  "software that acts as a computer or appliance"
+ ],
+ "MAC": [
+  "media access control address",
+  "the hardware address of a network port"
+ ],
+ "CPU": [
+  "central processing unit",
+  "the processor"
+ ],
+ "SD-WAN": [
+  "software-defined wide area network",
+  "picks the best WAN link for each type of traffic"
+ ],
+ "IPsec": [
+  "Internet Protocol Security",
+  "the standard way to build encrypted VPN tunnels"
+ ],
+ "IKE": [
+  "Internet Key Exchange",
+  "negotiates the keys and settings for an IPsec tunnel"
+ ],
+ "IKEv1": [
+  "Internet Key Exchange version 1",
+  "the older IKE version"
+ ],
+ "IKEv2": [
+  "Internet Key Exchange version 2",
+  "the newer, simpler IKE version"
+ ],
+ "SA": [
+  "security association",
+  "the agreed settings and keys for one direction of a VPN tunnel"
+ ],
+ "PSK": [
+  "pre-shared key",
+  "a password both VPN peers know"
+ ],
+ "DPD": [
+  "dead peer detection",
+  "checks that the VPN peer is still alive"
+ ],
+ "NTP": [
+  "Network Time Protocol",
+  "keeps the clock correct"
+ ],
+ "SNMP": [
+  "Simple Network Management Protocol",
+  "lets monitoring tools read device status"
+ ],
+ "OID": [
+  "object identifier",
+  "the number that names one SNMP value"
+ ],
+ "FSSO": [
+  "Fortinet Single Sign-On",
+  "learns who is logged in so policies can use user names"
+ ],
+ "SSO": [
+  "single sign-on",
+  "log in once and be trusted everywhere"
+ ],
+ "RSSO": [
+  "RADIUS single sign-on",
+  "learns the user from RADIUS accounting messages"
+ ],
+ "HQ": [
+  "headquarters",
+  "the main site"
+ ],
+ "CA": [
+  "certificate authority",
+  "the body that signs and vouches for certificates"
+ ],
+ "CSR": [
+  "certificate signing request",
+  "the request you send to a CA to get a certificate"
+ ],
+ "CRL": [
+  "certificate revocation list",
+  "a list, published by a CA, of certificates it has cancelled before they expire"
+ ],
+ "OCSP": [
+  "Online Certificate Status Protocol",
+  "checks one certificate's status live instead of using a list"
+ ],
+ "CN": [
+  "common name",
+  "the name field in a certificate"
+ ],
+ "PKI": [
+  "public key infrastructure",
+  "the system of CAs and certificates"
+ ],
+ "URL": [
+  "uniform resource locator",
+  "a web address"
+ ],
+ "FQDN": [
+  "fully qualified domain name",
+  "a full host name, such as www.example.com"
+ ],
+ "RADIUS": [
+  "Remote Authentication Dial-In User Service",
+  "a central server that checks logins"
+ ],
+ "TACACS": [
+  "Terminal Access Controller Access-Control System",
+  "a central server that checks admin logins and commands"
+ ],
+ "LDAP": [
+  "Lightweight Directory Access Protocol",
+  "looks up users and groups in a directory"
+ ],
+ "AD": [
+  "Active Directory",
+  "Microsoft's directory of users and computers"
+ ],
+ "DC": [
+  "domain controller",
+  "a Windows server that holds Active Directory and checks logins"
+ ],
+ "AAA": [
+  "authentication, authorisation and accounting",
+  "who you are, what you may do, and a record of what you did"
+ ],
+ "NTLM": [
+  "NT LAN Manager",
+  "an older Windows login method"
+ ],
+ "NSG": [
+  "network security group",
+  "an Azure allow/deny rule list for a subnet or network card"
+ ],
+ "ASG": [
+  "auto scaling group",
+  "a group of servers that grows and shrinks automatically"
+ ],
+ "BGP": [
+  "Border Gateway Protocol",
+  "the routing protocol used between networks"
+ ],
+ "OSPF": [
+  "Open Shortest Path First",
+  "a routing protocol used inside one network"
+ ],
+ "DoS": [
+  "denial of service",
+  "flooding a service so real users cannot use it"
+ ],
+ "DDoS": [
+  "distributed denial of service",
+  "a denial of service from many sources at once"
+ ],
+ "CSV": [
+  "comma-separated values",
+  "a simple table saved as text"
+ ],
+ "SQL": [
+  "Structured Query Language",
+  "the language used to ask a database for data"
+ ],
+ "ARP": [
+  "Address Resolution Protocol",
+  "finds the MAC address that matches an IP address"
+ ],
+ "SNI": [
+  "Server Name Indication",
+  "the website name a client sends when it starts a TLS session"
+ ],
+ "SLA": [
+  "service level agreement",
+  "in SD-WAN, the target limits for delay, jitter and packet loss"
+ ],
+ "STP": [
+  "Spanning Tree Protocol",
+  "stops switching loops"
+ ],
+ "BPDU": [
+  "bridge protocol data unit",
+  "the message switches use to run STP"
+ ],
+ "OAuth": [
+  "Open Authorization",
+  "a token system that lets one service act for you without your password"
+ ],
+ "MSSP": [
+  "managed security service provider",
+  "a company that runs security for other companies"
+ ],
+ "VRRP": [
+  "Virtual Router Redundancy Protocol",
+  "two devices share one address and one takes over if the other fails"
+ ],
+ "NIC": [
+  "network interface card",
+  "a device's network port"
+ ],
+ "VAP": [
+  "virtual access point",
+  "one Wi-Fi network (SSID) on an AP's radio"
+ ],
+ "SSID": [
+  "service set identifier",
+  "the name of a Wi-Fi network"
+ ],
+ "BSSID": [
+  "basic service set identifier",
+  "the MAC address of an AP's Wi-Fi radio"
+ ],
+ "WTP": [
+  "wireless termination point",
+  "a managed access point"
+ ],
+ "AC": [
+  "access controller",
+  "the wireless controller that manages the access points"
+ ],
+ "CAPWAP": [
+  "Control And Provisioning of Wireless Access Points",
+  "the tunnel between an AP and its controller"
+ ],
+ "WIDS": [
+  "wireless intrusion detection system",
+  "spots rogue or attacking Wi-Fi devices"
+ ],
+ "DARRP": [
+  "distributed automatic radio resource provisioning",
+  "lets FortiAPs pick the best Wi-Fi channel and power"
+ ],
+ "LLDP": [
+  "Link Layer Discovery Protocol",
+  "devices announce who they are to their neighbours"
+ ],
+ "MTU": [
+  "maximum transmission unit",
+  "the largest packet a link carries"
+ ],
+ "MSS": [
+  "maximum segment size",
+  "the largest TCP data chunk in one packet"
+ ],
+ "DF": [
+  "don't fragment",
+  "a flag that stops a packet being split up"
+ ],
+ "TTL": [
+  "time to live",
+  "how many hops or seconds a packet or record may live"
+ ],
+ "ECMP": [
+  "equal-cost multi-path",
+  "shares traffic across several routes of equal cost"
+ ],
+ "RPF": [
+  "reverse path forwarding",
+  "drops a packet that arrives on an interface that is not the route back to its source"
+ ],
+ "ISP": [
+  "internet service provider",
+  "the company that provides your internet link"
+ ],
+ "ISDB": [
+  "Internet Service Database",
+  "Fortinet's list of addresses for well-known internet services"
+ ],
+ "API": [
+  "application programming interface",
+  "a way for programs to talk to the device"
+ ],
+ "SMB": [
+  "Server Message Block",
+  "Windows file sharing"
+ ],
+ "NFS": [
+  "Network File System",
+  "file sharing used by Linux and Unix"
+ ],
+ "SMTP": [
+  "Simple Mail Transfer Protocol",
+  "sends email"
+ ],
+ "IMAP": [
+  "Internet Message Access Protocol",
+  "reads email on a server"
+ ],
+ "POP3": [
+  "Post Office Protocol version 3",
+  "downloads email"
+ ],
+ "MX": [
+  "mail exchanger",
+  "the DNS record that names a domain's mail server"
+ ],
+ "DMZ": [
+  "demilitarized zone",
+  "a separate network for servers that outside users reach"
+ ],
+ "AWS": [
+  "Amazon Web Services",
+  "Amazon's cloud"
+ ],
+ "GCP": [
+  "Google Cloud Platform",
+  "Google's cloud"
+ ],
+ "FSBP": [
+  "Fortinet Security Best Practices",
+  "a Security Rating standard"
+ ],
+ "PCI": [
+  "Payment Card Industry",
+  "the card data security standard"
+ ],
+ "HIPAA": [
+  "Health Insurance Portability and Accountability Act",
+  "the US health data law"
+ ],
+ "CVE": [
+  "Common Vulnerabilities and Exposures",
+  "the public ID list of known security flaws"
+ ],
+ "ISO": [
+  "International Organization for Standardization",
+  "the body behind standards such as ISO 27001"
+ ],
+ "PPPoE": [
+  "Point-to-Point Protocol over Ethernet",
+  "how some ISPs log you in"
+ ],
+ "RAID": [
+  "redundant array of independent disks",
+  "several disks acting as one so a disk can fail safely"
+ ],
+ "MB": [
+  "megabyte",
+  "a unit of size"
+ ],
+ "RTT": [
+  "round-trip time",
+  "how long a packet takes to go and come back"
+ ],
+ "RDP": [
+  "Remote Desktop Protocol",
+  "Windows remote desktop"
+ ],
+ "ASIC": [
+  "application-specific integrated circuit",
+  "a chip built to process traffic fast"
+ ],
+ "LED": [
+  "light-emitting diode",
+  "a status light"
+ ],
+ "MCLAG": [
+  "multi-chassis link aggregation group",
+  "two switches share one link bundle"
+ ],
+ "LACP": [
+  "Link Aggregation Control Protocol",
+  "bundles several links into one"
+ ],
+ "PoE": [
+  "Power over Ethernet",
+  "power sent down the network cable"
+ ],
+ "NGFW": [
+  "next-generation firewall",
+  "a firewall that also checks applications, users and threats"
+ ],
+ "USB": [
+  "Universal Serial Bus",
+  "the common plug-in port"
+ ],
+ "RMA": [
+  "return merchandise authorisation",
+  "replacing faulty hardware under warranty"
+ ],
+ "UPS": [
+  "uninterruptible power supply",
+  "a battery that keeps power on"
+ ],
+ "LVM": [
+  "logical volume manager",
+  "lets disk space be grown or combined"
+ ],
+ "IO": [
+  "input/output",
+  "reading from and writing to disk"
+ ],
+ "TAC": [
+  "Technical Assistance Center",
+  "Fortinet's support team"
+ ],
+ "SMART": [
+  "Self-Monitoring, Analysis and Reporting Technology",
+  "the health data a disk reports about itself"
+ ],
+ "CGN": [
+  "carrier-grade NAT",
+  "NAT run by an ISP for many customers"
+ ],
+ "ADVPN": [
+  "Auto-Discovery VPN",
+  "lets branch sites build direct tunnels to each other"
+ ],
+ "FEC": [
+  "forward error correction",
+  "sends extra data so lost packets can be rebuilt"
+ ],
+ "DH": [
+  "Diffie-Hellman",
+  "a way to agree on a secret key over an open link"
+ ],
+ "FGCP": [
+  "FortiGate Clustering Protocol",
+  "Fortinet's HA protocol"
+ ],
+ "SYN": [
+  "synchronise",
+  "the first packet of a TCP connection"
+ ],
+ "SN": [
+  "serial number",
+  "the unique number of a device"
+ ],
+ "TDR": [
+  "time-domain reflectometer",
+  "a cable test that finds faults"
+ ],
+ "SFP": [
+  "small form-factor pluggable",
+  "a plug-in module for fibre or copper ports"
+ ],
+ "APIPA": [
+  "Automatic Private IP Addressing",
+  "the 169.254.x.x address a Windows PC gives itself when DHCP fails"
+ ],
+ "TXT": [
+  "text",
+  "a plain text file or DNS record type"
+ ],
+ "PDF": [
+  "Portable Document Format",
+  "a document file"
+ ],
+ "EMS": [
+  "Endpoint Management Server",
+  "the FortiClient server that manages endpoints"
+ ],
+ "DLP": [
+  "data loss prevention",
+  "stops sensitive data leaving the network"
+ ],
+ "SIEM": [
+  "security information and event management",
+  "collects and analyses security logs in one place"
+ ],
+ "IGMP": [
+  "Internet Group Management Protocol",
+  "hosts tell the network which multicast groups they want"
+ ],
+ "ZTNA": [
+  "zero trust network access",
+  "gives access to one application at a time after checking the user and device"
+ ],
+ "SPI": [
+  "security parameter index",
+  "the number that identifies one IPsec tunnel direction"
+ ],
+ "SAML": [
+  "Security Assertion Markup Language",
+  "a single sign-on standard"
+ ],
+ "BLE": [
+  "Bluetooth Low Energy",
+  "a low-power short-range radio"
+ ],
+ "DSCP": [
+  "Differentiated Services Code Point",
+  "a tag that marks a packet's priority"
+ ],
+ "RIP": [
+  "Routing Information Protocol",
+  "a simple routing protocol"
+ ],
+ "BFD": [
+  "Bidirectional Forwarding Detection",
+  "very fast detection of a failed link"
+ ],
+ "JSON": [
+  "JavaScript Object Notation",
+  "a text format for structured data"
+ ],
+ "REST": [
+  "Representational State Transfer",
+  "a style of API that uses web requests"
+ ],
+ "NS": [
+  "name server",
+  "the DNS record that names a domain's DNS servers"
+ ],
+ "CNAME": [
+  "canonical name",
+  "a DNS record that points one name at another"
+ ],
+ "AAAA": [
+  "IPv6 address record",
+  "a DNS record that holds an IPv6 address"
+ ],
+ "PTR": [
+  "pointer record",
+  "a DNS record that maps an IP address back to a name"
+ ],
+ "SOA": [
+  "start of authority",
+  "the DNS record that holds a zone's main settings"
+ ],
+ "SKU": [
+  "stock keeping unit",
+  "a product or price tier code"
+ ],
+ "WAF": [
+  "web application firewall",
+  "protects web applications from attacks"
+ ],
+ "LSA": [
+  "link-state advertisement",
+  "an OSPF message that describes links"
+ ],
+ "PIM": [
+  "Protocol Independent Multicast",
+  "a multicast routing protocol"
+ ],
+ "DN": [
+  "distinguished name",
+  "the full path of an entry in a directory"
+ ],
+ "LAG": [
+  "link aggregation group",
+  "several links bundled into one"
+ ],
+ "ACL": [
+  "access control list",
+  "a list of allow and deny rules"
+ ],
+ "SIP": [
+  "Session Initiation Protocol",
+  "sets up voice and video calls"
+ ],
+ "SSD": [
+  "solid-state drive",
+  "a disk with no moving parts"
+ ],
+ "OS": [
+  "operating system",
+  "the base software of a device"
+ ],
+ "FIPS": [
+  "Federal Information Processing Standards",
+  "US security standards, used for a strict crypto mode"
+ ],
+ "SOC": [
+  "security operations centre",
+  "the team that watches for attacks"
+ ],
+ "UTM": [
+  "unified threat management",
+  "several security checks in one device"
+ ],
+ "GB": [
+  "gigabyte",
+  "a unit of size"
+ ],
+ "FAZ": [
+  "FortiAnalyzer",
+  "Fortinet's log and report system"
+ ],
+ "FAP": [
+  "FortiAP",
+  "Fortinet's access point"
+ ],
+ "FSW": [
+  "FortiSwitch",
+  "Fortinet's switch"
+ ],
+ "FXT": [
+  "FortiExtender",
+  "Fortinet's cellular and WAN extender"
+ ],
+ "PSIRT": [
+  "Product Security Incident Response Team",
+  "Fortinet's team that publishes security advisories"
+ ],
+ "UTC": [
+  "Coordinated Universal Time",
+  "the world time standard"
+ ],
+ "SAD": [
+  "security association database",
+  "the table of active IPsec tunnels"
+ ],
+ "CRC": [
+  "cyclic redundancy check",
+  "a check that finds damaged frames"
+ ],
+ "ISL": [
+  "inter-switch link",
+  "the link between two switches"
+ ],
+ "PSU": [
+  "power supply unit",
+  "the part that powers the device"
+ ],
+ "BIOS": [
+  "basic input/output system",
+  "the start-up firmware of a computer"
+ ],
+ "PID": [
+  "process ID",
+  "the number of a running process"
+ ]
+}
