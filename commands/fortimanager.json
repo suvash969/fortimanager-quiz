@@ -234,6 +234,279 @@
      "d": "Load a VM licence.",
      "w": "A new FortiManager VM needs a licence.",
      "u": "Give the licence string or file."
+    },
+    {
+     "c": "execute ping6 <ip | hostname>",
+     "d": "Ping an IPv6 address or DNS name from FortiManager.",
+     "w": "An IPv6 device or the FortiGuard name does not answer.",
+     "u": "execute ping6 <ip or hostname>. Use a name to test DNS too.",
+     "p": ""
+    },
+    {
+     "c": "execute traceroute6 <host>",
+     "d": "Trace the IPv6 path to a host.",
+     "w": "IPv6 reachability fails and you need to see where it stops.",
+     "u": "execute traceroute6 <ipv6 or hostname>.",
+     "p": ""
+    },
+    {
+     "c": "execute date [<date_str>]",
+     "d": "Show or set the system date (mm/dd/yyyy, years 2001-2037).",
+     "w": "Certificates, logs or FGFM fail and the clock may be wrong.",
+     "u": "execute date shows it. execute date 12/19/2026 sets it. Prefer NTP where possible.",
+     "p": ""
+    },
+    {
+     "c": "execute time [<time_str>]",
+     "d": "Show or set the system time (hh:mm:ss, 24 hour).",
+     "w": "Same as date: a wrong clock breaks certificates and log times.",
+     "u": "execute time shows it. execute time 15:31:03 sets it. All three parts are required.",
+     "p": ""
+    },
+    {
+     "c": "execute backup logs <device name(s)> <ftp|scp|sftp> <ip/fqdn> <username> <passwd> <directory> [<vdlist>]",
+     "d": "Back up the logs of chosen devices to a server.",
+     "w": "You need device logs saved off the box (not the same as all-settings).",
+     "u": "Give device names, protocol, server, login and a directory. Add a VDOM list if needed.",
+     "p": ""
+    },
+    {
+     "c": "execute backup reports <report schedule name(s)> <ftp|scp|sftp> <ip/fqdn> <username> <passwd> <directory>",
+     "d": "Back up named report schedules to a server.",
+     "w": "You want reports saved before an upgrade or reset.",
+     "u": "Same shape as backup logs. execute backup reports-config does the same for ADOM report configuration.",
+     "p": ""
+    },
+    {
+     "c": "execute backup <fds|fgd|fmg-logs|fwm|ha|task> <ftp|scp|sftp> <ip:port> <string> <username> <passwd> [<ssh-cert>]",
+     "d": "Back up one FortiManager data set: FDS, FortiGuard, FMG logs, firmware manager, HA or task data.",
+     "w": "You need a single data set saved, not the full config.",
+     "u": "Pick one keyword, then protocol, server, file name and login. ssh-cert is for SCP only. Password cannot contain a backslash.",
+     "p": ""
+    },
+    {
+     "c": "execute api-user generate-key <name>",
+     "d": "Generate an API key for an API user.",
+     "w": "You set up a script or JSON-RPC client and need a key.",
+     "u": "execute api-user generate-key <name>. Leave the name blank to list all API users.",
+     "p": ""
+    },
+    {
+     "c": "execute log device disk_quota <device_id> <value>",
+     "d": "Set the log disk quota for a device in MB (100-5655).",
+     "w": "One noisy device fills the log disk.",
+     "u": "Use All as the device ID for every device. Value is in MB.",
+     "p": ""
+    },
+    {
+     "c": "execute log adom disk_quota <adom_name> <value>",
+     "d": "Set the log disk quota for an ADOM in MB.",
+     "w": "One ADOM uses too much log space.",
+     "u": "Use All for every ADOM. Value is in MB.",
+     "p": ""
+    },
+    {
+     "c": "execute log device permissions <device_id> <permission> <enable|disable>",
+     "d": "Turn log permissions on or off for a device.",
+     "w": "You need to stop or allow a device's logs, content, quarantine or IPS packet data.",
+     "u": "Permission is one of: all, logs, content, quar, ips.",
+     "p": ""
+    },
+    {
+     "c": "execute log device vdom <add|delete|delete-by-id|list> ...",
+     "d": "Add, delete or list VDOMs for a log device.",
+     "w": "A VDOM is missing or stale in the log device list.",
+     "u": "For example: execute log device vdom list <device_name>.",
+     "p": ""
+    },
+    {
+     "c": "execute log dlp-files clear <device_name> <archive type>",
+     "d": "Delete archived DLP files for a device.",
+     "w": "You need space back, or a policy says archived content must go.",
+     "u": "Archive type: all, email, im, ftp, http or mms.",
+     "p": ""
+    },
+    {
+     "c": "execute log ips-pkt clear <device_name>",
+     "d": "Delete stored IPS packet captures for a device.",
+     "w": "IPS packet archives are using disk space.",
+     "u": "execute log ips-pkt clear <device_name>.",
+     "p": ""
+    },
+    {
+     "c": "execute log quarantine-files clear <device_name>",
+     "d": "Delete quarantined files stored for a device.",
+     "w": "You need to clear quarantine storage.",
+     "u": "execute log quarantine-files clear <device_name>.",
+     "p": ""
+    },
+    {
+     "c": "execute log import <ftp|sftp|scp|tftp> <ip> <user-name> <password> <file-name> <device-id>",
+     "d": "Import a log file from a server into FortiManager for a device.",
+     "w": "You have old logs to load, for example from another unit.",
+     "u": "Use - for no password. Not needed for TFTP. The device ID is the serial number.",
+     "p": ""
+    },
+    {
+     "c": "execute log storage-warning reset",
+     "d": "Reset the licensed VM storage size warning.",
+     "w": "The VM storage warning stays after you fixed the licence or disk.",
+     "u": "Run it once after you correct the storage size.",
+     "p": ""
+    },
+    {
+     "c": "execute log-integrity <device_name> <vdom name> <log_name>",
+     "d": "Show the MD5 checksum and timestamp of a log file.",
+     "w": "You must prove a log file has not been changed.",
+     "u": "Give the device, VDOM and log file name.",
+     "p": ""
+    },
+    {
+     "c": "execute log-fetch client <cancel|list|pause|resume|run|view> <profile name>",
+     "d": "Control a log fetch client profile (pull logs from another FortiManager).",
+     "w": "You pull archived logs from a remote FortiManager.",
+     "u": "Pick the action, then the profile name. Server side: execute log-fetch server ...",
+     "p": ""
+    },
+    {
+     "c": "execute log-fetch server <approve|cancel|deny|pause|resume|view> <session id>",
+     "d": "Control log fetch requests from other FortiManagers.",
+     "w": "Another unit asks to fetch your logs and you must approve or deny.",
+     "u": "Use execute log-fetch server list first to find the session ID.",
+     "p": ""
+    },
+    {
+     "c": "execute certificate local generate <name> <subject> <number> [<optional_information>]",
+     "d": "Create a local certificate request.",
+     "w": "You need a signed certificate for the GUI or services.",
+     "u": "Number is the key size: 512, 1024, 1536 or 2048. Related: execute certificate ca list, local list, remote list.",
+     "p": ""
+    },
+    {
+     "c": "execute certificate <ca|crl|local|remote> ...",
+     "d": "Manage CA, CRL, local and remote certificates (list, import, export).",
+     "w": "You install or check certificates on FortiManager.",
+     "u": "List with execute certificate ca list. Import and export use a TFTP server: execute certificate ca import <filename> <tftp_ip> <cert_name>.",
+     "p": ""
+    },
+    {
+     "c": "execute dmserver <clearrev|delrev|revlist|showconfig|showdev|showrev> ...",
+     "d": "Device manager revision and database tools.",
+     "w": "You need to inspect or tidy device revisions from the CLI.",
+     "u": "Start with execute dmserver revlist or showdev. delrev and clearrev delete data, so back up first.",
+     "p": ""
+    },
+    {
+     "c": "execute fmprofile <list-profiles|copy-to-device|import-from-device|delete-profile> ...",
+     "d": "List, copy or delete FortiGate profiles managed by FortiManager.",
+     "w": "You move or remove a profile from the CLI.",
+     "u": "Start with execute fmprofile list-profiles. Export and import are also in this list.",
+     "p": ""
+    },
+    {
+     "c": "execute fmscript <list|run|run-task|showlog|import|clean-sched|copy|delete> ...",
+     "d": "Manage and run CLI scripts from the shell.",
+     "w": "You run or check a script without the GUI.",
+     "u": "Run: execute fmscript run <adom> <script_id> <run_on> <id>. Check the result: execute fmscript showlog <device>.",
+     "p": ""
+    },
+    {
+     "c": "execute remove <endpoints-endusers|gui-data-cache|gui-logview-settings|reports <device-id>|resync>",
+     "d": "Remove stored data such as the GUI cache, Log View settings or reports.",
+     "w": "The GUI shows stale data or you need to clear stored reports.",
+     "u": "Pick one keyword. execute remove gui-data-cache clears the GUI cache.",
+     "p": ""
+    },
+    {
+     "c": "execute sensor list",
+     "d": "Show hardware sensor readings (temperature, fans, power).",
+     "w": "You suspect a hardware fault on a physical FortiManager.",
+     "u": "execute sensor list, or execute sensor detail for more. Hardware models only.",
+     "p": ""
+    },
+    {
+     "c": "execute tac report [logarchive]",
+     "d": "Create a diagnostic report for Fortinet support.",
+     "w": "TAC asks for a support file.",
+     "u": "execute tac report. Add logarchive to include a log archive (it runs in the background). Upload with execute tac upload.",
+     "p": ""
+    },
+    {
+     "c": "execute tac upload <ftp|sftp|scp> <ip> <dir> <user name> <password>",
+     "d": "Upload the TAC report to a server.",
+     "w": "You must send the support file to a server.",
+     "u": "Use - for no password. FTP may add :port to the IP.",
+     "p": ""
+    },
+    {
+     "c": "execute ssh-regen-keys",
+     "d": "Regenerate the SSH host keys of the FortiManager.",
+     "w": "You must renew the host key, for example after a cloned VM or a key policy change.",
+     "u": "Run it, then expect SSH clients to warn about a changed key.",
+     "p": ""
+    },
+    {
+     "c": "execute ssh-list-keys",
+     "d": "Show the SSH host key fingerprints.",
+     "w": "You check that the fingerprint matches what your SSH client shows.",
+     "u": "Run it on its own.",
+     "p": ""
+    },
+    {
+     "c": "execute ssh-known-hosts <remove-all|remove-host <host/ip>>",
+     "d": "Delete saved SSH known-hosts entries.",
+     "w": "execute ssh to a host fails because its key changed.",
+     "u": "execute ssh-known-hosts remove-host <host/ip>, or remove-all for every entry.",
+     "p": ""
+    },
+    {
+     "c": "execute sql-query-generic <string>",
+     "d": "Run an SQL statement on the log database.",
+     "w": "You need a custom query on log data.",
+     "u": "Quote the SQL statement. Related: execute sql-query-dataset.",
+     "p": ""
+    },
+    {
+     "c": "execute sql-query-dataset <adom_name> <dataset-name> <device/group name> <faz/dev> <start-time> <end-time>",
+     "d": "Run a report dataset query and show the result.",
+     "w": "A report looks wrong and you test its dataset.",
+     "u": "Give the ADOM, dataset, device or group, faz or dev, and the time range.",
+     "p": ""
+    },
+    {
+     "c": "execute raid <add-disk|delete-disk> <disk index>",
+     "d": "Add or remove a RAID disk on a hardware unit.",
+     "w": "You replace a failed disk.",
+     "u": "execute raid add-disk <disk index>. Hardware models only. Check the disk index first.",
+     "p": ""
+    },
+    {
+     "c": "execute software-raid <add-disk|delete-disk> [<disk ID>]",
+     "d": "Add or remove a disk in a software RAID set.",
+     "w": "You replace a failed disk on a software RAID model.",
+     "u": "Warning: the command prompts about data loss. Read it first.",
+     "p": ""
+    },
+    {
+     "c": "execute erase-disk flash <erase-times>",
+     "d": "Securely erase the flash disk, overwriting 1 to 35 times.",
+     "w": "You retire or return a unit and must wipe it.",
+     "u": "Data is destroyed. Back up first. Default is 1 overwrite.",
+     "p": ""
+    },
+    {
+     "c": "execute bootimage <primary|secondary>",
+     "d": "Choose the firmware image used at the next boot.",
+     "w": "A firmware upgrade fails and you want to boot the other image.",
+     "u": "execute bootimage secondary, then reboot.",
+     "p": ""
+    },
+    {
+     "c": "execute benchmark io-perf <custom|rand-read|rand-rw|rand-write|seq-read|seq-rw|seq-write|show-last-result> ...",
+     "d": "Run a disk I/O benchmark and show the last result.",
+     "w": "Slow logs or database work and you want to test disk speed.",
+     "u": "Add reboot to some tests. The test is heavy, so use a quiet time.",
+     "p": ""
     }
    ]
   },
