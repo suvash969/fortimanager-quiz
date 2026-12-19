@@ -347,6 +347,90 @@
      "w": "You only need the IPS package now.",
      "u": "Run it on its own. A short IPS interruption is possible.",
      "t": "Updates & FortiGuard"
+    },
+    {
+     "c": "execute factoryreset2",
+     "d": "Factory-resets the unit but keeps system settings, VDOM mode and VDOMs, interfaces, virtual switches and IPv4/IPv6 static routes.",
+     "w": "You need a clean config but must stay reachable on your management interface.",
+     "u": "It still wipes the rest of the config and reboots, so traffic stops. Back up first. On a VM, execute factoryreset2 keepvmlicense keeps the licence. Policies, objects and VPNs are lost.",
+     "t": "System"
+    },
+    {
+     "c": "execute backup full-config tftp <file> <tftp-ip>",
+     "d": "Backs up the full configuration, including default values.",
+     "w": "You need a complete copy, for example to compare or support.",
+     "u": "The file is larger than a normal backup. It holds secrets, so store it safely.",
+     "t": "System"
+    },
+    {
+     "c": "execute ping6 <host>",
+     "d": "Sends ICMPv6 from the FortiGate.",
+     "w": "You test IPv6 reachability from the firewall itself.",
+     "u": "execute ping6 2001:db8::1",
+     "t": "Interfaces & network"
+    },
+    {
+     "c": "execute traceroute-options source <ip>",
+     "d": "Sets options for traceroute, such as the source address.",
+     "w": "You must trace from a particular interface address.",
+     "u": "Set the option first, then run execute traceroute <host>. Check the exact option names with ? on your version.",
+     "t": "Interfaces & network"
+    },
+    {
+     "c": "execute router clear bgp all soft in",
+     "d": "Asks BGP neighbours to resend routes and re-applies your policy, without dropping sessions.",
+     "w": "You changed a route map or filter and want it applied without an outage.",
+     "u": "Also: soft out for what you send. Use ip <neighbor> instead of all for one neighbour.",
+     "t": "Routing"
+    },
+    {
+     "c": "execute mrouter clear igmp-group <group-address>",
+     "d": "Clears IGMP group information.",
+     "w": "A multicast receiver is stuck on an old group.",
+     "u": "Check first with get router info multicast igmp groups.",
+     "t": "Routing"
+    },
+    {
+     "c": "execute fsso refresh",
+     "d": "Refreshes the FSSO user list from the collector.",
+     "w": "A user's login was not picked up.",
+     "u": "Run it on its own. Fortinet warns it can cause an outage because it re-reads the logged-on user list, so avoid peak hours. Then check with diagnose debug authd fsso list.",
+     "t": "Users & auth"
+    },
+    {
+     "c": "execute vpn sslvpn list",
+     "d": "Lists the connected SSL VPN users.",
+     "w": "You need the index of a user before disconnecting them.",
+     "u": "Run it on its own. On 7.6.3 and later where tunnel mode was removed, it may show only web sessions.",
+     "t": "SSL VPN"
+    },
+    {
+     "c": "execute vpn sslvpn del-web <index>",
+     "d": "Disconnects a web-mode SSL VPN session.",
+     "w": "You must disconnect a web-mode user.",
+     "u": "Find the index with execute vpn sslvpn list first. It disconnects the user immediately. Check the arguments with ? on your version.",
+     "t": "SSL VPN"
+    },
+    {
+     "c": "execute switch-controller diagnose-connection <switch>",
+     "d": "Runs a connection check for a managed FortiSwitch.",
+     "w": "A managed switch shows offline and you want a guided check.",
+     "u": "execute switch-controller diagnose-connection <switch-serial>. Read each step in the result.",
+     "t": "FortiSwitch"
+    },
+    {
+     "c": "execute fctems verify <ems>",
+     "d": "Verifies the FortiClient EMS server certificate.",
+     "w": "ZTNA or Fabric connection to EMS fails.",
+     "u": "Use the EMS name as configured on the FortiGate. To test connectivity use diagnose endpoint fctems test-connectivity <ems>.",
+     "t": "Security Fabric"
+    },
+    {
+     "c": "tree execute",
+     "d": "Shows the command tree of the execute branch.",
+     "w": "You forgot a command or want to see what exists.",
+     "u": "Also: tree diagnose, or just tree. Type ? after any command to see its options.",
+     "t": "System"
     }
    ]
   },
@@ -759,6 +843,41 @@
      "w": "You check FortiGuard settings.",
      "u": "Run it on its own.",
      "t": "Updates & FortiGuard"
+    },
+    {
+     "c": "get router info6 ospf neighbor",
+     "d": "Shows OSPFv3 (IPv6) neighbours.",
+     "w": "IPv6 OSPF routes are missing.",
+     "u": "Neighbours should be Full. Anything else means a problem.",
+     "t": "Routing"
+    },
+    {
+     "c": "get router info6 bgp summary",
+     "d": "Shows IPv6 BGP neighbours and prefix counts.",
+     "w": "IPv6 BGP routes are missing.",
+     "u": "Check the State/PfxRcd column.",
+     "t": "Routing"
+    },
+    {
+     "c": "get router info multicast igmp groups",
+     "d": "Shows IGMP groups learned on the firewall.",
+     "w": "Multicast receivers do not get the stream.",
+     "u": "Run it on its own. Compare with get router info multicast igmp interface.",
+     "t": "Routing"
+    },
+    {
+     "c": "get router info multicast pim sparse-mode table",
+     "d": "Shows the PIM sparse-mode multicast routing table.",
+     "w": "A multicast stream does not reach its receivers.",
+     "u": "Also: get router info multicast pim sparse-mode rp-mapping to see the rendezvous point.",
+     "t": "Routing"
+    },
+    {
+     "c": "get router info bgp neighbors <ip> routes",
+     "d": "Shows routes accepted from a BGP neighbour after your policy.",
+     "w": "A prefix is received but not used.",
+     "u": "Compare with received-routes (before policy) to see what your filters drop.",
+     "t": "Routing"
     }
    ]
   },
@@ -2162,6 +2281,307 @@
      "w": "You want to know the public IP the firewall is seen as.",
      "u": "Run it on its own. It needs DNS and internet access to api.ipify.org. On a multi-VDOM unit run it in global. Compare the result with the DDNS record. Check the options on your version.",
      "t": "Interfaces & network"
+    },
+    {
+     "c": "diagnose debug duration 0",
+     "d": "Sets how long debug output runs; 0 means no time limit.",
+     "w": "Debug stops by itself before you capture the problem.",
+     "u": "Run it before diagnose debug enable. Turn debugging off yourself, because it will not stop.",
+     "t": "Packet & flow debug"
+    },
+    {
+     "c": "diagnose debug config-error-log read",
+     "d": "Shows errors from loading the configuration.",
+     "w": "A setting did not apply after a restore or upgrade.",
+     "u": "Run it on its own. Compare with get system startup-error-log.",
+     "t": "System"
+    },
+    {
+     "c": "diagnose debug flow filter clear",
+     "d": "Clears the flow debug filters.",
+     "w": "You finished a flow trace or want to start with a new filter.",
+     "u": "Run it between traces. Then set new filters.",
+     "t": "Packet & flow debug"
+    },
+    {
+     "c": "diagnose debug flow show iprope enable",
+     "d": "Adds the policy-engine (iprope) steps to flow debug output.",
+     "w": "You need to see why a particular policy matched or did not.",
+     "u": "Set it before diagnose debug flow trace start.",
+     "t": "Packet & flow debug"
+    },
+    {
+     "c": "diagnose sys session exp-stat",
+     "d": "Shows statistics of expected (expectation) sessions.",
+     "w": "Helper-based protocols such as FTP or SIP behave oddly.",
+     "u": "Run it on its own.",
+     "t": "Firewall & NAT"
+    },
+    {
+     "c": "diagnose sys vd list",
+     "d": "Lists the VDOMs and their state.",
+     "w": "You need to know which VDOMs exist and their IDs.",
+     "u": "Run it on its own.",
+     "t": "System"
+    },
+    {
+     "c": "diagnose sys cmdb info",
+     "d": "Shows details of the last configuration change handled by the configuration database (cmdb).",
+     "w": "You need to know what changed last, or support asks for it.",
+     "u": "Run it on its own.",
+     "t": "System"
+    },
+    {
+     "c": "diagnose sys mpstat <n>",
+     "d": "Shows CPU use per core.",
+     "w": "CPU looks high and you want to know whether one core is stuck.",
+     "u": "diagnose sys mpstat 2 repeats every 2 seconds. Ctrl+C stops it.",
+     "t": "System"
+    },
+    {
+     "c": "diagnose hardware sysinfo memory",
+     "d": "Shows detailed memory use.",
+     "w": "The unit is in or near conserve mode.",
+     "u": "Run it with diagnose hardware sysinfo conserve and get system performance status.",
+     "t": "System"
+    },
+    {
+     "c": "diagnose hardware sysinfo cpu",
+     "d": "Shows CPU information.",
+     "w": "You need CPU details for a ticket.",
+     "u": "Run it on its own.",
+     "t": "System"
+    },
+    {
+     "c": "diagnose hardware deviceinfo disk",
+     "d": "Shows disk information.",
+     "w": "You check the log disk.",
+     "u": "Run it on its own. Pair with execute disk list.",
+     "t": "System"
+    },
+    {
+     "c": "diagnose firewall packet distribution",
+     "d": "Shows the distribution of packet sizes seen.",
+     "w": "You tune MTU or look for fragmentation.",
+     "u": "Run it on its own.",
+     "t": "Firewall & NAT"
+    },
+    {
+     "c": "diagnose netlink brctl list",
+     "d": "Lists software bridges (such as software switches).",
+     "w": "Traffic across a software switch or bridge fails.",
+     "u": "Run it on its own.",
+     "t": "Interfaces & network"
+    },
+    {
+     "c": "diagnose autoupdate status",
+     "d": "Shows the FortiGuard update status.",
+     "w": "Updates do not arrive.",
+     "u": "Pair with diagnose autoupdate versions.",
+     "t": "Updates & FortiGuard"
+    },
+    {
+     "c": "diagnose webfilter fortiguard statistics list",
+     "d": "Shows FortiGuard web filter rating statistics.",
+     "w": "Web filtering is slow or ratings time out.",
+     "u": "Run it on its own. Look for timeouts.",
+     "t": "Security profiles"
+    },
+    {
+     "c": "diagnose test application ipsmonitor 1",
+     "d": "Shows IPS engine information.",
+     "w": "You check that the IPS engine is running.",
+     "u": "Run it on its own.",
+     "t": "Security profiles"
+    },
+    {
+     "c": "diagnose test application ipsmonitor 99",
+     "d": "Restarts all IPS engines.",
+     "w": "The IPS engine is stuck or uses too much CPU.",
+     "u": "IPS-inspected traffic can be dropped or bypassed while the engines restart, depending on the fail-open setting. Use a maintenance window and check with ipsmonitor 1 afterwards. Do not use 98 (stops all engines) or 97 on a live firewall.",
+     "t": "Security profiles"
+    },
+    {
+     "c": "diagnose ips session list",
+     "d": "Lists sessions the IPS engine tracks.",
+     "w": "You check what IPS is inspecting.",
+     "u": "Run it on its own. The list can be long.",
+     "t": "Security profiles"
+    },
+    {
+     "c": "diagnose wad user list",
+     "d": "Lists users authenticated through the web proxy (WAD).",
+     "w": "Explicit proxy or ZTNA users do not authenticate.",
+     "u": "Run it on its own.",
+     "t": "Users & auth"
+    },
+    {
+     "c": "diagnose firewall auth filter <filter>",
+     "d": "Narrows the firewall authentication list.",
+     "w": "The auth list is too long.",
+     "u": "Set the filter, then run diagnose firewall auth list.",
+     "t": "Users & auth"
+    },
+    {
+     "c": "diagnose debug application authd -1",
+     "d": "Debugs the authentication daemon.",
+     "w": "Firewall or FSSO authentication fails.",
+     "u": "Then diagnose debug enable. Finish with diagnose debug disable and diagnose debug reset.",
+     "t": "Users & auth"
+    },
+    {
+     "c": "diagnose debug application samld -1",
+     "d": "Debugs SAML authentication.",
+     "w": "SAML login fails.",
+     "u": "Then diagnose debug enable. Finish with diagnose debug disable and diagnose debug reset.",
+     "t": "Users & auth"
+    },
+    {
+     "c": "diagnose debug fsso-polling detail",
+     "d": "Shows FSSO polling detail.",
+     "w": "You use the polling method and users are not learned.",
+     "u": "Run it on its own.",
+     "t": "Users & auth"
+    },
+    {
+     "c": "diagnose ipv6 route list",
+     "d": "Shows IPv6 routes in the kernel.",
+     "w": "IPv6 traffic takes the wrong path.",
+     "u": "Compare with get router info6 routing-table.",
+     "t": "Routing"
+    },
+    {
+     "c": "diagnose sys sdwan service4",
+     "d": "Shows IPv4 SD-WAN rules and which member each picks.",
+     "w": "You check which member an SD-WAN rule selects.",
+     "u": "From 7.4.4 this replaces diagnose sys sdwan service. IPv6 uses service6. Add a rule ID, for example service4 1, to see one rule's SLA matching.",
+     "t": "SD-WAN"
+    },
+    {
+     "c": "diagnose sys link-monitor status",
+     "d": "Shows link monitor state.",
+     "w": "You use link monitors and want to see their state.",
+     "u": "Add interface <name> for one.",
+     "t": "SD-WAN"
+    },
+    {
+     "c": "diagnose vpn ike status",
+     "d": "Shows the IKE daemon status.",
+     "w": "VPN is down and you want to know if IKE is healthy.",
+     "u": "Run it on its own.",
+     "t": "IPsec VPN"
+    },
+    {
+     "c": "diagnose vpn ike errors",
+     "d": "Shows recent IKE errors.",
+     "w": "A tunnel fails to negotiate and you want the reason.",
+     "u": "Run it on its own.",
+     "t": "IPsec VPN"
+    },
+    {
+     "c": "diagnose vpn ike stats",
+     "d": "Shows IKE statistics.",
+     "w": "You want counts of negotiations and failures.",
+     "u": "Run it on its own.",
+     "t": "IPsec VPN"
+    },
+    {
+     "c": "diagnose vpn ipsec status",
+     "d": "Shows IPsec encryption counters.",
+     "w": "You want to see whether IPsec traffic is being encrypted and decrypted, or check crypto counters.",
+     "u": "Run it on its own.",
+     "t": "IPsec VPN"
+    },
+    {
+     "c": "diagnose vpn ssl statistics",
+     "d": "Shows SSL VPN statistics.",
+     "w": "You check SSL VPN usage and errors.",
+     "u": "Run it on its own.",
+     "t": "SSL VPN"
+    },
+    {
+     "c": "diagnose switch-controller switch-info port-stats <switch> <port>",
+     "d": "Shows port counters for a managed switch.",
+     "w": "A port has errors or drops.",
+     "u": "diagnose switch-controller switch-info port-stats <switch-serial> <port>. Run it several times and look for counters that keep rising.",
+     "t": "FortiSwitch"
+    },
+    {
+     "c": "diagnose switch-controller switch-info modules <switch>",
+     "d": "Shows SFP modules in a managed switch.",
+     "w": "A fibre link will not come up.",
+     "u": "diagnose switch-controller switch-info modules <switch-serial>. A summary form may also exist: check with ?.",
+     "t": "FortiSwitch"
+    },
+    {
+     "c": "diagnose switch-controller switch-info mclag list",
+     "d": "Shows MCLAG information for a managed switch.",
+     "w": "An MCLAG pair misbehaves.",
+     "u": "Also mclag icl and mclag peer-consistency-check. Check the options with ?.",
+     "t": "FortiSwitch"
+    },
+    {
+     "c": "diagnose switch-controller switch-info flapguard status",
+     "d": "Shows flap guard state on a managed switch.",
+     "w": "A port keeps going down.",
+     "u": "Add the switch serial if the CLI asks for it. Check the options with ?.",
+     "t": "FortiSwitch"
+    },
+    {
+     "c": "diagnose wireless-controller wlac -c sta",
+     "d": "Shows the clients as the controller sees them (control plane).",
+     "w": "A wireless client cannot connect.",
+     "u": "Run it on its own. For live data use wlac -d sta.",
+     "t": "FortiAP (wireless)"
+    },
+    {
+     "c": "diagnose wireless-controller wlac sta_filter <mac> 255",
+     "d": "Filters wireless debug to one client.",
+     "w": "You debug one client's connection.",
+     "u": "Set the filter, then run diagnose debug enable. Clear it with diagnose wireless-controller wlac sta_filter clear. Debug is CPU-heavy, so keep the filter to one MAC and turn it off afterwards.",
+     "t": "FortiAP (wireless)"
+    },
+    {
+     "c": "diagnose debug application hatalk -1",
+     "d": "Debugs the HA heartbeat daemon.",
+     "w": "HA members do not see each other.",
+     "u": "Then diagnose debug enable. Finish with diagnose debug disable and diagnose debug reset.",
+     "t": "HA"
+    },
+    {
+     "c": "diagnose log test",
+     "d": "Generates test log messages.",
+     "w": "You check that logs reach FortiAnalyzer or syslog.",
+     "u": "Run it, then look for the test entries on the receiving server.",
+     "t": "Logging"
+    },
+    {
+     "c": "diagnose debug application miglogd -1",
+     "d": "Debugs the log daemon.",
+     "w": "Logs are missing or not sent.",
+     "u": "Then diagnose debug enable. Finish with diagnose debug disable and diagnose debug reset.",
+     "t": "Logging"
+    },
+    {
+     "c": "diagnose firewall shaper traffic-shaper list",
+     "d": "Shows traffic shapers and their use.",
+     "w": "Traffic shaping does not behave as expected.",
+     "u": "Also: diagnose firewall shaper traffic-shaper stats list.",
+     "t": "Firewall & NAT"
+    },
+    {
+     "c": "diagnose firewall dynamic list",
+     "d": "Lists dynamic address objects and what they resolved to.",
+     "w": "A Fabric connector or dynamic address does not match.",
+     "u": "Run it on its own.",
+     "t": "Firewall & NAT"
+    },
+    {
+     "c": "diagnose endpoint fctems test-connectivity <ems>",
+     "d": "Tests the connection to a FortiClient EMS server.",
+     "w": "ZTNA or endpoint tags are missing.",
+     "u": "Use the EMS name as configured on the FortiGate.",
+     "t": "Security Fabric"
     }
    ]
   }
