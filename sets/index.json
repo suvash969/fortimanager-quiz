@@ -46,5 +46,11 @@
   "title": "FortiAnalyzer level check",
   "file": "sets/faz-level-check.json",
   "count": 42
+ },
+ {
+  "id": "az-level-check",
+  "title": "Azure networking level check",
+  "file": "sets/az-level-check.json",
+  "count": 42
  }
 ]

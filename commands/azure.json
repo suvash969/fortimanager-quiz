@@ -301,7 +301,7 @@
      "c": "Test-AzNetworkWatcherIPFlow -NetworkWatcher $nw -TargetVirtualMachineId <vm-id> -Direction Outbound -Protocol TCP -LocalIPAddress <vm-ip> -LocalPort 60000 -RemoteIPAddress <ip> -RemotePort 443",
      "d": "Tests whether an NSG allows or denies a flow, and names the rule.",
      "w": "You want to know which NSG rule blocks a connection.",
-     "u": "Read Access and RuleName in the result. Direction is Inbound or Outbound, Protocol is TCP or UDP. It checks NSG rules only, not routes or the whole path.",
+     "u": "Read Access and RuleName in the result. It checks NSG rules (and Virtual Network Manager admin rules) for TCP and UDP, not routes. Direction is Inbound or Outbound.",
      "t": "Network Watcher"
     },
     {
@@ -315,7 +315,7 @@
      "c": "Test-AzNetworkWatcherConnectivity -NetworkWatcher $nw -SourceId <vm-id> -DestinationAddress <ip> -DestinationPort 443",
      "d": "Tests a connection from a VM to a destination.",
      "w": "You want an end-to-end test from Azure.",
-     "u": "Source must be an Azure VM. Per the Network Watcher overview, the VM needs the Network Watcher agent extension. Read ConnectionStatus (for example Reachable or Unreachable), the latency figures and the Hops list for any Issues.",
+     "u": "The source must be an Azure resource such as a VM. Read ConnectionStatus (for example Reachable or Unreachable), the latency figures and the Hops list for any Issues. The agent extension is no longer required, per the current Network Watcher docs.",
      "t": "Network Watcher"
     },
     {
@@ -349,7 +349,7 @@
      "c": "Reset-AzVirtualNetworkGateway -VirtualNetworkGateway $gw",
      "d": "Resets the whole VPN gateway.",
      "w": "Last resort when the gateway itself misbehaves.",
-     "u": "It drops every tunnel on that gateway and can cause an outage of several minutes. The cmdlet asks you to confirm. Get the object first with $gw = Get-AzVirtualNetworkGateway ... and get approval.",
+     "u": "It resets the gateway (by default the primary instance) and can cause an outage of several minutes. There is no confirmation prompt, so be careful. Get the object first with $gw = Get-AzVirtualNetworkGateway ... and get approval.",
      "t": "Change"
     }
    ]

@@ -187,9 +187,10 @@ const CHAP = {"01":"Intro & initial setup","02":"Administration & ADOMs","03":"D
  "p01":"Basics & output","p02":"Your PC's network","p03":"Reachability tests","p04":"DNS & DDNS","p05":"Changing settings","p06":"SSH & scripts",
  "s01":"Basics & FortiLink","s02":"Ports & links","s03":"VLAN & STP","s04":"Trunks & MCLAG","s05":"PoE & security","s06":"Troubleshooting & maintenance",
  "a01":"Access & login","a02":"cfg settings","a03":"Wireless state","a04":"Scans, mesh & security","a05":"Controller side",
- "l01":"Basics & system","l02":"Devices & log flow","l03":"Storage & disk","l04":"Reports & SQL","l05":"Backup, licence & HA","l06":"Network & debug"};
+ "l01":"Basics & system","l02":"Devices & log flow","l03":"Storage & disk","l04":"Reports & SQL","l05":"Backup, licence & HA","l06":"Network & debug",
+ "z01":"Start & context","z02":"VNets & addressing","z03":"NSGs & firewalls","z04":"Routing & BGP","z05":"Gateways, VPN & services","z06":"Network Watcher & changes"};
 const bookRef = (p) => (/^Lab/.test(p) ? "" : "Book ") + esc(p);
-const chapName = (c) => c[0] === "g" ? "FortiGate ch " + c.slice(1) : c[0] === "p" ? "PowerShell ch " + c.slice(1) : c[0] === "s" ? "FortiSwitch ch " + c.slice(1) : c[0] === "a" ? "FortiAP ch " + c.slice(1) : c[0] === "l" ? "FortiAnalyzer ch " + c.slice(1) : "FortiManager ch " + c;
+const chapName = (c) => c[0] === "g" ? "FortiGate ch " + c.slice(1) : c[0] === "p" ? "PowerShell ch " + c.slice(1) : c[0] === "s" ? "FortiSwitch ch " + c.slice(1) : c[0] === "a" ? "FortiAP ch " + c.slice(1) : c[0] === "l" ? "FortiAnalyzer ch " + c.slice(1) : c[0] === "z" ? "Azure ch " + c.slice(1) : "FortiManager ch " + c;
 const KEY = "fmgquiz.v1";
 const $ = (s) => document.querySelector(s);
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -227,7 +228,7 @@ async function renderHome(){
   show("home");
   const days = new Set(state.sessions.map(s => new Date(s.ts).toDateString()));
   let streak = 0; for (let d = new Date(); days.has(d.toDateString()); d.setDate(d.getDate()-1)) streak++;
-  $("#streak").textContent = state.sessions.length ? `${streak} day streak · ${state.answers.length} questions answered in total` : "Welcome. Start with the FortiManager level check (or the FortiGate, PowerShell, FortiSwitch, FortiAP or FortiAnalyzer one). The Commands tab has CLI cheat sheets for FortiGate, FortiManager, FortiAnalyzer, FortiSwitch and FortiAP.";
+  $("#streak").textContent = state.sessions.length ? `${streak} day streak · ${state.answers.length} questions answered in total` : "Welcome. Start with the FortiManager level check (or the FortiGate, PowerShell, FortiSwitch, FortiAP, FortiAnalyzer or Azure one). The Commands tab has CLI cheat sheets for FortiGate, FortiManager, FortiAnalyzer, FortiSwitch and FortiAP.";
 
   for (const e of index) await setIds(e);
   let cur = index.find(e => answeredIn(e.id).size < e.ids.length) || index[index.length-1];
@@ -248,7 +249,7 @@ async function renderHome(){
   document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => { const e = index.find(x => x.id === b.dataset.set); startSet(e, answeredIn(e.id).size >= e.ids.length); });
 
   const chs = Object.keys(CHAP), chip = (c) => `<button class="chip" aria-pressed="${state.sel.ch.includes(c)}" data-ch="${c}">${c.replace(/^[a-z]/,"")} ${CHAP[c]}</button>`;
-  $("#chChips").innerHTML = `<div class="small muted" style="width:100%">FortiManager</div>${chs.filter(c => /^\d/.test(c)).map(chip).join("")}<div class="small muted" style="width:100%;margin-top:6px">FortiGate</div>${chs.filter(c => c[0] === "g").map(chip).join("")}<div class="small muted" style="width:100%;margin-top:6px">PowerShell</div>${chs.filter(c => c[0] === "p").map(chip).join("")}<div class="small muted" style="width:100%;margin-top:6px">FortiSwitch</div>${chs.filter(c => c[0] === "s").map(chip).join("")}<div class="small muted" style="width:100%;margin-top:6px">FortiAP</div>${chs.filter(c => c[0] === "a").map(chip).join("")}<div class="small muted" style="width:100%;margin-top:6px">FortiAnalyzer</div>${chs.filter(c => c[0] === "l").map(chip).join("")}`;
+  $("#chChips").innerHTML = `<div class="small muted" style="width:100%">FortiManager</div>${chs.filter(c => /^\d/.test(c)).map(chip).join("")}<div class="small muted" style="width:100%;margin-top:6px">FortiGate</div>${chs.filter(c => c[0] === "g").map(chip).join("")}<div class="small muted" style="width:100%;margin-top:6px">PowerShell</div>${chs.filter(c => c[0] === "p").map(chip).join("")}<div class="small muted" style="width:100%;margin-top:6px">FortiSwitch</div>${chs.filter(c => c[0] === "s").map(chip).join("")}<div class="small muted" style="width:100%;margin-top:6px">FortiAP</div>${chs.filter(c => c[0] === "a").map(chip).join("")}<div class="small muted" style="width:100%;margin-top:6px">FortiAnalyzer</div>${chs.filter(c => c[0] === "l").map(chip).join("")}<div class="small muted" style="width:100%;margin-top:6px">Azure networking</div>${chs.filter(c => c[0] === "z").map(chip).join("")}`;
   $("#dChips").innerHTML = [[1,"Basic"],[2,"Intermediate"],[3,"Hard"]].map(([d,n]) => `<button class="chip" aria-pressed="${state.sel.d.includes(d)}" data-d="${d}">${n}</button>`).join("");
   $("#mChips").innerHTML = [["unseen","Not yet answered"],["missed","Ones I got wrong"],["all","Anything"]].map(([m,n]) => `<button class="chip" aria-pressed="${state.sel.mode===m}" data-m="${m}">${n}</button>`).join("");
   document.querySelectorAll("[data-ch]").forEach(b => b.onclick = () => { toggle(state.sel.ch, b.dataset.ch); save(); renderHome(); });

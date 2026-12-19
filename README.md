@@ -18,7 +18,7 @@ The **PowerShell** tab has Windows networking commands (with FortiGate SSH and R
 Progress is stored only on your device (browser storage).
 
 ## How the question sets work
-- `questions/NN.json` (FortiManager, ids like `04-12`) and `questions/fg-*.json` (FortiGate, ids like `g11-05`) `questions/ps-*.json` (PowerShell, ids like `p03-02`), `questions/fsw-*.json` (FortiSwitch, `s02-01`), `questions/fap-*.json` (FortiAP, `a02-01`) and `questions/faz-*.json` (FortiAnalyzer, `l02-01`): question packs. `tools/build.py` checks them and writes `questions/bank.json`.
+- `questions/NN.json` (FortiManager, ids like `04-12`) and `questions/fg-*.json` (FortiGate, ids like `g11-05`) `questions/ps-*.json` (PowerShell, ids like `p03-02`), `questions/fsw-*.json` (FortiSwitch, `s02-01`), `questions/fap-*.json` (FortiAP, `a02-01`) `questions/faz-*.json` (FortiAnalyzer, `l02-01`) and `questions/az-*.json` (Azure networking, `z02-01`): question packs. `tools/build.py` checks them and writes `questions/bank.json`.
 - `sets/day-NN.json`: the daily sets, listed in `sets/index.json`.
 - `tools/make_set.py`: builds a set from the bank (difficulty mix, chapters, favoured topics, questions to repeat).
 - `tools/analyse.py`: reads a results code and shows accuracy by chapter, level and topic, the wrong answers, and the questions to repeat.

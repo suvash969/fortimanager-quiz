@@ -1,0 +1,717 @@
+[
+ [
+  "z01-01",
+  1,
+  "signin",
+  "Which cmdlet signs you in to Azure from PowerShell?",
+  [
+   "`Connect-AzAccount`",
+   "`Login-Azure`",
+   "`Get-AzContext`",
+   "`Set-AzAccount`"
+  ],
+  [
+   0
+  ],
+  "`Connect-AzAccount` starts the sign-in. `Get-AzContext` only shows where you are signed in.",
+  ""
+ ],
+ [
+  "z01-02",
+  1,
+  "context",
+  "Commands return nothing, or the wrong resources. Which cmdlet shows which account and subscription you are using?",
+  [
+   "`Get-AzContext`",
+   "`Get-AzSubscription`",
+   "`Get-AzResourceGroup`",
+   "`Get-AzVirtualNetwork`"
+  ],
+  [
+   0
+  ],
+  "`Get-AzContext` shows the current account and subscription. `Get-AzSubscription` lists all the subscriptions you can use.",
+  ""
+ ],
+ [
+  "z01-03",
+  2,
+  "context",
+  "Which cmdlet switches the subscription that later commands use, after you are already signed in?",
+  [
+   "`Set-AzContext -Subscription \"<name-or-id>\"`",
+   "`Select-AzSubscription -Use`",
+   "`Get-AzContext -Subscription \"<name-or-id>\"`",
+   "`Get-AzSubscription -Set`"
+  ],
+  [
+   0
+  ],
+  "`Set-AzContext -Subscription` selects it. Check with `Get-AzContext`.",
+  ""
+ ],
+ [
+  "z01-04",
+  2,
+  "signin",
+  "You cannot open a browser on the machine you are using. What helps with sign-in?",
+  [
+   "`Connect-AzAccount -DeviceCode`",
+   "`Connect-AzAccount -NoBrowser -Password`",
+   "`Get-AzContext -DeviceCode`",
+   "`Set-AzContext -DeviceCode`"
+  ],
+  [
+   0
+  ],
+  "`-DeviceCode` lets you sign in from another device's browser. Never put a password in a script.",
+  ""
+ ],
+ [
+  "z01-05",
+  2,
+  "scope",
+  "Most Az.Network cmdlets for one resource need which two things?",
+  [
+   "The resource name and the resource group (-Name and -ResourceGroupName)",
+   "The resource's IP address only",
+   "The subscription password",
+   "A Network Watcher instance"
+  ],
+  [
+   0
+  ],
+  "You normally give `-Name` and `-ResourceGroupName`. Find resource group names with `Get-AzResourceGroup`.",
+  ""
+ ],
+ [
+  "z01-06",
+  1,
+  "install",
+  "Which command installs the Az PowerShell modules for your own user?",
+  [
+   "`Install-Module Az -Scope CurrentUser`",
+   "`Add-AzModule`",
+   "`Get-Module Az -Install`",
+   "`Update-Help Az`"
+  ],
+  [
+   0
+  ],
+  "`Install-Module Az -Scope CurrentUser` installs the Az bundle. It needs internet and often approval on a work PC.",
+  ""
+ ],
+ [
+  "z01-07",
+  3,
+  "find",
+  "How can you list the read-only networking cmdlets in the Az.Network module?",
+  [
+   "`Get-Command -Module Az.Network -Verb Get`",
+   "`Get-Help Az.Network -Read`",
+   "`Get-AzNetworkCommand`",
+   "`Find-AzNetwork`"
+  ],
+  [
+   0
+  ],
+  "`Get-Command -Module Az.Network -Verb Get` lists the Get- cmdlets. Add a name filter to narrow it.",
+  ""
+ ],
+ [
+  "z02-01",
+  1,
+  "vnet",
+  "Which cmdlet lists the virtual networks in the subscription?",
+  [
+   "`Get-AzVirtualNetwork`",
+   "`Get-AzNetwork`",
+   "`Get-AzSubnet`",
+   "`Get-AzVnetList`"
+  ],
+  [
+   0
+  ],
+  "`Get-AzVirtualNetwork` lists virtual networks. Add `-Name` and `-ResourceGroupName` for one.",
+  ""
+ ],
+ [
+  "z02-02",
+  2,
+  "subnet",
+  "How do you list the subnets of one virtual network?",
+  [
+   "`(Get-AzVirtualNetwork -Name <vnet> -ResourceGroupName <rg>).Subnets`",
+   "`Get-AzSubnetList <vnet>`",
+   "`Get-AzVirtualNetwork -ShowSubnets`",
+   "`Get-AzNetworkInterface -Subnets`"
+  ],
+  [
+   0
+  ],
+  "The subnets are a property of the virtual network object. `Get-AzVirtualNetworkSubnetConfig` can also read one.",
+  ""
+ ],
+ [
+  "z02-03",
+  2,
+  "peering",
+  "Two virtual networks cannot talk. Which cmdlet shows the peerings of a virtual network?",
+  [
+   "`Get-AzVirtualNetworkPeering -VirtualNetworkName <vnet> -ResourceGroupName <rg>`",
+   "`Get-AzVirtualNetworkLink`",
+   "`Get-AzNetworkPeer`",
+   "`Get-AzVnetConnection`"
+  ],
+  [
+   0
+  ],
+  "`Get-AzVirtualNetworkPeering` lists them. Check that PeeringState is Connected, and look at both sides.",
+  ""
+ ],
+ [
+  "z02-04",
+  3,
+  "peering",
+  "Virtual network A is peered with B, and B is peered with C. Can A reach C through B by default?",
+  [
+   "No, peering is not transitive",
+   "Yes, peering is transitive",
+   "Yes, but only for TCP",
+   "Only if both are in the same resource group"
+  ],
+  [
+   0
+  ],
+  "Peering is not transitive. A needs its own peering with C, or a hub design such as a gateway or firewall appliance in the middle.",
+  ""
+ ],
+ [
+  "z02-05",
+  2,
+  "nic",
+  "Which cmdlet lists the network cards and their private IP addresses?",
+  [
+   "`Get-AzNetworkInterface`",
+   "`Get-AzPublicIpAddress`",
+   "`Get-AzVirtualNetwork`",
+   "`Get-AzNetworkWatcher`"
+  ],
+  [
+   0
+  ],
+  "`Get-AzNetworkInterface` lists NICs. The private IPs are in the IpConfigurations property.",
+  ""
+ ],
+ [
+  "z02-06",
+  1,
+  "publicip",
+  "Which cmdlet lists public IP addresses?",
+  [
+   "`Get-AzPublicIpAddress`",
+   "`Get-AzPublicNetwork`",
+   "`Get-AzNetworkInterface`",
+   "`Get-AzRouteTable`"
+  ],
+  [
+   0
+  ],
+  "`Get-AzPublicIpAddress` lists them, including whether they are static or dynamic.",
+  ""
+ ],
+ [
+  "z02-07",
+  3,
+  "quota",
+  "A deployment fails because a network limit is reached. Which cmdlet shows network resource usage against the limits for a region?",
+  [
+   "`Get-AzNetworkUsage -Location <region>`",
+   "`Get-AzNetworkQuota`",
+   "`Get-AzSubscription -Usage`",
+   "`Get-AzResourceGroup -Limits`"
+  ],
+  [
+   0
+  ],
+  "`Get-AzNetworkUsage -Location uksouth` (for example) shows current use and limits.",
+  ""
+ ],
+ [
+  "z03-01",
+  1,
+  "nsg",
+  "Which cmdlet lists network security groups?",
+  [
+   "`Get-AzNetworkSecurityGroup`",
+   "`Get-AzSecurityGroup`",
+   "`Get-AzFirewallRule`",
+   "`Get-AzNetworkRule`"
+  ],
+  [
+   0
+  ],
+  "`Get-AzNetworkSecurityGroup` lists NSGs. The rules are in the SecurityRules property.",
+  ""
+ ],
+ [
+  "z03-02",
+  2,
+  "nsg",
+  "Two NSG rules match the same traffic. Which one applies?",
+  [
+   "The one with the lower priority number",
+   "The one with the higher priority number",
+   "The one created first",
+   "Both, in alphabetical order"
+  ],
+  [
+   0
+  ],
+  "Lower numbers are processed first, so they win. Rules are processed until a match is found.",
+  ""
+ ],
+ [
+  "z03-03",
+  2,
+  "nsg",
+  "An NSG is attached to both a subnet and a VM's NIC. What happens to inbound traffic?",
+  [
+   "It must be allowed by both NSGs",
+   "Only the NIC NSG is used",
+   "Only the subnet NSG is used",
+   "The NSG with the most rules wins"
+  ],
+  [
+   0
+  ],
+  "Both NSGs are evaluated. A deny in either blocks the traffic, so check both or use the effective rules.",
+  ""
+ ],
+ [
+  "z03-04",
+  2,
+  "effective",
+  "You cannot tell which rule is blocking. Which cmdlet shows the rules actually applied to a NIC?",
+  [
+   "`Get-AzEffectiveNetworkSecurityGroup -NetworkInterfaceName <nic> -ResourceGroupName <rg>`",
+   "`Get-AzNetworkSecurityGroup -Effective`",
+   "`Get-AzNetworkSecurityRuleConfig -Applied`",
+   "`Test-AzNetworkSecurity`"
+  ],
+  [
+   0
+  ],
+  "The effective view combines the subnet and NIC NSGs. The VM must be running for it to work.",
+  ""
+ ],
+ [
+  "z03-05",
+  3,
+  "effective",
+  "Which TWO cmdlets show effective settings for a network interface?",
+  [
+   "`Get-AzEffectiveNetworkSecurityGroup`",
+   "`Get-AzEffectiveRouteTable`",
+   "`Get-AzNetworkSecurityGroup`",
+   "`Get-AzRouteTable`"
+  ],
+  [
+   0,
+   1
+  ],
+  "The two Effective cmdlets show what is really applied. The plain Get- versions show only what is defined in one resource.",
+  ""
+ ],
+ [
+  "z03-06",
+  2,
+  "fw",
+  "Which cmdlet lists Azure Firewalls?",
+  [
+   "`Get-AzFirewall`",
+   "`Get-AzNetworkSecurityGroup`",
+   "`Get-AzFirewallRule`",
+   "`Get-AzWaf`"
+  ],
+  [
+   0
+  ],
+  "`Get-AzFirewall` lists Azure Firewalls. Firewall policies are listed with `Get-AzFirewallPolicy`.",
+  ""
+ ],
+ [
+  "z03-07",
+  3,
+  "change",
+  "You add an NSG rule with `Add-AzNetworkSecurityRuleConfig`. What makes the change take effect in Azure?",
+  [
+   "Saving it with `Set-AzNetworkSecurityGroup`",
+   "Restarting the VM",
+   "Nothing, it applies immediately to the object in Azure",
+   "Running `Connect-AzAccount` again"
+  ],
+  [
+   0
+  ],
+  "`Add-AzNetworkSecurityRuleConfig` changes the object in your session. `Set-AzNetworkSecurityGroup` writes it to Azure, so test in a non-production NSG first and get approval.",
+  ""
+ ],
+ [
+  "z04-01",
+  1,
+  "routes",
+  "Which cmdlet lists route tables (user defined routes)?",
+  [
+   "`Get-AzRouteTable`",
+   "`Get-AzRoute`",
+   "`Get-AzNetworkRoute`",
+   "`Get-AzEffectiveRoute`"
+  ],
+  [
+   0
+  ],
+  "`Get-AzRouteTable` lists them. The routes are in the Routes property.",
+  ""
+ ],
+ [
+  "z04-02",
+  2,
+  "routes",
+  "A user defined route sends traffic to your firewall appliance. Which next hop type is that?",
+  [
+   "VirtualAppliance",
+   "VnetLocal",
+   "Internet",
+   "None"
+  ],
+  [
+   0
+  ],
+  "`VirtualAppliance` needs the appliance's IP as the next hop address. `None` drops traffic and `Internet` sends it to the internet.",
+  ""
+ ],
+ [
+  "z04-03",
+  2,
+  "effective",
+  "Which cmdlet shows the routes a NIC really uses, combining system, user and BGP routes?",
+  [
+   "`Get-AzEffectiveRouteTable -NetworkInterfaceName <nic> -ResourceGroupName <rg>`",
+   "`Get-AzRouteTable -Effective`",
+   "`Get-AzNetworkWatcherTopology`",
+   "`Get-AzRouteConfig`"
+  ],
+  [
+   0
+  ],
+  "`Get-AzEffectiveRouteTable` shows the result. The VM must be running.",
+  ""
+ ],
+ [
+  "z04-04",
+  3,
+  "prefix",
+  "Two routes match a destination: 10.0.0.0/16 and 10.0.1.0/24. Which is used?",
+  [
+   "10.0.1.0/24, the most specific prefix",
+   "10.0.0.0/16, the shortest prefix",
+   "Whichever was created first",
+   "Both, traffic is split"
+  ],
+  [
+   0
+  ],
+  "The most specific (longest) prefix wins. Route source only decides between routes with the same prefix.",
+  ""
+ ],
+ [
+  "z04-05",
+  3,
+  "bgp",
+  "Which cmdlet shows BGP peer state and the number of routes received on a gateway?",
+  [
+   "`Get-AzVirtualNetworkGatewayBGPPeerStatus`",
+   "`Get-AzVirtualNetworkGatewayConnection`",
+   "`Get-AzRouteTable`",
+   "`Get-AzNetworkWatcherTopology`"
+  ],
+  [
+   0
+  ],
+  "The output has State and RoutesReceived. Use it when BGP over the VPN is down.",
+  ""
+ ],
+ [
+  "z04-06",
+  3,
+  "bgp",
+  "On-premises networks are missing in Azure. Which cmdlet shows routes the VPN gateway learned, including BGP routes?",
+  [
+   "`Get-AzVirtualNetworkGatewayLearnedRoute`",
+   "`Get-AzVirtualNetworkGatewayAdvertisedRoute`",
+   "`Get-AzLocalNetworkGateway`",
+   "`Get-AzRouteTable`"
+  ],
+  [
+   0
+  ],
+  "`LearnedRoute` shows what the gateway learned. `AdvertisedRoute` shows what it sends to a peer.",
+  ""
+ ],
+ [
+  "z04-07",
+  2,
+  "udr",
+  "A VM must stop reaching the internet directly and go through a firewall. What do you usually add?",
+  [
+   "A user defined route on the subnet with the firewall as next hop",
+   "A second public IP",
+   "A bigger VM size",
+   "A DNS zone"
+  ],
+  [
+   0
+  ],
+  "Attach a route table with a route (for example 0.0.0.0/0) to the firewall appliance as next hop.",
+  ""
+ ],
+ [
+  "z05-01",
+  1,
+  "vpn",
+  "Which cmdlet shows a VPN connection and whether it is up?",
+  [
+   "`Get-AzVirtualNetworkGatewayConnection -Name <conn> -ResourceGroupName <rg>`",
+   "`Get-AzVpnStatus`",
+   "`Get-AzLocalNetworkGateway`",
+   "`Get-AzVirtualNetwork`"
+  ],
+  [
+   0
+  ],
+  "Check ConnectionStatus: Connected is good. Then compare with the FortiGate, for example with `diagnose vpn ike gateway list`.",
+  ""
+ ],
+ [
+  "z05-02",
+  2,
+  "lng",
+  "What does a local network gateway represent in Azure?",
+  [
+   "The on-premises VPN device: its public IP and address prefixes",
+   "The Azure VPN gateway itself",
+   "A peering to another virtual network",
+   "A NAT gateway"
+  ],
+  [
+   0
+  ],
+  "The local network gateway describes your on-premises site. For a FortiGate, its IP is the FortiGate's public IP.",
+  ""
+ ],
+ [
+  "z05-03",
+  2,
+  "gwsubnet",
+  "A VPN gateway needs a subnet with which exact name?",
+  [
+   "GatewaySubnet",
+   "VpnSubnet",
+   "GatewayNet",
+   "Any name you like"
+  ],
+  [
+   0
+  ],
+  "Azure requires the subnet to be named `GatewaySubnet`.",
+  ""
+ ],
+ [
+  "z05-04",
+  2,
+  "reset",
+  "Which cmdlet resets one VPN connection?",
+  [
+   "`Reset-AzVirtualNetworkGatewayConnection`",
+   "`Reset-AzVirtualNetworkGateway`",
+   "`Restart-AzVpn`",
+   "`Clear-AzVirtualNetworkGatewayConnection`"
+  ],
+  [
+   0
+  ],
+  "`Reset-AzVirtualNetworkGatewayConnection` resets one connection. `Reset-AzVirtualNetworkGateway` resets the gateway (a gateway-wide outage), so use a maintenance window.",
+  ""
+ ],
+ [
+  "z05-05",
+  3,
+  "dns",
+  "Which module do `Get-AzDnsZone` and `Get-AzDnsRecordSet` belong to?",
+  [
+   "Az.Dns",
+   "Az.Network",
+   "Az.PrivateDns",
+   "Az.Accounts"
+  ],
+  [
+   0
+  ],
+  "Public DNS zones are in Az.Dns. Private DNS zones are in Az.PrivateDns. Both are part of the Az bundle.",
+  ""
+ ],
+ [
+  "z05-06",
+  3,
+  "pe",
+  "A service behind a private endpoint cannot be reached by name. What do you check?",
+  [
+   "That the private DNS zone is linked to your virtual network and resolves the private IP",
+   "That the VM has a public IP",
+   "That the subscription is in the same region",
+   "That the NSG has priority 100"
+  ],
+  [
+   0
+  ],
+  "Private endpoints rely on DNS resolving to the private IP. Check the zone's virtual network link and the connection state.",
+  ""
+ ],
+ [
+  "z05-07",
+  3,
+  "appgw",
+  "Which cmdlet shows the backend health of an application gateway?",
+  [
+   "`Get-AzApplicationGatewayBackendHealth -Name <agw> -ResourceGroupName <rg>`",
+   "`Get-AzApplicationGateway` alone",
+   "`Get-AzLoadBalancer`",
+   "`Get-AzNetworkWatcherTopology`"
+  ],
+  [
+   0
+  ],
+  "`Get-AzApplicationGateway` returns the configuration. Backend health needs `Get-AzApplicationGatewayBackendHealth`.",
+  ""
+ ],
+ [
+  "z06-01",
+  1,
+  "watcher",
+  "What is Network Watcher used for?",
+  [
+   "Diagnosing network paths and rules, for example IP flow, next hop and connectivity tests",
+   "Backing up virtual networks",
+   "Billing for network traffic",
+   "Creating public IP addresses"
+  ],
+  [
+   0
+  ],
+  "Network Watcher provides diagnostic tools such as IP flow verify, next hop, connection troubleshoot and topology.",
+  ""
+ ],
+ [
+  "z06-02",
+  2,
+  "ipflow",
+  "Which cmdlet tells you whether an NSG allows a flow and names the rule?",
+  [
+   "`Test-AzNetworkWatcherIPFlow`",
+   "`Get-AzNetworkWatcherNextHop`",
+   "`Get-AzNetworkWatcherTopology`",
+   "`Test-AzNetworkWatcherIPFlowVerify`"
+  ],
+  [
+   0
+  ],
+  "`Test-AzNetworkWatcherIPFlow` returns Access and RuleName. It checks NSG rules, plus Azure Virtual Network Manager admin rules, for TCP and UDP. It does not check routes (use the next hop test for that). There is no cmdlet called `...IPFlowVerify`.",
+  ""
+ ],
+ [
+  "z06-03",
+  2,
+  "nexthop",
+  "Which cmdlet shows where a VM sends traffic for a destination?",
+  [
+   "`Get-AzNetworkWatcherNextHop`",
+   "`Test-AzNetworkWatcherIPFlow`",
+   "`Get-AzNetworkWatcherTopology`",
+   "`Get-AzRouteTable`"
+  ],
+  [
+   0
+  ],
+  "`Get-AzNetworkWatcherNextHop` shows NextHopType and NextHopIpAddress for the VM and destination.",
+  ""
+ ],
+ [
+  "z06-04",
+  3,
+  "connect",
+  "`Test-AzNetworkWatcherConnectivity -SourceId` needs the source to be what?",
+  [
+   "An Azure VM",
+   "Any on-premises PC",
+   "A public IP address",
+   "A storage account"
+  ],
+  [
+   0
+  ],
+  "The source must be an Azure resource such as a VM (VM scale sets, Bastion and Application Gateway v2 are also supported). It cannot be an on-premises PC. Connection troubleshoot is agentless now, so the Network Watcher agent extension is no longer required. You pass the source with -SourceId and need a Network Watcher in that region.",
+  ""
+ ],
+ [
+  "z06-05",
+  2,
+  "topology",
+  "Which cmdlet shows how the resources in a resource group are connected?",
+  [
+   "`Get-AzNetworkWatcherTopology`",
+   "`Get-AzNetworkWatcherNextHop`",
+   "`Test-AzNetworkWatcherIPFlow`",
+   "`Get-AzNetworkUsage`"
+  ],
+  [
+   0
+  ],
+  "`Get-AzNetworkWatcherTopology -NetworkWatcher $nw -TargetResourceGroupName <rg>` shows the topology.",
+  ""
+ ],
+ [
+  "z06-06",
+  3,
+  "reset",
+  "What does `Reset-AzVirtualNetworkGateway` do?",
+  [
+   "Resets the gateway and drops its VPN tunnels, causing an outage",
+   "Resets only one tunnel",
+   "Changes the gateway's public IP back to dynamic",
+   "Deletes the gateway"
+  ],
+  [
+   0
+  ],
+  "It resets the gateway (by default the primary instance) and can cause an outage of several minutes. There is no confirmation prompt, so be careful. Pass the gateway object from `Get-AzVirtualNetworkGateway`. On an active-active gateway you can reset one instance with `-GatewayVip`. Get approval and use a maintenance window.",
+  ""
+ ],
+ [
+  "z06-07",
+  3,
+  "approval",
+  "Before you change an NSG on a live production subnet, what is a good habit?",
+  [
+   "Test the rule in a non-production NSG first and get approval",
+   "Open all ports first, then remove rules later",
+   "Make the change from a personal account",
+   "Skip checking the effective rules"
+  ],
+  [
+   0
+  ],
+  "NSG changes take effect as soon as they are saved. Narrow the source and destination, test first, and verify with `Get-AzEffectiveNetworkSecurityGroup`.",
+  ""
+ ]
+]
