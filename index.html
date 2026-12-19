@@ -384,15 +384,15 @@ function renderStats(){
 }
 
 /* ---------- commands tab ---------- */
-const CMD_FILES = {fortigate: "commands/fortigate.json", fortimanager: "commands/fortimanager.json", fortianalyzer: "commands/fortianalyzer.json", fortiswitch: "commands/fortiswitch.json", fortiap: "commands/fortiap.json", powershell: "commands/powershell.json"};
-const CMD_NAMES = {fortigate: "FortiGate", fortimanager: "FortiManager", fortianalyzer: "FortiAnalyzer", fortiswitch: "FortiSwitch", fortiap: "FortiAP", powershell: "PowerShell"};
-const CMD_SUBJECTS = ["fortigate", "fortimanager", "fortianalyzer", "fortiswitch", "fortiap"];
+const CMD_FILES = {fortigate: "commands/fortigate.json", fortimanager: "commands/fortimanager.json", fortianalyzer: "commands/fortianalyzer.json", fortiswitch: "commands/fortiswitch.json", fortiap: "commands/fortiap.json", powershell: "commands/powershell.json", azure: "commands/azure.json"};
+const CMD_NAMES = {fortigate: "FortiGate", fortimanager: "FortiManager", fortianalyzer: "FortiAnalyzer", fortiswitch: "FortiSwitch", fortiap: "FortiAP", powershell: "Windows networking", azure: "Azure networking"};
+const CMD_SUBJECTS = ["fortigate", "fortimanager", "fortianalyzer", "fortiswitch", "fortiap"], PS_SUBJECTS = ["powershell", "azure"];
 const cmdData = {}, cmdSel = {subj: state.cmdSubj || "fortigate", grp: "all", top: "all", q: ""};
 document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => {
   const t = b.dataset.tab;
   if (t === "notes") return show("notes");
   if (t !== "cmds" && t !== "ps") return renderHome();
-  const subj = t === "ps" ? "powershell" : state.cmdSubj || "fortigate";
+  const subj = t === "ps" ? (PS_SUBJECTS.includes(cmdSel.subj) ? cmdSel.subj : "powershell") : (CMD_SUBJECTS.includes(state.cmdSubj) ? state.cmdSubj : "fortigate");
   if (subj !== cmdSel.subj) Object.assign(cmdSel, {subj, grp: "all", top: "all"});
   renderCmds();
 });
@@ -402,10 +402,10 @@ $("#cSearch").oninput = (e) => { cmdSel.q = e.target.value.trim().toLowerCase();
 
 async function renderCmds(){
   show("cmds");
-  const ps = cmdSel.subj === "powershell";
+  const ps = PS_SUBJECTS.includes(cmdSel.subj);
   document.querySelectorAll("#cmds [data-tab]").forEach(t => t.setAttribute("aria-selected", t.dataset.tab === (ps ? "ps" : "cmds")));
-  $("#cSubj").innerHTML = (ps ? [] : CMD_SUBJECTS).map(k => `<button class="chip" aria-pressed="${cmdSel.subj === k}" data-subj="${k}">${CMD_NAMES[k]}</button>`).join("");
-  document.querySelectorAll("[data-subj]").forEach(b => b.onclick = () => { cmdSel.subj = b.dataset.subj; cmdSel.grp = "all"; cmdSel.top = "all"; state.cmdSubj = cmdSel.subj; save(); renderCmds(); });
+  $("#cSubj").innerHTML = (ps ? PS_SUBJECTS : CMD_SUBJECTS).map(k => `<button class="chip" aria-pressed="${cmdSel.subj === k}" data-subj="${k}">${CMD_NAMES[k]}</button>`).join("");
+  document.querySelectorAll("[data-subj]").forEach(b => b.onclick = () => { cmdSel.subj = b.dataset.subj; cmdSel.grp = "all"; cmdSel.top = "all"; if (!ps) { state.cmdSubj = cmdSel.subj; save(); } renderCmds(); });
   if (!cmdData[cmdSel.subj]) {
     $("#cList").innerHTML = "<p class='muted'>Loading…</p>";
     try { cmdData[cmdSel.subj] = await fetch(CMD_FILES[cmdSel.subj]).then(r => { if (!r.ok) throw 0; return r.json(); }); }

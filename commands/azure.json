@@ -1,0 +1,358 @@
+{
+ "subject": "Azure",
+ "note": "Azure networking with the Az PowerShell module (Az.Network). Sign in first with Connect-AzAccount. Get- commands only read. Replace <...> with your own values. For a FortiGate on-premises, the VPN side is under Gateways and VPN.",
+ "topics": [
+  "Start",
+  "VNets & subnets",
+  "Security",
+  "Routing",
+  "Gateways & VPN",
+  "Services",
+  "Network Watcher",
+  "Change"
+ ],
+ "groups": [
+  {
+   "id": "start",
+   "title": "start: connect and find your way",
+   "cmds": [
+    {
+     "c": "Install-Module Az -Scope CurrentUser",
+     "d": "Installs the Az PowerShell modules.",
+     "w": "First time you use Azure from PowerShell.",
+     "u": "Needs internet and usually approval on a work PC. Takes a few minutes. Check with Get-Module -ListAvailable Az.Network.",
+     "t": "Start"
+    },
+    {
+     "c": "Connect-AzAccount",
+     "d": "Signs in to Azure.",
+     "w": "Start of every session.",
+     "u": "A browser opens for sign-in. Add -DeviceCode if no browser, or -Tenant <tenant-id> to pick a tenant. Use your own account; never put a password in a script.",
+     "t": "Start"
+    },
+    {
+     "c": "Get-AzSubscription",
+     "d": "Lists the subscriptions you can use.",
+     "w": "You are not sure which subscription holds the network.",
+     "u": "Run it on its own. Note the Name and Id.",
+     "t": "Start"
+    },
+    {
+     "c": "Set-AzContext -Subscription \"<name-or-id>\"",
+     "d": "Chooses the subscription later commands use.",
+     "w": "Commands return nothing or the wrong resources.",
+     "u": "Then check with Get-AzContext.",
+     "t": "Start"
+    },
+    {
+     "c": "Get-AzContext",
+     "d": "Shows which account and subscription you are using.",
+     "w": "Before any change, to be sure you are in the right place.",
+     "u": "Run it on its own.",
+     "t": "Start"
+    },
+    {
+     "c": "Get-AzResourceGroup",
+     "d": "Lists the resource groups.",
+     "w": "You need the resource group name for other commands.",
+     "u": "Run it on its own. Most network commands need -ResourceGroupName.",
+     "t": "Start"
+    },
+    {
+     "c": "Get-Command -Module Az.Network -Verb Get",
+     "d": "Lists the networking commands that only read.",
+     "w": "You want to find a command for a resource.",
+     "u": "Add | Where-Object Name -like *Gateway* to narrow it.",
+     "t": "Start"
+    }
+   ]
+  },
+  {
+   "id": "vnet",
+   "title": "vnet: networks, subnets and peering",
+   "cmds": [
+    {
+     "c": "Get-AzVirtualNetwork",
+     "d": "Lists virtual networks with their address spaces.",
+     "w": "You want the network layout.",
+     "u": "Get-AzVirtualNetwork | Select-Object Name,ResourceGroupName,Location. Add -Name and -ResourceGroupName for one.",
+     "t": "VNets & subnets"
+    },
+    {
+     "c": "(Get-AzVirtualNetwork -Name <vnet> -ResourceGroupName <rg>).Subnets | Select-Object Name,AddressPrefix",
+     "d": "Lists the subnets of a virtual network.",
+     "w": "You need the subnet ranges, for example for a firewall rule.",
+     "u": "Change the names. The subnet GatewaySubnet is for the VPN gateway.",
+     "t": "VNets & subnets"
+    },
+    {
+     "c": "Get-AzVirtualNetworkPeering -VirtualNetworkName <vnet> -ResourceGroupName <rg>",
+     "d": "Shows the peerings of a virtual network.",
+     "w": "Two virtual networks cannot talk to each other.",
+     "u": "Check PeeringState is Connected on both sides, and that forwarded traffic and gateway transit are set as you expect.",
+     "t": "VNets & subnets"
+    },
+    {
+     "c": "Get-AzNetworkInterface | Select-Object Name,ResourceGroupName,@{n=\"IP\";e={$_.IpConfigurations.PrivateIpAddress}}",
+     "d": "Lists network cards with their private IPs.",
+     "w": "You need the NIC name for an effective route or rule check.",
+     "u": "Run it on its own.",
+     "t": "VNets & subnets"
+    },
+    {
+     "c": "Get-AzPublicIpAddress | Select-Object Name,IpAddress,PublicIpAllocationMethod",
+     "d": "Lists public IP addresses.",
+     "w": "You want to know which public address belongs to what.",
+     "u": "Static means it keeps the address; Dynamic may change.",
+     "t": "VNets & subnets"
+    },
+    {
+     "c": "Get-AzNetworkUsage -Location <region>",
+     "d": "Shows network resource usage against the limits.",
+     "w": "A deployment fails because a limit is reached.",
+     "u": "Use the region name such as uksouth.",
+     "t": "VNets & subnets"
+    }
+   ]
+  },
+  {
+   "id": "security",
+   "title": "security: NSGs and firewalls",
+   "cmds": [
+    {
+     "c": "Get-AzNetworkSecurityGroup",
+     "d": "Lists network security groups (NSGs).",
+     "w": "You want to find the NSG for a subnet or NIC.",
+     "u": "Run it on its own, or add -Name and -ResourceGroupName for one.",
+     "t": "Security"
+    },
+    {
+     "c": "(Get-AzNetworkSecurityGroup -Name <nsg> -ResourceGroupName <rg>).SecurityRules | Select-Object Name,Priority,Direction,Access,Protocol,SourceAddressPrefix,DestinationPortRange",
+     "d": "Shows the rules of an NSG.",
+     "w": "Traffic is blocked or allowed unexpectedly.",
+     "u": "Lower priority number wins. Remember the default rules at the end.",
+     "t": "Security"
+    },
+    {
+     "c": "Get-AzEffectiveNetworkSecurityGroup -NetworkInterfaceName <nic> -ResourceGroupName <rg>",
+     "d": "Shows the rules actually applied to a NIC (subnet and NIC NSGs together).",
+     "w": "You cannot tell which rule is blocking.",
+     "u": "The VM must be running. Read the rules in priority order.",
+     "t": "Security"
+    },
+    {
+     "c": "Get-AzFirewall",
+     "d": "Lists Azure Firewalls.",
+     "w": "You use Azure Firewall and want its settings.",
+     "u": "Run it on its own. Add -Name and -ResourceGroupName for one.",
+     "t": "Security"
+    },
+    {
+     "c": "Get-AzFirewallPolicy",
+     "d": "Lists Azure Firewall policies.",
+     "w": "You want to see the rules attached to a firewall.",
+     "u": "Run it on its own, then check the rule collection groups.",
+     "t": "Security"
+    }
+   ]
+  },
+  {
+   "id": "routing",
+   "title": "routing: routes and BGP",
+   "cmds": [
+    {
+     "c": "Get-AzRouteTable",
+     "d": "Lists route tables (user defined routes).",
+     "w": "Traffic takes an unexpected path.",
+     "u": "Run it on its own. Check which subnets each table is attached to.",
+     "t": "Routing"
+    },
+    {
+     "c": "(Get-AzRouteTable -Name <rt> -ResourceGroupName <rg>).Routes | Select-Object Name,AddressPrefix,NextHopType,NextHopIpAddress",
+     "d": "Shows the routes inside a route table.",
+     "w": "You send traffic through a firewall appliance and want to check the next hop.",
+     "u": "A NextHopType of VirtualAppliance needs the appliance's IP.",
+     "t": "Routing"
+    },
+    {
+     "c": "Get-AzEffectiveRouteTable -NetworkInterfaceName <nic> -ResourceGroupName <rg>",
+     "d": "Shows the routes a NIC really uses.",
+     "w": "You want to see the result of system, user and BGP routes together.",
+     "u": "The VM must be running. The most specific prefix wins.",
+     "t": "Routing"
+    },
+    {
+     "c": "Get-AzVirtualNetworkGatewayLearnedRoute -VirtualNetworkGatewayName <gw> -ResourceGroupName <rg>",
+     "d": "Shows routes the gateway learned, including BGP.",
+     "w": "On-premises networks are missing in Azure.",
+     "u": "Look for the on-premises prefixes and their origin.",
+     "t": "Routing"
+    },
+    {
+     "c": "Get-AzVirtualNetworkGatewayAdvertisedRoute -VirtualNetworkGatewayName <gw> -ResourceGroupName <rg> -Peer <peer-ip>",
+     "d": "Shows routes the gateway advertises to a BGP peer.",
+     "w": "The other side does not see your Azure networks.",
+     "u": "Use the BGP peer address of the on-premises device.",
+     "t": "Routing"
+    },
+    {
+     "c": "Get-AzVirtualNetworkGatewayBGPPeerStatus -VirtualNetworkGatewayName <gw> -ResourceGroupName <rg>",
+     "d": "Shows BGP peer state and prefixes.",
+     "w": "BGP over the VPN is down.",
+     "u": "Look at State and the number of routes received.",
+     "t": "Routing"
+    }
+   ]
+  },
+  {
+   "id": "gateway",
+   "title": "gateway: VPN and ExpressRoute",
+   "cmds": [
+    {
+     "c": "Get-AzVirtualNetworkGateway -Name <gw> -ResourceGroupName <rg>",
+     "d": "Shows a VPN or ExpressRoute gateway.",
+     "w": "You check its type, SKU and public IP.",
+     "u": "The public IP is what the on-premises FortiGate peers with.",
+     "t": "Gateways & VPN"
+    },
+    {
+     "c": "Get-AzVirtualNetworkGatewayConnection -Name <conn> -ResourceGroupName <rg>",
+     "d": "Shows a VPN connection and its state.",
+     "w": "The site-to-site VPN is down.",
+     "u": "Check ConnectionStatus: Connected is good; NotConnected or Unknown is not. Then compare with the FortiGate with diagnose vpn ike gateway list.",
+     "t": "Gateways & VPN"
+    },
+    {
+     "c": "Get-AzLocalNetworkGateway -Name <lng> -ResourceGroupName <rg>",
+     "d": "Shows the on-premises side as Azure sees it.",
+     "w": "A tunnel will not come up or routes are wrong.",
+     "u": "Check the gateway IP is the FortiGate's public IP and the address prefixes are your on-premises networks.",
+     "t": "Gateways & VPN"
+    },
+    {
+     "c": "Get-AzExpressRouteCircuit",
+     "d": "Lists ExpressRoute circuits.",
+     "w": "You use ExpressRoute and want its state.",
+     "u": "Check ServiceProviderProvisioningState and CircuitProvisioningState.",
+     "t": "Gateways & VPN"
+    }
+   ]
+  },
+  {
+   "id": "services",
+   "title": "services: load balancers, DNS, endpoints",
+   "cmds": [
+    {
+     "c": "Get-AzLoadBalancer",
+     "d": "Lists load balancers.",
+     "w": "A service behind a load balancer is not reachable.",
+     "u": "Check the frontends, backend pools and health probes.",
+     "t": "Services"
+    },
+    {
+     "c": "Get-AzApplicationGateway",
+     "d": "Lists application gateways.",
+     "w": "A web app behind an application gateway fails.",
+     "u": "Run it on its own. Check listeners, backend pools and any WAF settings. For backend health use Get-AzApplicationGatewayBackendHealth -Name <agw> -ResourceGroupName <rg>.",
+     "t": "Services"
+    },
+    {
+     "c": "Get-AzPrivateEndpoint",
+     "d": "Lists private endpoints.",
+     "w": "A service should be reachable privately and is not.",
+     "u": "Check the connection state is Approved and that the private DNS zone resolves to the private IP.",
+     "t": "Services"
+    },
+    {
+     "c": "Get-AzPrivateDnsZone",
+     "d": "Lists private DNS zones.",
+     "w": "Names inside Azure do not resolve.",
+     "u": "Needs the Az.PrivateDns module (part of the Az bundle). Check the zone has a virtual network link with Get-AzPrivateDnsVirtualNetworkLink -ZoneName <zone> -ResourceGroupName <rg>.",
+     "t": "Services"
+    },
+    {
+     "c": "Get-AzDnsZone",
+     "d": "Lists public DNS zones hosted in Azure.",
+     "w": "You manage public DNS in Azure.",
+     "u": "Needs the Az.Dns module (part of the Az bundle). Then Get-AzDnsRecordSet -ZoneName <zone> -ResourceGroupName <rg> for the records.",
+     "t": "Services"
+    },
+    {
+     "c": "Get-AzNatGateway",
+     "d": "Lists NAT gateways.",
+     "w": "You want to know the outbound public IP of a subnet.",
+     "u": "Check the public IPs attached.",
+     "t": "Services"
+    }
+   ]
+  },
+  {
+   "id": "watcher",
+   "title": "watcher: Network Watcher troubleshooting",
+   "cmds": [
+    {
+     "c": "$nw = Get-AzNetworkWatcher | Where-Object Location -eq \"<region>\"",
+     "d": "Gets the Network Watcher for a region.",
+     "w": "Before any Network Watcher test.",
+     "u": "Network Watcher is created automatically in each region you use; check it exists.",
+     "t": "Network Watcher"
+    },
+    {
+     "c": "Test-AzNetworkWatcherIPFlow -NetworkWatcher $nw -TargetVirtualMachineId <vm-id> -Direction Outbound -Protocol TCP -LocalIPAddress <vm-ip> -LocalPort 60000 -RemoteIPAddress <ip> -RemotePort 443",
+     "d": "Tests whether an NSG allows or denies a flow, and names the rule.",
+     "w": "You want to know which NSG rule blocks a connection.",
+     "u": "Read Access and RuleName in the result. Direction is Inbound or Outbound, Protocol is TCP or UDP. It checks NSG rules only, not routes or the whole path.",
+     "t": "Network Watcher"
+    },
+    {
+     "c": "Get-AzNetworkWatcherNextHop -NetworkWatcher $nw -TargetVirtualMachineId <vm-id> -SourceIPAddress <vm-ip> -DestinationIPAddress <ip>",
+     "d": "Shows the next hop a VM uses for a destination.",
+     "w": "Traffic goes the wrong way.",
+     "u": "Check NextHopType, NextHopIpAddress and RouteTableId.",
+     "t": "Network Watcher"
+    },
+    {
+     "c": "Test-AzNetworkWatcherConnectivity -NetworkWatcher $nw -SourceId <vm-id> -DestinationAddress <ip> -DestinationPort 443",
+     "d": "Tests a connection from a VM to a destination.",
+     "w": "You want an end-to-end test from Azure.",
+     "u": "Source must be an Azure VM. Per the Network Watcher overview, the VM needs the Network Watcher agent extension. Read ConnectionStatus (for example Reachable or Unreachable), the latency figures and the Hops list for any Issues.",
+     "t": "Network Watcher"
+    },
+    {
+     "c": "Get-AzNetworkWatcherTopology -NetworkWatcher $nw -TargetResourceGroupName <rg>",
+     "d": "Shows the network topology of a resource group.",
+     "w": "You want to see how resources connect.",
+     "u": "Run it on its own.",
+     "t": "Network Watcher"
+    }
+   ]
+  },
+  {
+   "id": "change",
+   "title": "change: careful, these alter Azure",
+   "cmds": [
+    {
+     "c": "$nsg = Get-AzNetworkSecurityGroup -Name <nsg> -ResourceGroupName <rg>\n$nsg | Add-AzNetworkSecurityRuleConfig -Name Allow-HTTPS -Access Allow -Protocol Tcp -Direction Inbound -Priority 300 -SourceAddressPrefix <ip/cidr> -SourcePortRange * -DestinationAddressPrefix * -DestinationPortRange 443 | Set-AzNetworkSecurityGroup",
+     "d": "Adds an NSG rule.",
+     "w": "You must open a port, and you have approval.",
+     "u": "Changes a live NSG as soon as Set-AzNetworkSecurityGroup runs. Narrow the source and destination, and check priority 300 is not already used. Test in a non-production NSG first and get approval. Verify with Get-AzEffectiveNetworkSecurityGroup.",
+     "t": "Change"
+    },
+    {
+     "c": "Reset-AzVirtualNetworkGatewayConnection -Name <conn> -ResourceGroupName <rg>",
+     "d": "Resets one VPN connection.",
+     "w": "A tunnel is stuck and the FortiGate side is fine.",
+     "u": "The tunnel drops and renegotiates. Ask for approval and use a maintenance window.",
+     "t": "Change"
+    },
+    {
+     "c": "Reset-AzVirtualNetworkGateway -VirtualNetworkGateway $gw",
+     "d": "Resets the whole VPN gateway.",
+     "w": "Last resort when the gateway itself misbehaves.",
+     "u": "It drops every tunnel on that gateway and can cause an outage of several minutes. The cmdlet asks you to confirm. Get the object first with $gw = Get-AzVirtualNetworkGateway ... and get approval.",
+     "t": "Change"
+    }
+   ]
+  }
+ ]
+}

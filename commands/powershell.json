@@ -1,6 +1,6 @@
 {
  "subject": "PowerShell",
- "note": "PowerShell 7.6 on Windows. Replace <...> with your own values. To find more FortiGate API paths, open its web GUI, press F12, choose Network and watch the /api/v2/ calls. API errors: 401 token or trusthost, 403 profile rights, 405 wrong method.",
+ "note": "PowerShell 7.6 on Windows. Replace <...> with your own values. Run read-only commands freely; commands in the change group alter this PC, so run them as administrator only with approval. For FortiGate, SSH (Posh-SSH) needs no API user; the REST API needs one. API errors: 401 token or trusthost, 403 profile rights, 405 wrong method.",
  "groups": [
   {
    "id": "cases",
@@ -50,47 +50,117 @@
    "cmds": [
     {
      "c": "$PSVersionTable.PSVersion",
-     "d": "Which PowerShell you are running. Scripts here need 7.x."
+     "d": "Which PowerShell you are running. Scripts here need 7.x.",
+     "w": "Before running any script, or when a parameter 'does not exist'.",
+     "u": "Run it on its own. You need 7.x for Test-Connection -TcpPort, -Traceroute, -MtuSize and -Repeat, and for ForEach-Object -Parallel; the old blue Windows PowerShell is 5.1."
     },
     {
      "c": "Get-NetIPConfiguration",
-     "d": "IP, gateway and DNS per adapter. Better than ipconfig."
+     "d": "IP, gateway and DNS per adapter. Better than ipconfig.",
+     "w": "First look at a PC with a network problem.",
+     "u": "Run it on its own. Check the IPv4 address, gateway and DNS server of the adapter that is up. -Detailed adds more."
     },
     {
      "c": "Get-NetAdapter",
-     "d": "Adapter state and link speed."
+     "d": "Adapter state and link speed.",
+     "w": "A link is down or slow.",
+     "u": "Run it on its own. Look at Status and LinkSpeed. 100 Mbps where you expect 1 Gbps suggests a cable or port problem."
     },
     {
      "c": "Get-NetIPAddress -AddressFamily IPv4",
-     "d": "All IPv4 addresses and prefix lengths."
+     "d": "All IPv4 addresses and prefix lengths.",
+     "w": "You want every address and its prefix length.",
+     "u": "Run it on its own. A 169.254.x.x address means DHCP did not answer."
     },
     {
      "c": "Get-NetRoute -AddressFamily IPv4 | Sort-Object RouteMetric",
-     "d": "Routing table of this PC."
+     "d": "Routing table of this PC.",
+     "w": "The PC cannot reach a network and you suspect routing.",
+     "u": "Run it on its own. The route with 0.0.0.0/0 is the default gateway; the lowest metric wins."
     },
     {
      "c": "Find-NetRoute -RemoteIPAddress <ip>",
-     "d": "Which interface and next hop this PC uses to reach an address."
+     "d": "Which interface and next hop this PC uses to reach an address.",
+     "w": "You want to know which way the PC will go for one address.",
+     "u": "Find-NetRoute -RemoteIPAddress 10.1.1.5. Shows the interface and next hop it would use."
     },
     {
      "c": "Get-NetNeighbor -AddressFamily IPv4",
-     "d": "ARP table: did you learn the gateway MAC?"
+     "d": "ARP table: did you learn the gateway MAC?",
+     "w": "You cannot reach the gateway and want to know whether the PC learnt its MAC.",
+     "u": "Look for the gateway address with a state of Reachable or Stale. Incomplete means no answer (layer 2 problem)."
     },
     {
      "c": "Get-NetTCPConnection -State Established",
-     "d": "Open TCP sessions."
+     "d": "Open TCP sessions.",
+     "w": "You want to see who this PC is talking to.",
+     "u": "Run it on its own. Add | Sort-Object RemoteAddress to group by destination."
     },
     {
      "c": "Get-NetTCPConnection -State Listen",
-     "d": "Ports this PC is listening on."
+     "d": "Ports this PC is listening on.",
+     "w": "You want to know which ports this PC is listening on.",
+     "u": "Run it on its own. Add -LocalPort 443 to check one port."
     },
     {
      "c": "Get-NetAdapterStatistics",
-     "d": "Bytes sent and received per adapter."
+     "d": "Bytes sent and received per adapter.",
+     "w": "You suspect errors or heavy traffic on an adapter.",
+     "u": "Run it twice a few seconds apart and compare the counters."
     },
     {
      "c": "netsh wlan show interfaces",
-     "d": "Wi-Fi SSID, signal, channel and speed."
+     "d": "Wi-Fi SSID, signal, channel and speed.",
+     "w": "Wi-Fi is slow or drops.",
+     "u": "Run it on its own. Check Signal, Channel and Receive/Transmit rate."
+    },
+    {
+     "c": "Get-NetIPInterface | Select-Object InterfaceAlias,AddressFamily,NlMtu,Dhcp",
+     "d": "Shows each interface's MTU and whether DHCP is on.",
+     "w": "A VPN or tunnel has packet size problems, or you want to see which adapters use DHCP.",
+     "u": "Run it on its own. Compare NlMtu with the path MTU from Test-Connection -MtuSize."
+    },
+    {
+     "c": "Get-NetConnectionProfile",
+     "d": "Shows whether Windows treats each network as Public, Private or Domain.",
+     "w": "A service works on one network but not another because the Windows Firewall profile differs.",
+     "u": "Run it on its own. Change it with Set-NetConnectionProfile as administrator."
+    },
+    {
+     "c": "Get-NetAdapter | Select-Object Name,Status,LinkSpeed,MacAddress",
+     "d": "A short table of adapters with their MAC addresses.",
+     "w": "You need a MAC for a DHCP reservation or a switch port search.",
+     "u": "Run it on its own. The MAC is in the MacAddress column."
+    },
+    {
+     "c": "Get-Process -Id (Get-NetTCPConnection -LocalPort <port>).OwningProcess",
+     "d": "Shows which program is using a port.",
+     "w": "A service will not start because the port is already in use.",
+     "u": "Change <port>. Use it only when the port is listening, otherwise there is nothing to return."
+    },
+    {
+     "c": "Get-VpnConnection",
+     "d": "Lists the Windows VPN connections and their state.",
+     "w": "A client's built-in VPN will not connect.",
+     "u": "Run it on its own. Add -AllUserConnection for all-user profiles."
+    },
+    {
+     "c": "netstat -ano | Select-String <port>",
+     "d": "Lists connections and the process ID using a port.",
+     "w": "You need to match a connection to a program.",
+     "u": "netstat -ano | Select-String 443. The last column is the PID. Look it up with Get-Process -Id <pid>."
+    },
+    {
+     "c": "arp -a",
+     "d": "Shows the PC's ARP table in the classic format.",
+     "w": "A quick check that you have the gateway's MAC.",
+     "u": "Run it on its own. It shows entries per interface."
+    },
+    {
+     "c": "route print",
+     "d": "Shows the PC's routing table in the classic format.",
+     "w": "You compare with a colleague's output.",
+     "u": "Run it on its own, or route print -4 for IPv4 only."
     }
    ]
   },
@@ -100,55 +170,87 @@
    "cmds": [
     {
      "c": "Test-Connection <host> -Count 4",
-     "d": "Ping."
+     "d": "Ping.",
+     "w": "Basic reachability check.",
+     "u": "Test-Connection 8.8.8.8 -Count 4. Look at Status and Latency. Add -Quiet for a True/False answer."
     },
     {
      "c": "Test-Connection <host> -MtuSize",
-     "d": "Find the path MTU. Useful for VPN problems."
+     "d": "Find the path MTU. Useful for VPN problems.",
+     "w": "A VPN is up but large transfers stall.",
+     "u": "Run it on its own. A result below 1500 points to a packet size problem; review TCP MSS on the VPN."
     },
     {
      "c": "Test-Connection <host> -Traceroute",
-     "d": "Show each hop to a host."
+     "d": "Show each hop to a host.",
+     "w": "Ping fails and you want to see where the path stops.",
+     "u": "Run it on its own. Hops with Status TimedOut did not answer; many routers just filter ICMP, so only worry if every later hop also fails."
     },
     {
      "c": "Test-NetConnection <host> -Port 443",
-     "d": "Is a TCP port open? 541 is FGFM, 22 SSH, 443 HTTPS."
+     "d": "Is a TCP port open? 541 is FGFM, 22 SSH, 443 HTTPS.",
+     "w": "You need to know whether a TCP port is open.",
+     "u": "Look at TcpTestSucceeded. True with a failing ping means ICMP is blocked, not the service."
     },
     {
      "c": "Test-NetConnection <host> -TraceRoute",
-     "d": "Traceroute with a summary."
+     "d": "Traceroute with a summary.",
+     "w": "You want a traceroute with a summary.",
+     "u": "Run it on its own. It also shows the source address used."
     },
     {
      "c": "22,443,541 | ForEach-Object { Test-NetConnection <host> -Port $_ -WarningAction SilentlyContinue | Select-Object RemotePort,TcpTestSucceeded }",
-     "d": "Check several ports at once."
+     "d": "Check several ports at once.",
+     "w": "You want to test several ports in one go.",
+     "u": "Change the list for your ports. -WarningAction SilentlyContinue hides the failure warnings."
     },
     {
      "c": "1..254 | ForEach-Object -Parallel { $ip = \"10.0.0.$_\"; if (Test-Connection $ip -Count 1 -TimeoutSeconds 1 -Quiet) { $ip } } -ThrottleLimit 50",
-     "d": "Ping sweep of a /24. Only on networks you are allowed to scan."
+     "d": "Ping sweep of a /24. Only on networks you are allowed to scan.",
+     "w": "You must find which addresses answer on a subnet.",
+     "u": "Change 10.0.0 to your network. Scan only networks you own or are allowed to scan; it creates a lot of traffic."
     },
     {
      "c": "Test-Connection <host> -Repeat | ForEach-Object { \"$(Get-Date -Format T)  $($_.Status)  $($_.Latency) ms\" }",
-     "d": "Continuous ping with timestamps, to catch a flapping link. Ctrl+C stops it."
+     "d": "Continuous ping with timestamps, to catch a flapping link. Ctrl+C stops it.",
+     "w": "A link drops now and then and you want times to match against logs.",
+     "u": "Run it and press Ctrl+C to stop. Add | Tee-Object .\\ping.log to save it."
     },
     {
      "c": "Test-NetConnection <host> -InformationLevel Detailed",
-     "d": "Ping plus the source address, interface and next hop used."
+     "d": "Ping plus the source address, interface and next hop used.",
+     "w": "You want to know which interface and next hop the PC used.",
+     "u": "Run it on its own. Check SourceAddress, and NetRoute for the next hop."
     },
     {
      "c": "pathping <host>",
-     "d": "Packet loss at each hop. Takes a few minutes."
+     "d": "Packet loss at each hop. Takes a few minutes.",
+     "w": "Packet loss somewhere along the path.",
+     "u": "pathping 10.0.0.1. It takes a few minutes; look at the loss percentage at each hop."
     },
     {
      "c": "while (-not (Test-Connection <host> -TcpPort 443 -TimeoutSeconds 2 -Quiet)) { Start-Sleep 5 }; \"up $(Get-Date -Format T)\"",
-     "d": "Wait for a device to come back after a reboot."
+     "d": "Wait for a device to come back after a reboot.",
+     "w": "A device is rebooting and you want to know when it is back.",
+     "u": "Change the host and port. It prints the time when the port answers. Ctrl+C stops it."
     },
     {
      "c": "Invoke-WebRequest https://<host> -Method Head",
-     "d": "Does the web service answer, and with what status?"
+     "d": "Does the web service answer, and with what status?",
+     "w": "A web service might be down.",
+     "u": "Look at StatusCode: 200 is fine; 3xx redirects; 401 or 403 need credentials."
     },
     {
      "c": "$c = [Net.Sockets.TcpClient]::new(\"<host>\", 443)\n$s = [Net.Security.SslStream]::new($c.GetStream(), $false, { $true })\n$s.AuthenticateAsClient(\"<host>\")\n$s.RemoteCertificate | Select-Object Subject, @{ n = \"Expires\"; e = { $_.GetExpirationDateString() } }\n$c.Dispose()",
-     "d": "When does this site's certificate expire? Reads it without checking trust."
+     "d": "When does this site's certificate expire? Reads it without checking trust.",
+     "w": "A certificate may be about to expire.",
+     "u": "Change <host> and the port. It reads the certificate without checking trust, so it works on self-signed devices."
+    },
+    {
+     "c": "Test-NetConnection <host> -CommonTCPPort RDP",
+     "d": "Tests a well-known service port by name.",
+     "w": "You check RDP, HTTP, SMB or WinRM without remembering the port.",
+     "u": "Names: RDP, HTTP, SMB, WINRM."
     }
    ]
   },
@@ -158,43 +260,69 @@
    "cmds": [
     {
      "c": "Resolve-DnsName <name>",
-     "d": "DNS lookup."
+     "d": "DNS lookup.",
+     "w": "A name does not resolve.",
+     "u": "Resolve-DnsName microsoft.com. Look at Name, Type and IPAddress."
     },
     {
      "c": "Resolve-DnsName <name> -Server <dns-ip> -DnsOnly",
-     "d": "Ask one DNS server, to compare answers."
+     "d": "Ask one DNS server, to compare answers.",
+     "w": "You want to compare what two DNS servers say.",
+     "u": "Run it once with your server and once with 1.1.1.1. A difference points to the server."
     },
     {
      "c": "Resolve-DnsName <name> -Type MX",
-     "d": "Other record types: MX, TXT, NS, CNAME, AAAA."
+     "d": "Other record types: MX, TXT, NS, CNAME, AAAA.",
+     "w": "You need a record that is not a plain address.",
+     "u": "Types: A, AAAA, MX, TXT, NS, CNAME, SOA."
     },
     {
      "c": "Resolve-DnsName <ip>",
-     "d": "Reverse lookup (PTR)."
+     "d": "Reverse lookup (PTR).",
+     "w": "You want to know which name an IP has.",
+     "u": "Resolve-DnsName 8.8.8.8. It needs a PTR record on the DNS server."
     },
     {
      "c": "Get-DnsClientServerAddress -AddressFamily IPv4",
-     "d": "Which DNS servers each adapter uses."
+     "d": "Which DNS servers each adapter uses.",
+     "w": "You want to know which DNS server each adapter uses.",
+     "u": "Run it on its own. Wrong servers are a common cause of 'internet down'."
     },
     {
      "c": "Get-DnsClientCache",
-     "d": "What this PC has cached."
+     "d": "What this PC has cached.",
+     "w": "You want to see what this PC has cached.",
+     "u": "Run it on its own. Add | Where-Object Entry -like *name* to find one."
     },
     {
      "c": "Invoke-RestMethod https://api.ipify.org",
-     "d": "Your public IP, from a third-party service."
+     "d": "Your public IP, from a third-party service.",
+     "w": "You want to know your public address.",
+     "u": "Run it on its own. It asks a third-party site, so it only works with internet access."
     },
     {
      "c": "$public = Invoke-RestMethod https://api.ipify.org\n$record = (Resolve-DnsName <ddns-name> -Type A -Server 1.1.1.1 -DnsOnly | Where-Object Type -eq \"A\").IPAddress\n\"public $public / DDNS $record / match: $($record -contains $public)\"",
-     "d": "Is the DDNS name pointing at this site's public IP? Run it from behind that internet connection."
+     "d": "Is the DDNS name pointing at this site's public IP? Run it from behind that internet connection.",
+     "w": "A DDNS name may point at the wrong address.",
+     "u": "Run it from behind the connection you are checking. Match: True means the record is current."
     },
     {
      "c": "while ($true) { \"$(Get-Date -Format T)  $((Resolve-DnsName <ddns-name> -Type A -Server 1.1.1.1 -DnsOnly).IPAddress)\"; Start-Sleep 60 }",
-     "d": "Watch a DDNS record change. Ctrl+C stops it."
+     "d": "Watch a DDNS record change. Ctrl+C stops it.",
+     "w": "You wait for a DDNS record to change.",
+     "u": "Change the name. Ctrl+C stops it."
     },
     {
      "c": "Register-DnsClient",
-     "d": "Windows dynamic DNS: re-register this PC's records with its DNS server. Run as administrator."
+     "d": "Windows dynamic DNS: re-register this PC's records with its DNS server. Run as administrator.",
+     "w": "This PC's own DNS record is stale.",
+     "u": "Run it as administrator. It re-registers the PC's records with its DNS server."
+    },
+    {
+     "c": "nslookup <name> <dns-ip>",
+     "d": "The classic DNS lookup against a chosen server.",
+     "w": "You compare with older documentation or scripts.",
+     "u": "nslookup microsoft.com 1.1.1.1. Resolve-DnsName is the PowerShell way."
     }
    ]
   },
@@ -204,31 +332,51 @@
    "cmds": [
     {
      "c": "Clear-DnsClientCache",
-     "d": "Flush the DNS cache."
+     "d": "Flush the DNS cache.",
+     "w": "A DNS record changed but the PC still uses the old answer.",
+     "u": "Run it on its own. It is safe; entries are fetched again."
     },
     {
      "c": "Restart-NetAdapter -Name <adapter>",
-     "d": "Bounce an adapter. Drops your connection briefly."
+     "d": "Bounce an adapter. Drops your connection briefly.",
+     "w": "An adapter is stuck.",
+     "u": "Run as administrator. Do not use it on the adapter you are connected through remotely, or you will lose your session."
     },
     {
      "c": "New-NetIPAddress -InterfaceAlias <adapter> -IPAddress <ip> -PrefixLength 24 -DefaultGateway <gw>",
-     "d": "Set a static address for staging a device."
+     "d": "Set a static address for staging a device.",
+     "w": "You must stage a device on a fixed address.",
+     "u": "Run as administrator. It turns DHCP off on that adapter and the address survives a reboot. Note the old settings first. To go back: Remove-NetIPAddress -InterfaceAlias <adapter> -IPAddress <ip> -Confirm:$false, then Remove-NetRoute -InterfaceAlias <adapter> -DestinationPrefix 0.0.0.0/0 -Confirm:$false, then Set-NetIPInterface -InterfaceAlias <adapter> -Dhcp Enabled."
     },
     {
      "c": "Set-NetIPInterface -InterfaceAlias <adapter> -Dhcp Enabled",
-     "d": "Go back to DHCP."
+     "d": "Go back to DHCP.",
+     "w": "You want the adapter back on DHCP.",
+     "u": "Run as administrator. Also remove the leftover static address (Remove-NetIPAddress) and default route (Remove-NetRoute -DestinationPrefix 0.0.0.0/0), then Restart-NetAdapter if DHCP does not pick up."
     },
     {
      "c": "Set-DnsClientServerAddress -InterfaceAlias <adapter> -ServerAddresses <dns-ip>",
-     "d": "Set the DNS server."
+     "d": "Set the DNS server.",
+     "w": "You must change the DNS server.",
+     "u": "Run as administrator. -ResetServerAddresses goes back to automatic."
     },
     {
      "c": "New-NetRoute -DestinationPrefix <net/prefix> -InterfaceAlias <adapter> -NextHop <gw>",
-     "d": "Add a static route."
+     "d": "Add a static route.",
+     "w": "You need a route to a remote network.",
+     "u": "Run as administrator. The route is saved in both stores by default, so it survives a reboot. Add -PolicyStore ActiveStore if you want it to vanish at reboot. Remove it with Remove-NetRoute -DestinationPrefix <net/prefix> -Confirm:$false."
     },
     {
      "c": "Get-NetFirewallProfile | Select-Object Name,Enabled",
-     "d": "Is Windows Firewall on for each profile?"
+     "d": "Is Windows Firewall on for each profile?",
+     "w": "A service works on one network but not another.",
+     "u": "Look at the Enabled column for Domain, Private and Public."
+    },
+    {
+     "c": "Disable-NetAdapter -Name <adapter>\nEnable-NetAdapter -Name <adapter>",
+     "d": "Turns an adapter off and on.",
+     "w": "An adapter needs a hard reset, or you must isolate the PC from the network.",
+     "u": "Run as administrator. It asks for confirmation; add -Confirm:$false in scripts. Do not use it on the adapter you are connected through remotely."
     }
    ]
   },
@@ -238,35 +386,57 @@
    "cmds": [
     {
      "c": "Get-Command *-Net*",
-     "d": "Find network cmdlets."
+     "d": "Find network cmdlets.",
+     "w": "You want to find a networking cmdlet.",
+     "u": "Change the pattern, for example *-Dns*. Get-Command -Module NetTCPIP lists one module."
     },
     {
      "c": "Get-Help <cmdlet> -Examples",
-     "d": "Examples for any cmdlet."
+     "d": "Examples for any cmdlet.",
+     "w": "You forgot how a cmdlet works.",
+     "u": "Get-Help Test-Connection -Examples. Update-Help (as administrator) gets the full help."
     },
     {
      "c": "<command> | Where-Object <property> -eq <value>",
-     "d": "Keep only matching rows."
+     "d": "Keep only matching rows.",
+     "w": "A list is too long.",
+     "u": "Get-NetAdapter | Where-Object Status -eq Up keeps only adapters that are up."
     },
     {
      "c": "<command> | Format-Table -AutoSize",
-     "d": "Readable table."
+     "d": "Readable table.",
+     "w": "Output is cut off or hard to read.",
+     "u": "Add -Wrap for long text. It changes how it looks, not the data."
     },
     {
      "c": "<command> | Export-Csv .\\output.csv -NoTypeInformation",
-     "d": "Save results for a ticket or report."
+     "d": "Save results for a ticket or report.",
+     "w": "You need results for a ticket or report.",
+     "u": "Get-NetAdapter | Export-Csv .\\adapters.csv -NoTypeInformation. Open it in Excel."
     },
     {
      "c": "Get-Content .\\logfile.txt -Wait -Tail 20",
-     "d": "Follow a log file live."
+     "d": "Follow a log file live.",
+     "w": "You watch a log as it grows.",
+     "u": "Ctrl+C stops it."
     },
     {
      "c": "Select-String -Path .\\backup.conf -Pattern \"set allowaccess\"",
-     "d": "Search a saved FortiGate config."
+     "d": "Search a saved FortiGate config.",
+     "w": "You search a saved FortiGate config.",
+     "u": "Change the file and the pattern. Add -Context 2 to see surrounding lines."
     },
     {
      "c": "Compare-Object (Get-Content .\\before.conf) (Get-Content .\\after.conf)",
-     "d": "What changed between two backups."
+     "d": "What changed between two backups.",
+     "w": "You want to know what changed between two files.",
+     "u": "=> is only in the second file, <= only in the first. Use it before and after a change."
+    },
+    {
+     "c": "Start-Transcript -Path .\\session.log",
+     "d": "Records everything you type and see.",
+     "w": "You want a record of troubleshooting for a ticket.",
+     "u": "Start-Transcript, work, then Stop-Transcript. Do not type passwords while it runs."
     }
    ]
   },
@@ -276,47 +446,93 @@
    "cmds": [
     {
      "c": "ssh admin@<fgt-ip>",
-     "d": "Log in to the FortiGate CLI from PowerShell."
+     "d": "Log in to the FortiGate CLI from PowerShell.",
+     "w": "You want to log in to a FortiGate from PowerShell.",
+     "u": "Check the host key fingerprint the first time. Replace admin with your own account."
     },
     {
      "c": "ssh admin@<fgt-ip> \"get system status\"",
-     "d": "Run one command and get the text back. Check this works on your box."
+     "d": "Run one command and get the text back. Check this works on your box.",
+     "w": "You want one command's output without staying logged in.",
+     "u": "Put the command in quotes. Test it on one box first; some builds need a pseudo-terminal."
     },
     {
      "c": "config system global\n  set admin-scp enable\nend",
-     "d": "Step 0 for file backup, typed on the FortiGate. Check on your box."
+     "d": "Step 0 for file backup, typed on the FortiGate. Check on your box.",
+     "w": "Before downloading a config by SCP.",
+     "u": "Typed on the FortiGate by an admin with the right rights. It is a config change, so get approval."
     },
     {
      "c": "scp -O admin@<fgt-ip>:sys_config \".\\fgt-$(Get-Date -Format yyyyMMdd-HHmm).conf\"",
-     "d": "Download a config backup. -O uses the older SCP mode. The file holds secrets: store it safely."
+     "d": "Download a config backup. -O uses the older SCP mode. The file holds secrets: store it safely.",
+     "w": "You want a copy of the configuration.",
+     "u": "Needs admin-scp enabled. The file holds secrets, so store it safely."
     },
     {
      "c": "config system api-user\n  edit \"ps-readonly\"\n    set accprofile \"<read-only-profile>\"\n    set vdom \"root\"\n    config trusthost\n      edit 1\n        set ipv4-trusthost <your-pc-ip> 255.255.255.255\n      next\n    end\n  next\nend\nexecute api-user generate-key ps-readonly",
-     "d": "Step 1 for the API, typed on the FortiGate (super_admin). Make a read-only admin profile first. The key is shown once."
+     "d": "Step 1 for the API, typed on the FortiGate (super_admin). Make a read-only admin profile first. The key is shown once.",
+     "w": "You decide to use the REST API.",
+     "u": "Typed on the FortiGate as super_admin. It creates a login, so get approval; the SSH route avoids this."
     },
     {
      "c": "$fgt = \"<fgt-ip>\"\n$token = Read-Host \"API token\" -MaskInput\n$h = @{ Authorization = \"Bearer $token\" }",
-     "d": "Step 2: keep the token out of your script file and out of the URL."
+     "d": "Step 2: keep the token out of your script file and out of the URL.",
+     "w": "You use the REST API.",
+     "u": "Asks for the token with the characters hidden, so it is not saved in a script or your history."
     },
     {
      "c": "$r = Invoke-RestMethod -Uri \"https://$fgt/api/v2/monitor/system/status\" -Headers $h -SkipCertificateCheck\n$r.results\n$r | Select-Object version,serial,build",
-     "d": "Step 3: model, hostname, firmware and serial. -SkipCertificateCheck is for lab self-signed certificates only."
+     "d": "Step 3: model, hostname, firmware and serial. -SkipCertificateCheck is for lab self-signed certificates only.",
+     "w": "You want status through the API.",
+     "u": "Check the result with $r.results. -SkipCertificateCheck is for lab self-signed certificates only."
     },
     {
      "c": "$r = Invoke-RestMethod -Uri \"https://$fgt/api/v2/cmdb/system/interface\" -Headers $h -SkipCertificateCheck\n$r.results | Select-Object name,ip,status,allowaccess | Format-Table",
-     "d": "List interfaces and admin access. Check the path on your box."
+     "d": "List interfaces and admin access. Check the path on your box.",
+     "w": "You want the interface list through the API.",
+     "u": "Check the path on your box (GUI F12 > Network)."
     },
     {
      "c": "$r = Invoke-RestMethod -Uri \"https://$fgt/api/v2/cmdb/firewall/policy\" -Headers $h -SkipCertificateCheck\n$r.results | Where-Object logtraffic -eq \"disable\" | Select-Object policyid,name",
-     "d": "Audit: policies that do not log. Check the path on your box."
+     "d": "Audit: policies that do not log. Check the path on your box.",
+     "w": "You audit policies that do not log.",
+     "u": "Check the path on your box. Read-only rights are enough to read."
     },
     {
      "c": "Invoke-RestMethod -Method Post -Uri \"https://$fgt/api/v2/monitor/system/config/backup?scope=global\" -Headers $h -SkipCertificateCheck -OutFile .\\fgt-backup.conf",
-     "d": "Backup by API on FortiOS 7.6 (POST, not GET). Needs more rights than read-only."
+     "d": "Backup by API on FortiOS 7.6 (POST, not GET). Needs more rights than read-only.",
+     "w": "You want a config backup through the API.",
+     "u": "Needs more than read-only rights. The file holds secrets."
     },
     {
      "c": "foreach ($fgt in Get-Content .\\firewalls.txt) {\n  try {\n    $r = Invoke-RestMethod \"https://$fgt/api/v2/monitor/system/status\" -Headers $h -SkipCertificateCheck -TimeoutSec 10\n    [pscustomobject]@{ FortiGate = $fgt; Version = $r.version; Serial = $r.serial; Result = \"OK\" }\n  } catch {\n    [pscustomobject]@{ FortiGate = $fgt; Version = \"\"; Serial = \"\"; Result = $_.Exception.Message }\n  }\n}",
-     "d": "Check many firewalls from a list (one address per line, same token on each)."
+     "d": "Check many firewalls from a list (one address per line, same token on each).",
+     "w": "You check many firewalls.",
+     "u": "One address per line. It uses the same token for each, which only works if they share one."
+    },
+    {
+     "c": "Install-Module Posh-SSH -Scope CurrentUser",
+     "d": "Installs a module for scripted SSH.",
+     "w": "You want one login to reach many FortiGates without an API user.",
+     "u": "Needs approval and internet access. Check with Get-Module -ListAvailable Posh-SSH."
+    },
+    {
+     "c": "$cred = Get-Credential\n$s = New-SSHSession -ComputerName <fgt-ip> -Credential $cred -ErrorOnUntrusted -TrustedHostStore (Get-SSHOpenSSHTrustedHostStore)",
+     "d": "Opens an SSH session from PowerShell and refuses unknown host keys.",
+     "w": "A script must run FortiGate commands and keep the password out of the file.",
+     "u": "Connect once with ssh first and check the fingerprint, so the key is in your OpenSSH known_hosts. Without -TrustedHostStore, Posh-SSH uses its own list ($HOME\\.poshssh\\hosts.json) instead. Test on one box that an unknown key is refused. Close sessions with Remove-SSHSession."
+    },
+    {
+     "c": "(Invoke-SSHCommand -SessionId $s.SessionId -Command \"get system status\").Output",
+     "d": "Runs one FortiGate command over the open session and returns the text.",
+     "w": "You need the output of a CLI command in a script.",
+     "u": "Use the SessionId from New-SSHSession. Output is an array of lines."
+    },
+    {
+     "c": "Remove-SSHSession -SessionId $s.SessionId",
+     "d": "Closes the SSH session.",
+     "w": "Always, when your script is done or fails.",
+     "u": "Put it in a finally block so sessions never stay open."
     }
    ]
   }

@@ -13,7 +13,7 @@ The **Commands** tab is a CLI cheat sheet for FortiGate, FortiManager, FortiAnal
 
 The **Notes** tab opens or downloads the FortiManager study notes PDF (`notes/`).
 
-The **PowerShell** tab has Windows network commands and FortiGate SSH and REST API snippets, plus use cases (`commands/powershell.json`).
+The **PowerShell** tab has Windows networking commands (with FortiGate SSH and REST API snippets and use cases) and an Azure networking list (`commands/powershell.json`).
 
 Progress is stored only on your device (browser storage).
 
