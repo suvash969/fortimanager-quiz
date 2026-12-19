@@ -1,5 +1,5 @@
 // Learning Guide service worker: network-first so new question sets arrive, cached copy when offline.
-const CACHE = "fmg-quiz-v20";
+const CACHE = "fmg-quiz-v21";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./questions/bank.json", "./sets/index.json", "./commands/fortigate.json", "./commands/fortimanager.json", "./commands/powershell.json", "./commands/azure.json", "./commands/fortianalyzer.json", "./commands/fortiswitch.json", "./commands/fortiap.json", "./notes/FortiManager-7.6-Complete-Study-Notes.pdf", "./notes/FortiManager-7.6-Lab-Companion.pdf", "./sets/fmg-labs.json", "./sets/ps-level-check.json", "./sets/fsw-level-check.json", "./sets/fap-level-check.json", "./sets/faz-level-check.json", "./sets/az-level-check.json",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"];
 

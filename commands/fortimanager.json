@@ -507,6 +507,125 @@
      "w": "Slow logs or database work and you want to test disk speed.",
      "u": "Add reboot to some tests. The test is heavy, so use a quiet time.",
      "p": ""
+    },
+    {
+     "c": "execute vm-license <token>",
+     "d": "Apply a VM licence token to a FortiManager VM.",
+     "w": "You deploy a new FortiManager VM or renew its licence.",
+     "u": "execute vm-license <token>. VM models only. Related: execute add-vm-license.",
+     "p": ""
+    },
+    {
+     "c": "execute add-on-license <license>",
+     "d": "Install an add-on licence string.",
+     "w": "You bought an add-on and must activate it.",
+     "u": "Paste the licence string inside double quotes. Keep the line breaks.",
+     "p": ""
+    },
+    {
+     "c": "execute console baudrate [9600|19200|38400|57600|115200]",
+     "d": "Show or set the console speed.",
+     "w": "The serial console shows garbage text.",
+     "u": "execute console baudrate shows it. Setting a value disconnects your console session.",
+     "p": ""
+    },
+    {
+     "c": "execute reset all-shutdown",
+     "d": "Reset to factory settings and shut down.",
+     "w": "You retire a unit and want it off after the reset.",
+     "u": "Destroys the config. Back up first.",
+     "p": ""
+    },
+    {
+     "c": "execute reset gui-db",
+     "d": "Reset the GUI database. Custom display settings are lost.",
+     "w": "The GUI misbehaves or shows corrupt settings.",
+     "u": "Run it, then log in again and re-set any display preferences.",
+     "p": ""
+    },
+    {
+     "c": "execute reset adom-settings <adom> <version> <mr> <ostype>",
+     "d": "Reset the settings of one ADOM.",
+     "w": "One ADOM's settings are broken and you want a clean start.",
+     "u": "Needs ADOM name, version, major release and OS type. Back up first.",
+     "p": ""
+    },
+    {
+     "c": "execute reset-sqllog-transfer",
+     "d": "Resend SQL logs to the database.",
+     "w": "Log View or reports look incomplete after a database problem.",
+     "u": "Run it with no arguments.",
+     "p": ""
+    },
+    {
+     "c": "execute lvm extend",
+     "d": "Extend the LVM logical volume.",
+     "w": "You grew the VM disk and FortiManager needs to use the space.",
+     "u": "Run it after adding disk space. Check first with execute lvm info.",
+     "p": ""
+    },
+    {
+     "c": "execute lvm hwinfo",
+     "d": "Show LVM hardware information.",
+     "w": "You check disks behind the LVM volume.",
+     "u": "Run it on its own.",
+     "p": ""
+    },
+    {
+     "c": "execute fgfm migrate-license <new-sn>",
+     "d": "Move device licence handling to a new FortiManager serial number.",
+     "w": "You replace the FortiManager and must keep FortiGates managed.",
+     "u": "execute fgfm migrate-license <new-sn>. Check first with execute fgfm verify-migrate-license.",
+     "p": ""
+    },
+    {
+     "c": "execute fgfm verify-migrate-license",
+     "d": "Check whether a licence migration can work.",
+     "w": "You plan to replace the FortiManager.",
+     "u": "Run it with no arguments before migrate-license.",
+     "p": ""
+    },
+    {
+     "c": "execute fmupdate <ftp|scp|tftp> import <type> <filename> <server> <port> <directory> <username> <password>",
+     "d": "Import FortiGuard packages or licences from a server.",
+     "w": "The FortiManager has no internet and you load updates by hand.",
+     "u": "Type is package, license, custom-url or som. Port is for SCP only.",
+     "p": ""
+    },
+    {
+     "c": "execute fmupdate <ftp|scp|tftp> export <type> <filename> <server> <port> <directory> <username> <password> [base64|delta]",
+     "d": "Export FortiGuard data to a server.",
+     "w": "You carry updates to an offline FortiManager.",
+     "u": "Type is license, license-xml, custom-url or som.",
+     "p": ""
+    },
+    {
+     "c": "execute sql-query-siem <string>",
+     "d": "Run an SQL statement on the SIEM data.",
+     "w": "You test a custom SIEM query.",
+     "u": "Quote the SQL statement.",
+     "p": ""
+    },
+    {
+     "c": "execute sql-report list <adom> [days-range] [layout-name]",
+     "d": "List reports in an ADOM.",
+     "w": "You check which reports exist and when they ran.",
+     "u": "Days range is 1-99.",
+     "p": ""
+    },
+    {
+     "c": "execute sql-report run <adom> <name/title> <start-time> <end-time>",
+     "d": "Run a report from the CLI.",
+     "w": "A scheduled report failed or you need one now.",
+     "u": "Time format is HH:MM yyyy/mm/dd.",
+     "p": ""
+    },
+    {
+     "c": "execute sql-report list-schedule <adom> [sched-only|autocache-only|detail]",
+     "d": "Show scheduled reports for an ADOM.",
+     "w": "You check what is scheduled or cached.",
+     "u": "Add an option to narrow the list.",
+     "p": ""
     }
    ]
   },
