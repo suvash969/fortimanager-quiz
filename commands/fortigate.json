@@ -9,249 +9,343 @@
     {
      "c": "execute reboot",
      "d": "Restart the FortiGate.",
+     "w": "After an upgrade, or when a hung unit needs a restart.",
+     "u": "Type y to confirm. Traffic stops for a few minutes; in HA the other unit takes over.",
      "p": "",
      "t": "System"
     },
     {
      "c": "execute shutdown",
      "d": "Power the unit down cleanly.",
+     "w": "You are moving or powering off the unit.",
+     "u": "Wait until it finishes before pulling power. Use reboot if you want it back.",
      "p": "",
      "t": "System"
     },
     {
      "c": "execute backup config <ftp|tftp|usb> ...",
      "d": "Save the configuration to a server. Always do this before a big change.",
+     "w": "Before any big change or upgrade.",
+     "u": "tftp: execute backup config tftp <file> <server-ip> [<password>]. usb: execute backup config usb <file>. ftp also needs a user and password. Keep the file safe: it holds secrets.",
      "p": "",
      "t": "System"
     },
     {
      "c": "execute factoryreset",
      "d": "Wipe the config back to defaults. Destroys everything.",
+     "w": "You are redeploying a unit or cannot recover its config.",
+     "u": "Back up first. It wipes the config and reboots. Not for a live firewall.",
      "p": "",
      "t": "System"
     },
     {
      "c": "execute tac report",
      "d": "Collect the diagnostic report Fortinet support asks for.",
+     "w": "Fortinet support asks for diagnostic output.",
+     "u": "Run it, then attach the output to the support case.",
      "p": "",
      "t": "System"
     },
     {
      "c": "execute date",
      "d": "Show the system date, or set it with a date argument.",
+     "w": "Logs or certificates show the wrong time.",
+     "u": "execute date, or execute date 2026-12-19 to set it. Better to use NTP.",
      "t": "System"
     },
     {
      "c": "execute time",
      "d": "Show the system time, or set it with hh:mm:ss.",
+     "w": "The clock is wrong.",
+     "u": "execute time 14:30:00. Better to use NTP (config system ntp).",
      "t": "System"
     },
     {
      "c": "execute ssh <user>@<host>",
      "d": "SSH from the FortiGate to another device.",
+     "w": "You want to log in to another device from the FortiGate itself.",
+     "u": "execute ssh admin@10.0.0.2. Tests reachability from the firewall's own address.",
      "t": "System"
     },
     {
      "c": "execute telnet <host>",
      "d": "Telnet from the FortiGate to another device.",
+     "w": "You need to test a TCP port from the FortiGate (for example 25 or 443).",
+     "u": "execute telnet 10.0.0.2 443. A connect means the port is open. Use it only to test a port: telnet is clear text, so use execute ssh for logins.",
      "t": "System"
     },
     {
      "c": "execute restore config tftp <file> <tftp-ip>",
      "d": "Restore a config file from a TFTP server (reboots).",
+     "w": "You are rebuilding a unit or rolling back a bad change.",
+     "u": "Back up the current config first. This overwrites the running config and reboots the unit, so traffic stops. Use a maintenance window.",
      "t": "System"
     },
     {
      "c": "execute restore image tftp <file> <tftp-ip>",
      "d": "Load a firmware image from TFTP.",
+     "w": "You are upgrading or downgrading firmware.",
+     "u": "Back up the config first. The unit reboots into the new firmware and traffic stops. Use a maintenance window. In HA, follow the HA upgrade procedure.",
      "t": "System"
     },
     {
      "c": "execute set-next-reboot {primary|secondary}",
      "d": "Choose which firmware partition boots next.",
+     "w": "After an upgrade you want to fall back to the old firmware.",
+     "u": "execute set-next-reboot secondary, then execute reboot.",
      "t": "System"
     },
     {
      "c": "execute disk list",
      "d": "List the disks and partitions.",
+     "w": "You check disk and partition state before formatting or logging to disk.",
+     "u": "Run it on its own. Pair with execute formatlogdisk only if you accept losing logs.",
      "t": "System"
     },
     {
      "c": "execute formatlogdisk",
      "d": "Format the log disk. Erases all local logs and reboots the FortiGate.",
+     "w": "The log disk is corrupt or you want to start clean.",
+     "u": "It erases all local logs and reboots, so traffic stops. Be sure the logs are also on FortiAnalyzer. Check first with execute disk list.",
      "t": "System"
     },
     {
      "c": "execute ping <host>",
      "d": "Send ICMP from the FortiGate itself. First test for reachability.",
+     "w": "First test of reachability from the firewall itself.",
+     "u": "execute ping 8.8.8.8. Use ping-options first to set the source address.",
      "p": "",
      "t": "Interfaces & network"
     },
     {
      "c": "execute ping-options source <ip>",
      "d": "Set the source IP for later pings, to test from a specific interface address.",
+     "w": "You need to test from a specific interface address, not the default one.",
+     "u": "execute ping-options source 10.0.0.1, then execute ping <host>. Reset with execute ping-options reset.",
      "p": "",
      "t": "Interfaces & network"
     },
     {
      "c": "execute traceroute <host>",
      "d": "Show each hop to a destination. Finds where a path breaks.",
+     "w": "Ping fails and you want to find where the path breaks.",
+     "u": "execute traceroute 8.8.8.8. Stars mean the hop does not answer.",
      "p": "",
      "t": "Interfaces & network"
     },
     {
      "c": "execute dhcp lease-list",
      "d": "Show the addresses the FortiGate has handed out as a DHCP server.",
+     "w": "The FortiGate is a DHCP server and you need to see who has an address.",
+     "u": "Run it on its own. Check a device's MAC and IP here.",
      "p": "",
      "t": "Interfaces & network"
     },
     {
      "c": "execute clear system arp table",
      "d": "Clear the ARP table.",
+     "w": "A device moved or an ARP entry is stale.",
+     "u": "Run it on its own. Entries are learned again within seconds.",
      "t": "Interfaces & network"
     },
     {
      "c": "execute dhcp lease-clear all",
      "d": "Clear all DHCP server leases.",
+     "w": "Clients keep getting old or wrong leases.",
+     "u": "execute dhcp lease-clear <ip> clears one lease; all clears every lease for the DHCP servers in the current VDOM. Clients get new leases when they renew.",
      "t": "Interfaces & network"
     },
     {
      "c": "execute router restart",
      "d": "Restart the routing daemons.",
+     "w": "A routing daemon is stuck and routes look wrong.",
+     "u": "Restarts all routing daemons: OSPF and BGP sessions drop and re-form and routes vanish briefly. Last resort; try the specific clear command first. Then check get router info routing-table all.",
      "t": "Routing"
     },
     {
      "c": "execute router clear bgp all",
      "d": "Reset all BGP sessions.",
+     "w": "BGP routes are stale after a policy change.",
+     "u": "Hard reset: drops every BGP session and its routes. For a gentler refresh try execute router clear bgp all soft in (or soft out). Use a maintenance window.",
      "t": "Routing"
     },
     {
      "c": "execute router clear bgp ip <neighbor>",
      "d": "Reset one BGP neighbour.",
+     "w": "One BGP neighbour looks stuck.",
+     "u": "execute router clear bgp ip 10.0.0.2. Only that neighbour resets.",
      "t": "Routing"
     },
     {
      "c": "execute router clear ospf process",
      "d": "Restart the OSPF process.",
+     "w": "OSPF is stuck or you changed the router ID.",
+     "u": "Restarts the process and neighbours re-form. Expect a short drop.",
      "t": "Routing"
     },
     {
      "c": "execute vpn sslvpn del-tunnel <index>",
      "d": "Disconnect an SSL VPN tunnel user (no index = all). Tunnel mode is gone in 7.6.3+.",
+     "w": "You must disconnect an SSL VPN user (not available once tunnel mode was removed in 7.6.3).",
+     "u": "Find the index with get vpn ssl monitor, then execute vpn sslvpn del-tunnel <index>. No index removes everyone. On 7.6.3 or later this may be missing.",
      "t": "SSL VPN"
     },
     {
      "c": "execute ha manage <id> <admin>",
      "d": "Log in to another cluster member from the one you are on.",
+     "w": "You need to log in to the other cluster unit.",
+     "u": "execute ha manage 1 admin, where 1 is the unit's index shown by the list. Exit returns you.",
      "p": "",
      "t": "HA"
     },
     {
      "c": "execute ha failover set <id>",
      "d": "Force a failover to test HA (or to move the primary role).",
+     "w": "You want to test HA or hand the primary role over.",
+     "u": "Run it in a maintenance window; expect a short traffic drop. Check get system ha status afterwards.",
      "p": "",
      "t": "HA"
     },
     {
      "c": "execute ha synchronize {start|stop}",
      "d": "Start or stop HA config synchronisation.",
+     "w": "HA members are out of sync.",
+     "u": "execute ha synchronize start. Check with diagnose sys ha checksum cluster.",
      "t": "HA"
     },
     {
      "c": "execute wireless-controller reset-wtp <all|serial|wtp-group>",
      "d": "Reboot managed FortiAPs (all, one or a group). Careful with all.",
+     "w": "A FortiAP needs a reboot from the controller.",
+     "u": "execute wireless-controller reset-wtp <serial> reboots one AP. all reboots every AP, so avoid it in working hours. Check with ? whether the group option exists on your version.",
      "t": "FortiAP (wireless)"
     },
     {
      "c": "execute wireless-controller restart-acd",
      "d": "Restart the AP controller daemon (acd).",
+     "w": "APs will not join and the AP controller process looks stuck.",
+     "u": "Run it only when needed; APs may disconnect briefly.",
      "t": "FortiAP (wireless)"
     },
     {
      "c": "execute wireless-controller restart-wtpd",
      "d": "Restart the wtp daemon (wtpd).",
+     "w": "The wtp daemon is stuck.",
+     "u": "Run it only when needed; APs may disconnect briefly.",
      "t": "FortiAP (wireless)"
     },
     {
      "c": "execute wireless-controller list-wtp-image",
      "d": "List FortiAP firmware images stored on the FortiGate.",
+     "w": "You want to know which AP firmware is stored on the FortiGate.",
+     "u": "Run it on its own.",
      "t": "FortiAP (wireless)"
     },
     {
      "c": "execute wireless-controller delete-wtp-image <all|all-pushing|image-name>",
      "d": "Delete FortiAP firmware images from the FortiGate.",
+     "w": "Old AP firmware images take space.",
+     "u": "execute wireless-controller delete-wtp-image <image-name>. Using all deletes every image.",
      "t": "FortiAP (wireless)"
     },
     {
      "c": "execute wireless-controller upload-wtp-image tftp <image-file> <tftp-server>",
      "d": "Upload FortiAP firmware to the FortiGate from TFTP.",
+     "w": "You are loading AP firmware to the FortiGate.",
+     "u": "execute wireless-controller upload-wtp-image tftp <file> <tftp-ip>.",
      "t": "FortiAP (wireless)"
     },
     {
      "c": "execute switch-controller get-conn-status <switch>",
      "d": "Show the connection state of one managed FortiSwitch (serial or name).",
+     "w": "A managed FortiSwitch shows down or unauthorised.",
+     "u": "execute switch-controller get-conn-status <switch-serial>. Run it with no name to see them all.",
      "t": "FortiSwitch"
     },
     {
      "c": "execute switch-controller get-physical-conn standard <fortilink-name>",
      "d": "Show the FortiLink physical connection map (use dot for a graph).",
+     "w": "You want to see how the switches are cabled to FortiLink.",
+     "u": "Use execute switch-controller get-physical-conn dot <fortilink-name> for a graph. A community tip says standard can show blank output on 7.6.5 and 7.6.6.",
      "t": "FortiSwitch"
     },
     {
      "c": "execute switch-controller switch-software list-available",
      "d": "List FortiSwitch firmware available to download.",
+     "w": "You check which FortiSwitch firmware is available.",
+     "u": "execute switch-controller switch-software list-available.",
      "t": "FortiSwitch"
     },
     {
      "c": "execute switch-controller switch-action factory-reset <switch>",
      "d": "Factory reset a managed FortiSwitch (wipes its config).",
+     "w": "You must wipe a managed switch to re-adopt it.",
+     "u": "It erases the switch config and the switch goes offline until re-adopted. Use the switch name or serial and confirm it is the right one.",
      "t": "FortiSwitch"
     },
     {
      "c": "execute switch-controller switch-action restart swtp switch-id <switch>",
      "d": "Restart the switch-controller process (swtp) for one switch.",
+     "w": "The switch controller process for one switch is stuck.",
+     "u": "execute switch-controller switch-action restart swtp switch-id <switch>.",
      "t": "FortiSwitch"
     },
     {
      "c": "execute log filter category <category>",
      "d": "Pick the log category to show, such as traffic or event (? lists them).",
+     "w": "You are looking at logs from the CLI.",
+     "u": "Set the category first (traffic, event ...), then execute log display.",
      "t": "Logging"
     },
     {
      "c": "execute log filter device {memory|disk|fortianalyzer|fortianalyzer-cloud|forticloud}",
      "d": "Choose where `execute log display` reads from.",
+     "w": "You choose where logs are read from.",
+     "u": "execute log filter device memory|disk|fortianalyzer, then execute log display.",
      "t": "Logging"
     },
     {
      "c": "execute log display",
      "d": "Show the logs that match the filter.",
+     "w": "You want to read the logs you filtered.",
+     "u": "Set the filters first, then run it. Press space for the next page.",
      "t": "Logging"
     },
     {
      "c": "execute log fortianalyzer test-connectivity",
      "d": "Test the link to FortiAnalyzer.",
+     "w": "Logs are not reaching FortiAnalyzer.",
+     "u": "Run it and read the result. Then check config log fortianalyzer setting.",
      "t": "Logging"
     },
     {
      "c": "execute central-mgmt register-device <fmg-serial> <key>",
      "d": "Join a model device to FortiManager (second step after config system central-management). The course shows two arguments; the CLI reference also lists the FortiGate admin name and password, so press ? to see your build.",
+     "w": "You are adding a model device to FortiManager.",
+     "u": "Run it after config system central-management. Use the FortiManager serial and the key.",
      "p": "",
      "t": "Security Fabric"
     },
     {
      "c": "execute update-now",
      "d": "Ask FortiGuard for the latest AV and IPS packages straight away.",
+     "w": "You want the newest FortiGuard AV and IPS packages immediately.",
+     "u": "Run it on its own. A short IPS or AV interruption is possible. Check with get system fortiguard-service status.",
      "p": "",
      "t": "Updates & FortiGuard"
     },
     {
      "c": "execute update-av",
      "d": "Request an antivirus update now.",
+     "w": "You only need the antivirus package now.",
+     "u": "Run it on its own. A short AV interruption is possible.",
      "t": "Updates & FortiGuard"
     },
     {
      "c": "execute update-ips",
      "d": "Request an IPS update now.",
+     "w": "You only need the IPS package now.",
+     "u": "Run it on its own. A short IPS interruption is possible.",
      "t": "Updates & FortiGuard"
     }
    ]
@@ -263,295 +357,407 @@
     {
      "c": "get system status",
      "d": "Version, serial number, uptime, HA mode and VDOM state. Always the first command.",
+     "w": "First command on any unit: what is it and what does it run?",
+     "u": "Run it on its own. Check Version, Serial-Number, HA mode and Virtual domain.",
      "p": "",
      "t": "System"
     },
     {
      "c": "get system performance status",
      "d": "CPU, memory and session load right now.",
+     "w": "The firewall feels slow.",
+     "u": "Run it twice a few seconds apart. High CPU or memory together with many sessions points to load.",
      "p": "",
      "t": "System"
     },
     {
      "c": "get hardware status",
      "d": "Model and hardware details.",
+     "w": "You need the model and hardware facts.",
+     "u": "Run it on its own.",
      "p": "",
      "t": "System"
     },
     {
      "c": "get system admin list",
      "d": "List logged-in administrators.",
+     "w": "You want to see who is logged in.",
+     "u": "Run it on its own.",
      "t": "System"
     },
     {
      "c": "get system session-info statistics",
      "d": "Show session counts and rates.",
+     "w": "You want session counts and rates.",
+     "u": "Run it on its own. A sudden jump can point to a scan or an attack.",
      "t": "System"
     },
     {
      "c": "get system performance top [delay]",
      "d": "Live process list with CPU and memory.",
+     "w": "You want to find what uses CPU or memory.",
+     "u": "get system performance top 2. Press q to quit.",
      "t": "System"
     },
     {
      "c": "get system startup-error-log",
      "d": "Show errors found when the config loaded.",
+     "w": "Part of the config did not load after a boot or upgrade.",
+     "u": "Run it on its own. Empty output means no start-up errors.",
      "t": "System"
     },
     {
      "c": "get system global",
      "d": "Show global system settings.",
+     "w": "You need a global setting such as admin port or timeout.",
+     "u": "get system global | grep admin to filter.",
      "t": "System"
     },
     {
      "c": "get hardware cpu",
      "d": "Show CPU details.",
+     "w": "You want details of the CPU.",
+     "u": "Run it on its own.",
      "t": "System"
     },
     {
      "c": "get hardware memory",
      "d": "Show memory details.",
+     "w": "You want details of the memory.",
+     "u": "Run it on its own. Pair with get system performance status.",
      "t": "System"
     },
     {
      "c": "get system interface physical",
      "d": "Link state and speed of each physical port.",
+     "w": "A link looks down or at the wrong speed.",
+     "u": "Run it on its own. Look at status, speed and duplex per port.",
      "p": "",
      "t": "Interfaces & network"
     },
     {
      "c": "get system arp",
      "d": "The ARP table: which MACs the FortiGate has learned.",
+     "w": "You want to know whether the firewall learnt a device's MAC.",
+     "u": "get system arp, or add | grep <ip>.",
      "p": "",
      "t": "Interfaces & network"
     },
     {
      "c": "get hardware nic <port>",
      "d": "Show NIC speed, duplex, errors and drops.",
+     "w": "You suspect errors or drops on a port.",
+     "u": "get hardware nic port1. Look for rising error and drop counters.",
      "t": "Interfaces & network"
     },
     {
      "c": "get system interface transceiver",
      "d": "Show SFP module and optical power readings.",
+     "w": "A fibre link will not come up or is weak.",
+     "u": "Run it on its own. Check the optical power values.",
      "t": "Interfaces & network"
     },
     {
      "c": "get system dns",
      "d": "Show DNS settings.",
+     "w": "Names do not resolve from the firewall.",
+     "u": "Run it on its own.",
      "t": "Interfaces & network"
     },
     {
      "c": "get router info routing-table all",
      "d": "The active routing table. Shows which route would be used.",
+     "w": "You want to know which route the firewall would use.",
+     "u": "Run it on its own. For one destination use get router info routing-table details <ip>.",
      "p": "",
      "t": "Routing"
     },
     {
      "c": "get router info routing-table database",
      "d": "Every route learned, including ones that lost to a better route.",
+     "w": "A route you expect is missing from the table.",
+     "u": "Run it on its own. It shows routes that lost to a better one.",
      "p": "",
      "t": "Routing"
     },
     {
      "c": "get router info ospf neighbor",
      "d": "OSPF neighbours and their state.",
+     "w": "OSPF routes are missing.",
+     "u": "Neighbours should be Full (or 2-Way between two DROther routers on a broadcast network). Init, ExStart or Down means a problem.",
      "p": "",
      "t": "Routing"
     },
     {
      "c": "get router info bgp summary",
      "d": "BGP peers, state and prefixes received.",
+     "w": "BGP routes are missing.",
+     "u": "Check the State/PfxRcd column: a number is good, Active or Idle is not.",
      "p": "",
      "t": "Routing"
     },
     {
      "c": "get router info routing-table details <ip>",
      "d": "Show how the FortiGate routes to one address.",
+     "w": "You need to know exactly how an address is routed.",
+     "u": "get router info routing-table details 10.1.1.5.",
      "t": "Routing"
     },
     {
      "c": "get router info routing-table static",
      "d": "Show only the static routes in the table.",
+     "w": "You want only static routes.",
+     "u": "Run it on its own.",
      "t": "Routing"
     },
     {
      "c": "get router info routing-table connected",
      "d": "Show only the connected routes.",
+     "w": "You want only directly connected networks.",
+     "u": "Run it on its own.",
      "t": "Routing"
     },
     {
      "c": "get router info routing-table ospf",
      "d": "Show only the OSPF routes.",
+     "w": "You want only routes learnt by OSPF.",
+     "u": "Run it on its own.",
      "t": "Routing"
     },
     {
      "c": "get router info routing-table bgp",
      "d": "Show only the BGP routes.",
+     "w": "You want only routes learnt by BGP.",
+     "u": "Run it on its own.",
      "t": "Routing"
     },
     {
      "c": "get router info kernel",
      "d": "Show routes in the kernel forwarding table.",
+     "w": "You compare the routing table with what the kernel forwards with.",
+     "u": "Run it on its own.",
      "t": "Routing"
     },
     {
      "c": "get router info protocols",
      "d": "Show which routing protocols run and their settings.",
+     "w": "You want to know which routing protocols run.",
+     "u": "Run it on its own.",
      "t": "Routing"
     },
     {
      "c": "get router info ospf status",
      "d": "Show OSPF process, router ID and areas.",
+     "w": "You check the OSPF router ID and areas.",
+     "u": "Run it on its own.",
      "t": "Routing"
     },
     {
      "c": "get router info ospf interface",
      "d": "Show the interfaces running OSPF.",
+     "w": "You check which interfaces run OSPF.",
+     "u": "Run it on its own.",
      "t": "Routing"
     },
     {
      "c": "get router info ospf database brief",
      "d": "Show the LSA database in brief.",
+     "w": "You check the LSAs OSPF has learned.",
+     "u": "Run it on its own.",
      "t": "Routing"
     },
     {
      "c": "get router info ospf route",
      "d": "Show the routes learned by OSPF.",
+     "w": "You check what OSPF has installed.",
+     "u": "Run it on its own.",
      "t": "Routing"
     },
     {
      "c": "get router info bgp neighbors",
      "d": "Show BGP neighbours and session state.",
+     "w": "You want the full state of BGP peers.",
+     "u": "get router info bgp neighbors. Add an IP for one peer.",
      "t": "Routing"
     },
     {
      "c": "get router info bgp network",
      "d": "Show the BGP table.",
+     "w": "You want the prefixes in the BGP table.",
+     "u": "Run it on its own.",
      "t": "Routing"
     },
     {
      "c": "get router info bgp neighbors <ip> advertised-routes",
      "d": "Show routes you send to a BGP neighbour.",
+     "w": "You check what you send to a neighbour.",
+     "u": "get router info bgp neighbors 10.0.0.2 advertised-routes.",
      "t": "Routing"
     },
     {
      "c": "get router info bgp neighbors <ip> received-routes",
      "d": "Show routes received from a BGP neighbour (needs soft-reconfiguration).",
+     "w": "You check what a neighbour sends you.",
+     "u": "Needs soft-reconfiguration enabled on that neighbour.",
      "t": "Routing"
     },
     {
      "c": "get router info rip database",
      "d": "Show the RIP database.",
+     "w": "You use RIP and want to see its routes.",
+     "u": "Run it on its own.",
      "t": "Routing"
     },
     {
      "c": "get router info bfd neighbor",
      "d": "Show BFD neighbour sessions.",
+     "w": "You use BFD and want to see sessions.",
+     "u": "Run it on its own.",
      "t": "Routing"
     },
     {
      "c": "get router info6 routing-table",
      "d": "Show the IPv6 routing table.",
+     "w": "You use IPv6 and want the routing table.",
+     "u": "Run it on its own.",
      "t": "Routing"
     },
     {
      "c": "get firewall proute",
      "d": "Show the policy routes.",
+     "w": "Traffic takes an unexpected path and policy routes may be the cause.",
+     "u": "Run it on its own.",
      "t": "Firewall & NAT"
     },
     {
      "c": "get vpn ipsec tunnel summary",
      "d": "Quick count of IPsec tunnels and which are up.",
+     "w": "You want a quick count of IPsec tunnels up and down.",
+     "u": "Run it on its own.",
      "p": "",
      "t": "IPsec VPN"
     },
     {
      "c": "get vpn ipsec tunnel details",
      "d": "Show IPsec tunnels with SPIs, bytes and lifetimes.",
+     "w": "You want SPIs, bytes and lifetimes for tunnels.",
+     "u": "Run it on its own. Compare bytes in and out.",
      "t": "IPsec VPN"
     },
     {
      "c": "get vpn ipsec stats crypto",
      "d": "Show IPsec crypto statistics (errors, replays).",
+     "w": "You suspect crypto errors or replays on tunnels.",
+     "u": "Run it on its own.",
      "t": "IPsec VPN"
     },
     {
      "c": "get vpn ssl monitor",
      "d": "Show connected SSL VPN users.",
+     "w": "You want to see who is connected to the SSL VPN.",
+     "u": "Run it on its own. On 7.6.3 or later, where tunnel mode was removed, it may show nothing.",
      "t": "SSL VPN"
     },
     {
      "c": "get vpn ssl settings",
      "d": "Show SSL VPN settings.",
+     "w": "You check the SSL VPN settings.",
+     "u": "Run it on its own.",
      "t": "SSL VPN"
     },
     {
      "c": "get system ha status",
      "d": "HA role, members, uptime and sync state.",
+     "w": "You check HA role, members and sync.",
+     "u": "Run it on each unit. Compare the roles.",
      "p": "",
      "t": "HA"
     },
     {
      "c": "get user ldap",
      "d": "Show configured LDAP servers.",
+     "w": "You check which LDAP servers are defined.",
+     "u": "Run it on its own.",
      "t": "Users & auth"
     },
     {
      "c": "get webfilter status",
      "d": "Show the FortiGuard web filter status and server.",
+     "w": "Web filtering does not work and you check the FortiGuard link.",
+     "u": "Run it on its own.",
      "t": "Security profiles"
     },
     {
      "c": "get wireless-controller wtp-status",
      "d": "Show managed FortiAP state, IP and firmware.",
+     "w": "You want state, IP and firmware of managed APs.",
+     "u": "Run it on its own. Add an AP name for one.",
      "t": "FortiAP (wireless)"
     },
     {
      "c": "get wireless-controller vap-status",
      "d": "Show SSIDs (VAPs) and their radios.",
+     "w": "You check which SSIDs are active.",
+     "u": "Run it on its own.",
      "t": "FortiAP (wireless)"
     },
     {
      "c": "get wireless-controller rf-analysis [<wtp-id>]",
      "d": "Show channel and interference for an AP.",
+     "w": "You check channel use and interference.",
+     "u": "get wireless-controller rf-analysis <wtp-id>.",
      "t": "FortiAP (wireless)"
     },
     {
      "c": "get system central-management",
      "d": "FortiManager settings on the FortiGate. With FortiManager HA, the course shows the serials of both members.",
+     "w": "You check the FortiManager link settings.",
+     "u": "Run it on its own.",
      "p": "",
      "t": "Security Fabric"
     },
     {
      "c": "get system mgmt-csum {global|vdom|all}",
      "d": "The config checksum FortiManager compares for sync status.",
+     "w": "FortiManager shows the device out of sync.",
+     "u": "get system mgmt-csum global|vdom|all. Compare with FortiManager.",
      "p": "",
      "t": "Security Fabric"
     },
     {
      "c": "get system csf",
      "d": "Show Security Fabric settings.",
+     "w": "You check Security Fabric settings.",
+     "u": "Run it on its own.",
      "t": "Security Fabric"
     },
     {
      "c": "get system fortiguard-service status",
      "d": "AV engine and signature versions, last update and expiry.",
+     "w": "You check which FortiGuard services and versions are present.",
+     "u": "Run it on its own. For licence state use get system status or diagnose test update info.",
      "p": "",
      "t": "Updates & FortiGuard"
     },
     {
      "c": "get system auto-update versions",
      "d": "Show AV, IPS and engine versions.",
+     "w": "You want AV, IPS and engine versions.",
+     "u": "Run it on its own.",
      "t": "Updates & FortiGuard"
     },
     {
      "c": "get system auto-update status",
      "d": "Show the FortiGuard update status.",
+     "w": "You check whether updates are working.",
+     "u": "Run it on its own.",
      "t": "Updates & FortiGuard"
     },
     {
      "c": "get system fortiguard",
      "d": "Show FortiGuard settings.",
+     "w": "You check FortiGuard settings.",
+     "u": "Run it on its own.",
      "t": "Updates & FortiGuard"
     }
    ]
@@ -563,151 +769,209 @@
     {
      "c": "show full-configuration",
      "d": "Whole config including default values. Add | grep -f <text> to search it.",
+     "w": "You need a setting that does not appear in the short view.",
+     "u": "Add | grep -f <text> to find a word, with context lines.",
      "p": "",
      "t": "System"
     },
     {
      "c": "show system admin",
      "d": "Show administrator accounts.",
+     "w": "You audit administrator accounts.",
+     "u": "Run it on its own.",
      "t": "System"
     },
     {
      "c": "show system settings",
      "d": "Show VDOM-level settings (operation mode, and so on).",
+     "w": "You check VDOM-level settings such as operation mode.",
+     "u": "Run it on its own.",
      "t": "System"
     },
     {
      "c": "show system zone",
      "d": "Show zones.",
+     "w": "You check how interfaces are grouped.",
+     "u": "Run it on its own.",
      "t": "System"
     },
     {
      "c": "show full-configuration | grep <text>",
      "d": "Search the full config for a word.",
+     "w": "You want to find where a word appears in the config.",
+     "u": "show full-configuration | grep <text>.",
      "t": "System"
     },
     {
      "c": "show system interface",
      "d": "Configured interfaces: IPs, access, roles.",
+     "w": "You check IPs, access and roles of interfaces.",
+     "u": "Run it on its own.",
      "p": "",
      "t": "Interfaces & network"
     },
     {
      "c": "show system dhcp server",
      "d": "Show DHCP server settings.",
+     "w": "You check DHCP server settings.",
+     "u": "Run it on its own.",
      "t": "Interfaces & network"
     },
     {
      "c": "show router static",
      "d": "The static routes you configured.",
+     "w": "You check the static routes you added.",
+     "u": "Run it on its own.",
      "p": "",
      "t": "Routing"
     },
     {
      "c": "show router ospf",
      "d": "Show the OSPF config.",
+     "w": "You check the OSPF configuration.",
+     "u": "Run it on its own.",
      "t": "Routing"
     },
     {
      "c": "show router bgp",
      "d": "Show the BGP config.",
+     "w": "You check the BGP configuration.",
+     "u": "Run it on its own.",
      "t": "Routing"
     },
     {
      "c": "show router policy",
      "d": "Show the policy routes.",
+     "w": "You check the policy routes.",
+     "u": "Run it on its own.",
      "t": "Routing"
     },
     {
      "c": "show firewall policy",
      "d": "All firewall policies as written in the config (non-default values only).",
+     "w": "You read the firewall policies as written.",
+     "u": "Run it on its own, or show firewall policy <id> for one.",
      "p": "",
      "t": "Firewall & NAT"
     },
     {
      "c": "show firewall address",
      "d": "Show address objects.",
+     "w": "You check address objects.",
+     "u": "Run it on its own.",
      "t": "Firewall & NAT"
     },
     {
      "c": "show firewall vip",
      "d": "Show virtual IPs (destination NAT).",
+     "w": "You check destination NAT objects.",
+     "u": "Run it on its own.",
      "t": "Firewall & NAT"
     },
     {
      "c": "show firewall ippool",
      "d": "Show IP pools (source NAT).",
+     "w": "You check source NAT pools.",
+     "u": "Run it on its own.",
      "t": "Firewall & NAT"
     },
     {
      "c": "show firewall service custom",
      "d": "Show custom services.",
+     "w": "You check custom services.",
+     "u": "Run it on its own.",
      "t": "Firewall & NAT"
     },
     {
      "c": "show vpn ipsec phase1-interface",
      "d": "IPsec phase 1 settings: peer, IKE version, proposals, DPD.",
+     "w": "A tunnel will not come up and you check phase 1 settings.",
+     "u": "Compare peer, IKE version, proposals and DPD with the other end.",
      "p": "",
      "t": "IPsec VPN"
     },
     {
      "c": "show vpn ipsec phase2-interface",
      "d": "Show phase 2 settings.",
+     "w": "A tunnel is up but traffic does not pass.",
+     "u": "Compare the subnets and proposals with the other end.",
      "t": "IPsec VPN"
     },
     {
      "c": "show vpn ssl settings",
      "d": "Show SSL VPN settings.",
+     "w": "You check SSL VPN settings.",
+     "u": "Run it on its own.",
      "t": "SSL VPN"
     },
     {
      "c": "show system sdwan",
      "d": "Show SD-WAN members, zones, health checks and rules.",
+     "w": "You check SD-WAN members, rules and health checks.",
+     "u": "Run it on its own.",
      "t": "SD-WAN"
     },
     {
      "c": "show system ha",
      "d": "Show the HA config.",
+     "w": "You check the HA config.",
+     "u": "Run it on each unit and compare.",
      "t": "HA"
     },
     {
      "c": "show user local",
      "d": "Show local users.",
+     "w": "You audit local users.",
+     "u": "Run it on its own.",
      "t": "Users & auth"
     },
     {
      "c": "show webfilter profile",
      "d": "Show web filter profiles.",
+     "w": "You check web filter profiles.",
+     "u": "Run it on its own.",
      "t": "Security profiles"
     },
     {
      "c": "show firewall profile-protocol-options",
      "d": "Protocol options profiles used by firewall policies.",
+     "w": "You check protocol options used by policies.",
+     "u": "Run it on its own.",
      "t": "Security profiles"
     },
     {
      "c": "show wireless-controller wtp",
      "d": "Show authorised FortiAPs.",
+     "w": "You check which APs are authorised.",
+     "u": "Run it on its own.",
      "t": "FortiAP (wireless)"
     },
     {
      "c": "show wireless-controller wtp-profile",
      "d": "Show FortiAP profiles (radios, SSIDs).",
+     "w": "You check AP profiles.",
+     "u": "Run it on its own.",
      "t": "FortiAP (wireless)"
     },
     {
      "c": "show wireless-controller vap",
      "d": "Show SSID settings.",
+     "w": "You check SSID settings.",
+     "u": "Run it on its own.",
      "t": "FortiAP (wireless)"
     },
     {
      "c": "show switch-controller managed-switch",
      "d": "Show managed FortiSwitches and their ports.",
+     "w": "You check managed switches and their ports.",
+     "u": "Run it on its own.",
      "t": "FortiSwitch"
     },
     {
      "c": "show switch-controller vlan",
      "d": "Show VLANs for FortiSwitch.",
+     "w": "You check VLANs for managed switches.",
+     "u": "Run it on its own.",
      "t": "FortiSwitch"
     }
    ]
@@ -719,295 +983,409 @@
     {
      "c": "config system global\n  set admintimeout <minutes>\nend",
      "d": "Idle time before an admin is logged out.",
+     "w": "You change a global setting such as the idle timeout.",
+     "u": "Example: set admintimeout 10 (minutes). Check with get system global.",
      "p": "",
      "t": "System"
     },
     {
      "c": "config system admin\n  edit <name>\n    set accprofile <profile>\n    set password <pw>\n    set trusthost1 <ip> <mask>\n  next\nend",
      "d": "Create an admin and limit where it can log in from.",
+     "w": "You add or change an administrator.",
+     "u": "Use the least privileged accprofile and set trusthost so logins only come from known addresses. Never reuse a real password in notes or screenshots.",
      "t": "System"
     },
     {
      "c": "config system accprofile\n  edit <name>\n    set netgrp read-write\n  next\nend",
      "d": "Create an admin profile (what an admin can do).",
+     "w": "You need a limited admin role, such as read-only.",
+     "u": "Create the profile, then assign it to the admin with set accprofile.",
      "t": "System"
     },
     {
      "c": "config system ntp\n  set ntpsync enable\n  set type custom\n  config ntpserver\n    edit 1\n      set server <ip|fqdn>\n    next\n  end\nend",
      "d": "Sync the clock with an NTP server.",
+     "w": "Time is wrong on the unit.",
+     "u": "Set an NTP server, then check with diagnose sys ntp status.",
      "t": "System"
     },
     {
      "c": "config system password-policy\n  set status enable\n  set minimum-length <n>\nend",
      "d": "Set the admin password rules.",
+     "w": "You want stronger admin passwords.",
+     "u": "Set a minimum length and status, then check with show system password-policy.",
      "t": "System"
     },
     {
      "c": "config system snmp community\n  edit 1\n    set name <community>\n    config hosts\n      edit 1\n        set ip <ip> <mask>\n      next\n    end\n  next\nend",
      "d": "Allow an SNMP manager to poll the FortiGate.",
+     "w": "A monitoring system needs to poll the unit.",
+     "u": "Limit it to the monitoring server's IP. Prefer SNMPv3 where you can.",
      "t": "System"
     },
     {
      "c": "config vdom\n  edit <vdom>\nend",
      "d": "Enter a VDOM to configure it (use config global for global).",
+     "w": "You work in a VDOM-enabled unit.",
+     "u": "config vdom, then edit <vdom>. Use config global for global settings.",
      "t": "System"
     },
     {
      "c": "config system interface\n  edit <port>\n    set ip <ip> <mask>\n    set allowaccess ping https ssh\n  next\nend",
      "d": "Set an interface IP and which admin services may reach it.",
+     "w": "You set an address and the services allowed on a port.",
+     "u": "Allow only what you need on each interface. Check with show system interface.",
      "p": "",
      "t": "Interfaces & network"
     },
     {
      "c": "config system dns\n  set primary <ip>\n  set secondary <ip>\nend",
      "d": "Set the DNS servers the FortiGate itself uses.",
+     "w": "The firewall cannot resolve names.",
+     "u": "Set primary and secondary servers. Check with get system dns.",
      "p": "",
      "t": "Interfaces & network"
     },
     {
      "c": "config system dhcp server\n  edit <id>\n    set interface <port>\n    set netmask <mask>\n    set default-gateway <ip>\n    set dns-server1 <ip>\n    config ip-range\n      edit 1\n        set start-ip <ip>\n        set end-ip <ip>\n      next\n    end\n  next\nend",
      "d": "Run a DHCP server on an interface.",
+     "w": "The firewall must hand out addresses.",
+     "u": "Set the interface, range, gateway and DNS. Check with execute dhcp lease-list.",
      "t": "Interfaces & network"
     },
     {
      "c": "config system zone\n  edit <name>\n    set interface <port1> <port2>\n  next\nend",
      "d": "Group interfaces into a zone for policies.",
+     "w": "You want to group interfaces for policies.",
+     "u": "Add the interfaces to the zone, then use the zone in policies.",
      "t": "Interfaces & network"
     },
     {
      "c": "config router static\n  edit <id>\n    set dst <net> <mask>\n    set gateway <ip>\n    set device <port>\n  next\nend",
      "d": "Add a static route.",
+     "w": "You need a route to a remote network.",
+     "u": "Set the destination, gateway and device. Check with get router info routing-table all.",
      "p": "",
      "t": "Routing"
     },
     {
      "c": "config router ospf\n  set router-id <ip>\n  config area\n    edit <0.0.0.0>\n    next\n  end\n  config network\n    edit 1\n      set prefix <net> <mask>\n    next\n  end\nend",
      "d": "Enable OSPF, set the router ID, area and networks.",
+     "w": "You run OSPF.",
+     "u": "Set the router ID, areas and networks, then check neighbours with get router info ospf neighbor.",
      "t": "Routing"
     },
     {
      "c": "config router bgp\n  set as <asn>\n  set router-id <ip>\n  config neighbor\n    edit <ip>\n      set remote-as <asn>\n    next\n  end\n  config network\n    edit 1\n      set prefix <net> <mask>\n    next\n  end\nend",
      "d": "Enable BGP with a neighbour and advertised networks.",
+     "w": "You run BGP.",
+     "u": "Set your AS, router ID and neighbours, then check with get router info bgp summary.",
      "t": "Routing"
     },
     {
      "c": "config router policy\n  edit <id>\n    set input-device <port>\n    set src <net> <mask>\n    set gateway <ip>\n    set output-device <port>\n  next\nend",
      "d": "Policy route: pick the path by source, service or interface.",
+     "w": "Some traffic must take a different path.",
+     "u": "Set input device, source and the gateway or output device. Check with get firewall proute.",
      "t": "Routing"
     },
     {
      "c": "config router prefix-list\n  edit <name>\n    config rule\n      edit 1\n        set prefix <net> <mask>\n      next\n    end\n  next\nend",
      "d": "Match prefixes, used in route maps and filters.",
+     "w": "You filter routes by prefix.",
+     "u": "Create the list, then reference it in a route map or neighbour.",
      "t": "Routing"
     },
     {
      "c": "config router route-map\n  edit <name>\n    config rule\n      edit 1\n        set match-ip-address <prefix-list>\n      next\n    end\n  next\nend",
      "d": "Filter or change routes (for BGP or redistribution).",
+     "w": "You change or filter routes with rules.",
+     "u": "Create the map with match rules, then apply it to a neighbour.",
      "t": "Routing"
     },
     {
      "c": "config firewall address\n  edit <name>\n    set subnet <net> <mask>\n  next\nend",
      "d": "Create an address object for use in policies.",
+     "w": "You need an address object for policies.",
+     "u": "Name it clearly. Check with show firewall address.",
      "p": "",
      "t": "Firewall & NAT"
     },
     {
-     "c": "config firewall policy\n  edit <id>\n    set srcintf <if>\n    set dstintf <if>\n    set srcaddr <a>\n    set dstaddr <a>\n    set action accept\n    set schedule always\n    set service ALL\n    set nat enable\n  next\nend",
+     "c": "config firewall policy\n  edit <id>\n    set srcintf <if>\n    set dstintf <if>\n    set srcaddr <a>\n    set dstaddr <a>\n    set action accept\n    set schedule always\n    set service ALL\n    set logtraffic all\n    set nat enable\n  next\nend",
      "d": "A basic allow policy with NAT (real ones add logtraffic and security profiles). First match wins; unmatched traffic hits the implicit deny.",
+     "w": "You allow or block traffic.",
+     "u": "Set interfaces, addresses, service, action and logging (logtraffic). Policies are checked top to bottom.",
      "p": "",
      "t": "Firewall & NAT"
     },
     {
      "c": "config firewall vip\n  edit <name>\n    set extip <public-ip>\n    set mappedip <private-ip>\n    set extintf <wan>\n  next\nend",
      "d": "Virtual IP: destination NAT (port forward).",
+     "w": "You publish an internal server (destination NAT).",
+     "u": "Set the external IP, mapped IP and interface, then use the VIP in a policy.",
      "t": "Firewall & NAT"
     },
     {
      "c": "config firewall ippool\n  edit <name>\n    set startip <ip>\n    set endip <ip>\n  next\nend",
      "d": "IP pool for source NAT.",
+     "w": "You want a pool of addresses for source NAT.",
+     "u": "Set the start and end IP, then use it in a policy.",
      "t": "Firewall & NAT"
     },
     {
      "c": "config firewall service custom\n  edit <name>\n    set tcp-portrange <port>\n  next\nend",
      "d": "Create a custom service.",
+     "w": "You need a port that has no predefined service.",
+     "u": "Set the protocol and port range, then use it in a policy.",
      "t": "Firewall & NAT"
     },
     {
      "c": "config firewall addrgrp\n  edit <name>\n    set member <addr1> <addr2>\n  next\nend",
      "d": "Group address objects.",
+     "w": "You want to group address objects.",
+     "u": "Set the members, then use the group in a policy.",
      "t": "Firewall & NAT"
     },
     {
      "c": "config firewall local-in-policy\n  edit <id>\n    set intf <port>\n    set srcaddr <a>\n    set dstaddr <a>\n    set service <svc>\n    set action deny\n    set schedule always\n  next\nend",
      "d": "Control traffic to the FortiGate itself.",
+     "w": "You must control traffic to the firewall itself.",
+     "u": "Set the interface, source, destination and service. Be careful not to lock yourself out.",
      "t": "Firewall & NAT"
     },
     {
      "c": "config firewall central-snat-map\n  edit <id>\n    set srcintf <if>\n    set dstintf <if>\n    set orig-addr <a>\n    set dst-addr <a>\n    set nat-ippool <pool>\n  next\nend",
      "d": "Central SNAT rule (turn on central NAT first: config system settings, set central-nat enable).",
+     "w": "You use central NAT.",
+     "u": "Set the interfaces and original and translated addresses. Check with show firewall central-snat-map.",
      "t": "Firewall & NAT"
     },
     {
      "c": "config vpn ipsec phase1-interface\n  edit <name>\n    set interface <wan>\n    set remote-gw <ip>\n    set psksecret <key>\n  next\nend",
      "d": "Start of an IPsec tunnel: peer, interface and authentication.",
+     "w": "You build the first stage of an IPsec tunnel.",
+     "u": "Set the interface, remote gateway and a pre-shared key. The other end must match.",
      "p": "",
      "t": "IPsec VPN"
     },
     {
      "c": "config vpn ipsec phase2-interface\n  edit <name>\n    set phase1name <p1>\n    set src-subnet <net> <mask>\n    set dst-subnet <net> <mask>\n  next\nend",
      "d": "Phase 2: which traffic goes through the tunnel.",
+     "w": "You build the second stage of an IPsec tunnel.",
+     "u": "Set the phase 1 name and the local and remote subnets. They must mirror the other end.",
      "t": "IPsec VPN"
     },
     {
      "c": "config vpn ssl settings\n  set servercert <cert>\n  set tunnel-ip-pools <pool>\n  set source-interface <wan>\n  set port 443\nend",
      "d": "Basic SSL VPN settings.",
+     "w": "You set up SSL VPN on 7.6.2 or earlier, or Agentless VPN on 7.6.3 and later.",
+     "u": "Set the certificate, pool and source interface. Tunnel mode (tunnel-ip-pools) was removed in 7.6.3, leaving web mode only (Agentless VPN, not on every model). Check Fortinet's release notes for your version.",
      "t": "SSL VPN"
     },
     {
      "c": "config vpn ssl web portal\n  edit <name>\n    set tunnel-mode enable\n    set web-mode enable\n  next\nend",
      "d": "SSL VPN portal (tunnel and web mode).",
+     "w": "You set what SSL VPN users see.",
+     "u": "Enable the modes you need and attach the portal to a policy. On 7.6.3 and later only web mode is left, so leave tunnel-mode out.",
      "t": "SSL VPN"
     },
     {
      "c": "config system sdwan\n  set status enable\n  config members\n    edit 1\n      set interface <wan1>\n      set gateway <ip>\n    next\n  end\nend",
      "d": "Turn on SD-WAN and add members.",
+     "w": "You start using SD-WAN.",
+     "u": "Enable it, add the members, then create health checks and rules.",
      "t": "SD-WAN"
     },
     {
      "c": "config system sdwan\n  config health-check\n    edit <name>\n      set server <ip>\n      set members 1 2\n    next\n  end\nend",
      "d": "SD-WAN health check (probe) per link.",
+     "w": "SD-WAN must know when a link is bad.",
+     "u": "Set a probe server and the members to test. Check with diagnose sys sdwan health-check.",
      "t": "SD-WAN"
     },
     {
      "c": "config system sdwan\n  config service\n    edit <id>\n      set dst <addr>\n      set mode sla\n      config sla\n        edit <health-check>\n          set id 1\n        next\n      end\n      set priority-members 1 2\n    next\n  end\nend",
      "d": "SD-WAN rule: steer traffic by SLA or priority.",
+     "w": "You steer traffic by quality.",
+     "u": "Set the destination, mode and SLA. Check with diagnose sys sdwan service.",
      "t": "SD-WAN"
     },
     {
      "c": "config system ha\n  set mode a-p\n  set group-name <name>\n  set password <pw>\n  set hbdev <port> <priority>\n  set override disable\nend",
      "d": "Basic active-passive HA settings. Both units need matching group name, password and mode.",
+     "w": "You build an HA pair.",
+     "u": "Set mode, group name, password and heartbeat devices the same on both units.",
      "p": "",
      "t": "HA"
     },
     {
      "c": "config user local\n  edit <name>\n    set type password\n    set passwd <pw>\n  next\nend",
      "d": "Create a local user.",
+     "w": "You add a local user.",
+     "u": "Set the name and password, then add the user to a group.",
      "t": "Users & auth"
     },
     {
      "c": "config user group\n  edit <name>\n    set member <user>\n  next\nend",
      "d": "Create a user group.",
+     "w": "You group users for policies.",
+     "u": "Add the members, then use the group in a policy.",
      "t": "Users & auth"
     },
     {
      "c": "config user ldap\n  edit <name>\n    set server <ip>\n    set cnid sAMAccountName\n    set dn <base-dn>\n  next\nend",
      "d": "Add an LDAP (AD) server.",
+     "w": "You authenticate users against Active Directory.",
+     "u": "Set the server, cnid and base DN. Test with diagnose test authserver ldap.",
      "t": "Users & auth"
     },
     {
      "c": "config user radius\n  edit <name>\n    set server <ip>\n    set secret <key>\n  next\nend",
      "d": "Add a RADIUS server.",
+     "w": "You authenticate users against RADIUS.",
+     "u": "Set the server and shared secret. Test with diagnose test authserver radius <server-name> <chap|pap|mschap|mschap2> <user> <password>.",
      "t": "Users & auth"
     },
     {
      "c": "config user fsso\n  edit <name>\n    set server <collector-ip>\n    set password <pw>\n  next\nend",
      "d": "Connect to an FSSO collector agent.",
+     "w": "You use FSSO to learn users.",
+     "u": "Set the collector's address and password. Check with diagnose debug authd fsso server-status.",
      "t": "Users & auth"
     },
     {
      "c": "config antivirus profile\n  edit <name>\n    config http\n      set av-scan block\n    end\n  next\nend",
      "d": "Antivirus profile.",
+     "w": "You scan traffic for malware.",
+     "u": "Set the protocols to scan, then add the profile to a policy.",
      "t": "Security profiles"
     },
     {
      "c": "config webfilter profile\n  edit <name>\n    config ftgd-wf\n      config filters\n        edit 1\n          set category <id>\n          set action block\n        next\n      end\n    end\n  next\nend",
      "d": "Web filter profile with FortiGuard categories.",
+     "w": "You filter websites by category.",
+     "u": "Choose the categories to block or monitor, then add the profile to a policy.",
      "t": "Security profiles"
     },
     {
      "c": "config ips sensor\n  edit <name>\n    config entries\n      edit 1\n        set severity high critical\n      next\n    end\n  next\nend",
      "d": "IPS sensor.",
+     "w": "You block known attacks.",
+     "u": "Pick severities or signatures, then add the sensor to a policy.",
      "t": "Security profiles"
     },
     {
      "c": "config application list\n  edit <name>\n    config entries\n      edit 1\n        set category <id>\n        set action block\n      next\n    end\n  next\nend",
      "d": "Application control list.",
+     "w": "You control applications.",
+     "u": "Pick categories and actions, then add it to a policy.",
      "t": "Security profiles"
     },
     {
      "c": "config dnsfilter profile\n  edit <name>\n  next\nend",
      "d": "DNS filter profile.",
+     "w": "You filter DNS requests.",
+     "u": "Create the profile, set categories, then add it to a policy.",
      "t": "Security profiles"
     },
     {
      "c": "config firewall ssl-ssh-profile\n  edit <name>\n    config https\n      set ports 443\n      set status certificate-inspection\n    end\n  next\nend",
      "d": "SSL inspection profile (certificate or deep inspection).",
+     "w": "You inspect encrypted traffic.",
+     "u": "Choose certificate inspection or full deep inspection, and note full inspection needs a trusted CA on clients.",
      "t": "Security profiles"
     },
     {
      "c": "config wireless-controller wtp-profile\n  edit <name>\n    config radio-1\n      set vap-all manual\n      set vaps <ssid>\n    end\n  next\nend",
      "d": "FortiAP profile: radio settings and SSIDs.",
+     "w": "You define AP radio and SSID settings.",
+     "u": "Set radios and which SSIDs they carry, then assign the profile to APs.",
      "t": "FortiAP (wireless)"
     },
     {
      "c": "config wireless-controller vap\n  edit <ssid-name>\n    set ssid <name>\n    set security wpa2-only-personal\n    set passphrase <key>\n  next\nend",
      "d": "Create an SSID (virtual AP).",
+     "w": "You create an SSID.",
+     "u": "Set the SSID name, security and passphrase or RADIUS, then add it to a profile.",
      "t": "FortiAP (wireless)"
     },
     {
      "c": "config wireless-controller wtp\n  edit <serial>\n    set admin enable\n    set wtp-profile <profile>\n  next\nend",
      "d": "Authorise a FortiAP and assign a profile.",
+     "w": "You authorise a FortiAP.",
+     "u": "Set admin enable and the profile for the AP's serial.",
      "t": "FortiAP (wireless)"
     },
     {
      "c": "config system interface\n  edit fortilink\n    set fortilink enable\n    set ip <ip> <mask>\n    set allowaccess ping fabric\n    set member <port>\n  next\nend",
      "d": "Make the FortiLink interface that manages FortiSwitches.",
+     "w": "You set up FortiLink to manage switches.",
+     "u": "Enable fortilink on the interface, set its IP and add the member ports.",
      "t": "FortiSwitch"
     },
     {
      "c": "config switch-controller managed-switch\n  edit <serial>\n    config ports\n      edit <port>\n        set vlan <vlan-name>\n      next\n    end\n  next\nend",
      "d": "Set per-port options on a managed FortiSwitch.",
+     "w": "You set a managed switch's port VLANs.",
+     "u": "Edit the switch serial, then each port's VLAN.",
      "t": "FortiSwitch"
     },
     {
      "c": "config switch-controller vlan\n  edit <name>\n    set vlanid <id>\n  next\nend",
      "d": "Create a VLAN for managed switches.",
+     "w": "You create a VLAN for managed switches.",
+     "u": "Set the VLAN name and ID, then use it on ports.",
      "t": "FortiSwitch"
     },
     {
      "c": "config switch-controller initial-config template\n  edit <name>\n    set vlanid <id>\n    set ip <ip> <mask>\n    set allowaccess ping\n  next\nend",
      "d": "Template for the first VLAN of newly authorised switches.",
+     "w": "New switches need a standard starting config.",
+     "u": "Create a template with VLAN ID and IP, and let new switches pick it up.",
      "t": "FortiSwitch"
     },
     {
      "c": "config log fortianalyzer setting\n  set status enable\n  set server <ip>\n  set upload-option realtime\nend",
      "d": "Send logs to FortiAnalyzer.",
+     "w": "You send logs to FortiAnalyzer.",
+     "u": "Set the server and upload option, then test with execute log fortianalyzer test-connectivity.",
      "t": "Logging"
     },
     {
      "c": "config log syslogd setting\n  set status enable\n  set server <ip>\n  set port 514\nend",
      "d": "Send logs to a syslog server.",
+     "w": "You send logs to a syslog server.",
+     "u": "Set the server and port. Check that the server accepts the logs.",
      "t": "Logging"
     },
     {
      "c": "config log disk setting\n  set status enable\nend",
      "d": "Log to the local disk (models with a disk).",
+     "w": "You store logs locally.",
+     "u": "Enable it on models with a disk. Check with execute disk list.",
      "t": "Logging"
     },
     {
      "c": "config system central-management\n  set type fortimanager\n  set fmg <FMG IP>\nend",
      "d": "Point the FortiGate at FortiManager (call-home config).",
+     "w": "You manage the unit with FortiManager.",
+     "u": "Set the type and the FortiManager address. Check with get system central-management.",
      "p": "",
      "t": "Security Fabric"
     },
     {
      "c": "config system csf\n  set status enable\n  set group-name <name>\nend",
      "d": "Enable the Security Fabric on the root FortiGate.",
+     "w": "You build a Security Fabric.",
+     "u": "Enable it and set a group name on the root FortiGate.",
      "t": "Security Fabric"
     },
     {
      "c": "config system automation-stitch\n  edit <name>\n    set trigger <trigger>\n    set actions <action>\n  next\nend",
      "d": "Automation: when a trigger fires, run an action.",
+     "w": "You want an automatic action on an event.",
+     "u": "Set the trigger and the action, then test the trigger.",
      "t": "Security Fabric"
     }
    ]
@@ -1019,560 +1397,770 @@
     {
      "c": "diagnose sys top",
      "d": "Live process list by CPU and memory on the FortiGate.",
+     "w": "Something uses CPU and you want to know what.",
+     "u": "diagnose sys top 2 20. Press q to quit.",
      "p": "",
      "t": "System"
     },
     {
      "c": "diagnose sys session list",
      "d": "Show the session table. Use after a filter to see one flow in detail.",
+     "w": "You want to see sessions in detail.",
+     "u": "Set a filter first, or the output will be huge.",
      "p": "",
      "t": "System"
     },
     {
      "c": "diagnose sys session filter <option> <value>",
      "d": "Narrow session output, for example by src, dst or dport.",
+     "w": "You want only one flow.",
+     "u": "diagnose sys session filter src 10.0.0.5, then diagnose sys session list.",
      "p": "",
      "t": "System"
     },
     {
      "c": "diagnose sys session filter clear",
      "d": "Reset the session filter. Do this when you finish.",
+     "w": "You finished looking at sessions.",
+     "u": "Always clear it so later commands are not limited.",
      "p": "",
      "t": "System"
     },
     {
      "c": "diagnose hardware sysinfo conserve",
      "d": "Is the FortiGate in conserve mode because memory is low?",
+     "w": "The firewall drops new sessions or is slow.",
+     "u": "If it says conserve mode on, memory is low. Find the cause before restarting.",
      "p": "",
      "t": "System"
     },
     {
      "c": "diagnose debug application ike -1",
      "d": "Live IKE negotiation messages. Use a filter first.",
+     "w": "A VPN will not negotiate.",
+     "u": "Set the filter first (diagnose vpn ike log filter rem-addr4 <peer-ip>; 7.2 and earlier use log-filter dst-addr4), then this command, then diagnose debug enable. Unfiltered it floods the console and loads the CPU. Finish with diagnose debug disable and diagnose debug reset.",
      "p": "",
      "t": "System"
     },
     {
      "c": "diagnose sys top-mem",
      "d": "Live list of processes by memory.",
+     "w": "Memory is high and you want to know which process.",
+     "u": "Run it on its own. Press q to quit.",
      "t": "System"
     },
     {
      "c": "diagnose sys top-summary",
      "d": "Live summary of CPU and memory by process.",
+     "w": "You want an overview of CPU and memory by process.",
+     "u": "Run it on its own. Press q to quit.",
      "t": "System"
     },
     {
      "c": "diagnose sys process pidof <name>",
      "d": "Find the process ID of a daemon.",
+     "w": "You need the process ID of a daemon.",
+     "u": "diagnose sys process pidof ike.",
      "t": "System"
     },
     {
      "c": "diagnose sys ntp status",
      "d": "Show NTP sync state.",
+     "w": "Time is wrong.",
+     "u": "Run it on its own. Look for a synchronised server.",
      "t": "System"
     },
     {
      "c": "diagnose hardware deviceinfo nic <port>",
      "d": "Show NIC details, errors and drops.",
+     "w": "You suspect NIC errors or drops.",
+     "u": "diagnose hardware deviceinfo nic port1. Look for rising errors.",
      "t": "System"
     },
     {
      "c": "diagnose sys flash list",
      "d": "Show the firmware partitions.",
+     "w": "You check the firmware partitions.",
+     "u": "Run it on its own.",
      "t": "System"
     },
     {
      "c": "diagnose test application <daemon> <n>",
      "d": "Run a daemon test mode (n = test number; use ? for a list).",
+     "w": "Support or a guide asks you to run a daemon test.",
+     "u": "Use the daemon name and test number given. Type ? to list the numbers.",
      "t": "System"
     },
     {
      "c": "diagnose ip route list",
      "d": "Kernel routing table entries.",
+     "w": "You compare the kernel routes with the routing table.",
+     "u": "Run it on its own.",
      "p": "",
      "t": "Interfaces & network"
     },
     {
      "c": "diagnose ip arp list",
      "d": "Kernel ARP entries.",
+     "w": "You check the kernel's ARP entries.",
+     "u": "Run it on its own.",
      "p": "",
      "t": "Interfaces & network"
     },
     {
      "c": "diagnose netlink interface list <port>",
      "d": "Show interface counters in the kernel.",
+     "w": "You want counters for an interface.",
+     "u": "diagnose netlink interface list port1. Rising errors point to a link problem.",
      "t": "Interfaces & network"
     },
     {
      "c": "diagnose ip address list",
      "d": "Show all interface IP addresses as the kernel sees them.",
+     "w": "You check addresses as the kernel sees them.",
+     "u": "Run it on its own.",
      "t": "Interfaces & network"
     },
     {
      "c": "diagnose netlink aggregate list",
      "d": "Show link aggregation (LACP) state.",
+     "w": "You use LACP and want to see its state.",
+     "u": "Run it on its own.",
      "t": "Interfaces & network"
     },
     {
      "c": "diagnose firewall proute list",
      "d": "Policy routes (including SD-WAN rules) in the order they are checked.",
+     "w": "Traffic takes an unexpected path.",
+     "u": "Run it on its own. Policy routes and SD-WAN rules are in checking order.",
      "p": "",
      "t": "Routing"
     },
     {
      "c": "diagnose ip router ospf all enable",
      "d": "Turn on all OSPF debugging.",
+     "w": "OSPF adjacency will not form.",
+     "u": "Then diagnose debug enable. Finish with diagnose debug disable and diagnose debug reset.",
      "t": "Routing"
     },
     {
      "c": "diagnose ip router ospf level info",
      "d": "Set the OSPF debug level.",
+     "w": "You set how much OSPF debug shows.",
+     "u": "Use it with ospf all enable.",
      "t": "Routing"
     },
     {
      "c": "diagnose ip router bgp all enable",
      "d": "Turn on all BGP debugging.",
+     "w": "A BGP session will not form.",
+     "u": "Then diagnose debug enable. Finish with diagnose debug disable and diagnose debug reset.",
      "t": "Routing"
     },
     {
      "c": "diagnose ip router bgp level info",
      "d": "Set the BGP debug level.",
+     "w": "You set how much BGP debug shows.",
+     "u": "Use it with bgp all enable.",
      "t": "Routing"
     },
     {
      "c": "diagnose sys session stat",
      "d": "Show session table totals.",
+     "w": "You want session totals.",
+     "u": "Run it on its own.",
      "t": "Firewall & NAT"
     },
     {
      "c": "diagnose sys session clear",
      "d": "Clear the sessions that match the filter (run the filter first).",
+     "w": "You must clear a stuck flow.",
+     "u": "Set a filter first (diagnose sys session filter ...) and check the match with session list. With no filter it clears EVERY session and drops all live connections, including your own SSH session. Then run diagnose sys session filter clear.",
      "t": "Firewall & NAT"
     },
     {
      "c": "diagnose firewall iprope list",
      "d": "Show the compiled policy table.",
+     "w": "You inspect the compiled policy table.",
+     "u": "Run it on its own. The output is long; filter with | grep.",
      "t": "Firewall & NAT"
     },
     {
      "c": "diagnose firewall ippool list",
      "d": "Show IP pool usage.",
+     "w": "You check IP pool use.",
+     "u": "Run it on its own.",
      "t": "Firewall & NAT"
     },
     {
      "c": "diagnose firewall fqdn list",
      "d": "Show the IPs each FQDN address resolved to.",
+     "w": "An FQDN address object does not match.",
+     "u": "Run it on its own. Look for the IPs it resolved to.",
      "t": "Firewall & NAT"
     },
     {
      "c": "diagnose firewall auth list",
      "d": "Show authenticated firewall users.",
+     "w": "You check who is authenticated on the firewall.",
+     "u": "Run it on its own.",
      "t": "Firewall & NAT"
     },
     {
      "c": "diagnose vpn ike gateway list",
      "d": "IKE phase 1 gateways and their state.",
+     "w": "You check VPN phase 1 state.",
+     "u": "Run it on its own. Look at the gateway name and its state.",
      "p": "",
      "t": "IPsec VPN"
     },
     {
      "c": "diagnose vpn ike gateway clear name <name>",
      "d": "Close one phase 1 gateway so it renegotiates.",
+     "w": "A tunnel is stuck and must renegotiate.",
+     "u": "diagnose vpn ike gateway clear name <name>. The tunnel drops briefly.",
      "p": "",
      "t": "IPsec VPN"
     },
     {
      "c": "diagnose vpn tunnel list name <name>",
      "d": "Phase 2 detail: SPIs, selectors, bytes in and out.",
+     "w": "You check phase 2 detail and traffic counters.",
+     "u": "diagnose vpn tunnel list name <name>. Bytes in and out should both rise.",
      "p": "",
      "t": "IPsec VPN"
     },
     {
      "c": "diagnose vpn ike log filter rem-addr4 <ip>",
      "d": "Limit IKE debug to one peer (7.4.1+; 7.2 and earlier use log-filter dst-addr4). Clear with: diagnose vpn ike log filter clear.",
+     "w": "You want IKE debug for one peer only.",
+     "u": "Set the filter, then diagnose debug application ike -1 and diagnose debug enable.",
      "t": "IPsec VPN"
     },
     {
      "c": "diagnose vpn ike restart",
      "d": "Restart the IKE daemon.",
+     "w": "The IKE daemon is stuck.",
+     "u": "Last resort. Drops ALL IPsec tunnels on this unit until they renegotiate. Try diagnose vpn ike gateway clear name <name> for one tunnel first. Use a maintenance window.",
      "t": "IPsec VPN"
     },
     {
      "c": "diagnose vpn tunnel up <phase2-name>",
      "d": "Bring up a tunnel.",
+     "w": "You want a tunnel to start.",
+     "u": "diagnose vpn tunnel up <phase2-name>.",
      "t": "IPsec VPN"
     },
     {
      "c": "diagnose vpn tunnel down <phase2-name>",
      "d": "Take down a tunnel.",
+     "w": "You want to take a tunnel down.",
+     "u": "diagnose vpn tunnel down <phase2-name>.",
      "t": "IPsec VPN"
     },
     {
      "c": "diagnose vpn tunnel flush <name>",
      "d": "Clear the SAs of a tunnel.",
+     "w": "A tunnel has stale security associations.",
+     "u": "diagnose vpn tunnel flush <name>. Traffic drops while the SAs are deleted. The tunnel comes back only with auto-negotiate or new interesting traffic. Use a maintenance window.",
      "t": "IPsec VPN"
     },
     {
      "c": "diagnose vpn ike config list",
      "d": "Show the IKE config the daemon is using.",
+     "w": "You check what IKE config the daemon uses.",
+     "u": "Run it on its own.",
      "t": "IPsec VPN"
     },
     {
      "c": "diagnose debug application sslvpn -1",
      "d": "Live SSL VPN debug.",
+     "w": "An SSL VPN login or session fails.",
+     "u": "Then diagnose debug enable. Finish with diagnose debug disable and diagnose debug reset.",
      "p": "",
      "t": "SSL VPN"
     },
     {
      "c": "diagnose vpn ssl list",
      "d": "List current SSL VPN sessions.",
+     "w": "You check current SSL VPN sessions.",
+     "u": "Run it on its own. On 7.6.3 and later it only shows web (Agentless) sessions.",
      "t": "SSL VPN"
     },
     {
      "c": "diagnose sys sdwan health-check",
      "d": "SD-WAN health check results per member (latency, jitter, loss).",
+     "w": "You check probe results per member.",
+     "u": "Run it on its own.",
      "p": "",
      "t": "SD-WAN"
     },
     {
      "c": "diagnose sys sdwan service",
      "d": "Which SD-WAN rule is selecting which member.",
+     "w": "You check which rule picks which member.",
+     "u": "Run it on its own.",
      "p": "",
      "t": "SD-WAN"
     },
     {
      "c": "diagnose sys sdwan member",
      "d": "Show SD-WAN members and their state.",
+     "w": "You check SD-WAN members and their state.",
+     "u": "Run it on its own.",
      "t": "SD-WAN"
     },
     {
      "c": "diagnose sys sdwan health-check [<name>]",
      "d": "Show health-check results and SLA state.",
+     "w": "You check one health check and its SLA.",
+     "u": "diagnose sys sdwan health-check <name>.",
      "t": "SD-WAN"
     },
     {
      "c": "diagnose sys sdwan intf-sla-log <interface>",
      "d": "Show recent bandwidth history (bytes in and out) for one SD-WAN member interface.",
+     "w": "You want recent bandwidth for a member.",
+     "u": "diagnose sys sdwan intf-sla-log <interface>.",
      "t": "SD-WAN"
     },
     {
      "c": "diagnose sys ha checksum cluster",
      "d": "Compare config checksums across cluster members to find out-of-sync units.",
+     "w": "HA units may be out of sync.",
+     "u": "Run it and compare the checksums. A mismatch means out of sync.",
      "p": "",
      "t": "HA"
     },
     {
      "c": "diagnose sys ha checksum recalculate",
      "d": "Recalculate the HA checksums, then compare again.",
+     "w": "Checksums look wrong.",
+     "u": "Run it, then compare again.",
      "p": "",
      "t": "HA"
     },
     {
      "c": "diagnose sys ha reset-uptime",
      "d": "Reset the unit's HA age (not its real uptime). With override disabled this usually triggers a failover.",
+     "w": "You want to move the primary role during a test.",
+     "u": "Resets HA age and can trigger a failover, so traffic may break briefly. Run it on the current primary only in a maintenance window, then check diagnose sys ha status.",
      "p": "",
      "t": "HA"
     },
     {
      "c": "diagnose sys ha status",
      "d": "Show HA state, uptime and cluster members.",
+     "w": "You check HA state.",
+     "u": "Run it on each unit.",
      "t": "HA"
     },
     {
      "c": "diagnose sys ha checksum show",
      "d": "Show the config checksum on each member (also: checksum cluster).",
+     "w": "You compare config between members.",
+     "u": "Run it on each unit.",
      "t": "HA"
     },
     {
      "c": "diagnose sys ha history read",
      "d": "Show HA events (failovers).",
+     "w": "A failover happened and you want to know why.",
+     "u": "Run it on its own.",
      "t": "HA"
     },
     {
      "c": "diagnose debug application hasync -1",
      "d": "Debug HA config sync.",
+     "w": "HA config sync fails.",
+     "u": "Then diagnose debug enable. Finish with diagnose debug disable and diagnose debug reset.",
      "t": "HA"
     },
     {
      "c": "diagnose test authserver ldap <server> <user> <password>",
      "d": "Test an LDAP login from the FortiGate.",
+     "w": "An LDAP login fails.",
+     "u": "diagnose test authserver ldap <server> <user> <password>. <server> is the server object name on the FortiGate. The password is typed in clear text and can land in CLI history, so use a dedicated test account.",
      "p": "",
      "t": "Users & auth"
     },
     {
      "c": "diagnose debug application fssod -1",
      "d": "Live FSSO collector agent debug on the FortiGate.",
+     "w": "FSSO does not learn users.",
+     "u": "Then diagnose debug enable. Finish with diagnose debug disable and diagnose debug reset.",
      "p": "",
      "t": "Users & auth"
     },
     {
      "c": "diagnose debug authd fsso list",
      "d": "Users currently learned through FSSO.",
+     "w": "You check which users FSSO has learned.",
+     "u": "Run it on its own.",
      "p": "",
      "t": "Users & auth"
     },
     {
      "c": "diagnose debug authd fsso server-status",
      "d": "Is the FortiGate connected to the FSSO collector agent?",
+     "w": "You check the link to the FSSO collector.",
+     "u": "Run it on its own.",
      "p": "",
      "t": "Users & auth"
     },
     {
      "c": "diagnose test authserver radius <server> <chap|pap|mschap|mschap2> <user> <password>",
      "d": "Test a RADIUS login.",
+     "w": "A RADIUS login fails.",
+     "u": "diagnose test authserver radius <server> <chap|pap|mschap|mschap2> <user> <password>. <server> is the object name. The password is in clear text, so use a test account.",
      "t": "Users & auth"
     },
     {
      "c": "diagnose debug application fnbamd -1",
      "d": "Debug LDAP, RADIUS and TACACS+ authentication.",
+     "w": "LDAP, RADIUS or TACACS+ authentication fails.",
+     "u": "Then diagnose debug enable. Finish with diagnose debug disable and diagnose debug reset.",
      "t": "Users & auth"
     },
     {
      "c": "diagnose firewall auth clear",
      "d": "Log out all firewall-authenticated users.",
+     "w": "You must log all firewall users out.",
+     "u": "Logs out ALL firewall-authenticated users and their sessions, so everyone must log in again. Avoid in business hours.",
      "t": "Users & auth"
     },
     {
      "c": "diagnose debug rating",
      "d": "Web filter rating server status and the FortiGuard servers in use.",
+     "w": "Web filtering does not categorise sites.",
+     "u": "Run it on its own. Check the FortiGuard servers in use.",
      "p": "",
      "t": "Security profiles"
     },
     {
      "c": "diagnose antivirus database-info",
      "d": "Antivirus database version and size.",
+     "w": "You check the AV database version.",
+     "u": "Run it on its own.",
      "p": "",
      "t": "Security profiles"
     },
     {
      "c": "diagnose wireless-controller wlac -c wtp",
      "d": "Control-plane view of FortiAPs (config pushed to them).",
+     "w": "You check the config the controller pushed to APs.",
+     "u": "Run it on its own.",
      "t": "FortiAP (wireless)"
     },
     {
      "c": "diagnose wireless-controller wlac -c vap",
      "d": "Control-plane view of SSIDs.",
+     "w": "You check SSIDs on the controller side.",
+     "u": "Run it on its own.",
      "t": "FortiAP (wireless)"
     },
     {
      "c": "diagnose wireless-controller wlac -d sta [<mac>]",
      "d": "List wireless clients (data plane), or one client by MAC.",
+     "w": "You look for a wireless client.",
+     "u": "Add a MAC for one client.",
      "t": "FortiAP (wireless)"
     },
     {
      "c": "diagnose debug application cw_acd 0x7fff",
      "d": "AP-join debug. Then run diagnose debug enable; undo with debug disable and reset.",
+     "w": "An AP will not join.",
+     "u": "Then diagnose debug enable. Finish with diagnose debug disable and diagnose debug reset.",
      "t": "FortiAP (wireless)"
     },
     {
      "c": "diagnose wireless-controller wlac -d wtp [<serial|name>]",
      "d": "List FortiAPs and their live data.",
+     "w": "You check live data of an AP.",
+     "u": "Add a serial or name for one AP.",
      "t": "FortiAP (wireless)"
     },
     {
      "c": "diagnose wireless-controller wlac -d vap [<bssid>]",
      "d": "List SSIDs (BSSIDs) and their live data.",
+     "w": "You check live data of an SSID.",
+     "u": "Add a BSSID for one.",
      "t": "FortiAP (wireless)"
     },
     {
      "c": "diagnose wireless-controller wlac help",
      "d": "Show all the wlac options.",
+     "w": "You forgot the wlac options.",
+     "u": "Run it on its own.",
      "t": "FortiAP (wireless)"
     },
     {
      "c": "diagnose switch-controller switch-info mac-table <switch> <vlan-id>",
      "d": "Show the MAC table of a managed switch for one VLAN.",
+     "w": "You need to find where a MAC is on a managed switch.",
+     "u": "diagnose switch-controller switch-info mac-table <switch> <vlan-id>.",
      "t": "FortiSwitch"
     },
     {
      "c": "diagnose switch-controller switch-info port-properties <serial> <port>",
      "d": "Show port speed, state and PoE properties.",
+     "w": "You check a managed switch port's speed, state and PoE.",
+     "u": "diagnose switch-controller switch-info port-properties <serial> <port>.",
      "t": "FortiSwitch"
     },
     {
      "c": "diagnose switch-controller switch-info trunk status <switch> <trunk-port>",
      "d": "Show a trunk (LAG) on a managed switch. Also: trunk config <switch>.",
+     "w": "You check a trunk on a managed switch.",
+     "u": "diagnose switch-controller switch-info trunk status <switch> <trunk>.",
      "t": "FortiSwitch"
     },
     {
      "c": "diagnose switch-controller switch-info stp <switch> <instance-id>",
      "d": "Show spanning tree for one instance (0 is the default).",
+     "w": "You check spanning tree on a managed switch.",
+     "u": "diagnose switch-controller switch-info stp <switch> <instance>.",
      "t": "FortiSwitch"
     },
     {
      "c": "diagnose switch-controller switch-info lldp neighbors-summary <serial>",
      "d": "Show LLDP neighbours on a managed switch.",
+     "w": "You want to know what is plugged into a managed switch.",
+     "u": "diagnose switch-controller switch-info lldp neighbors-summary <serial>.",
      "t": "FortiSwitch"
     },
     {
      "c": "diagnose switch-controller switch-info 802.1X <switch> <port>",
      "d": "Show 802.1X state of one switch port.",
+     "w": "A device cannot authenticate on a switch port.",
+     "u": "diagnose switch-controller switch-info 802.1X <switch> <port>.",
      "t": "FortiSwitch"
     },
     {
      "c": "diagnose switch-controller switch-info poe summary <switch>",
      "d": "Show PoE status of a managed switch. Also: poe detail <switch> <port>.",
+     "w": "A PoE device does not power up.",
+     "u": "diagnose switch-controller switch-info poe summary <switch>.",
      "t": "FortiSwitch"
     },
     {
      "c": "diagnose switch-controller restart-daemon swtpd <switch>",
      "d": "Restart the swtpd daemon for a managed switch.",
+     "w": "The switch daemon for a switch is stuck.",
+     "u": "diagnose switch-controller restart-daemon swtpd <switch>. The switch drops off FortiLink management briefly and may show offline. One switch at a time, out of hours.",
      "t": "FortiSwitch"
     },
     {
      "c": "diagnose switch-controller switch-info lldp neighbors-detail <switch> <port>",
      "d": "Show LLDP neighbour detail on one port.",
+     "w": "You want LLDP detail on one port.",
+     "u": "diagnose switch-controller switch-info lldp neighbors-detail <switch> <port>.",
      "t": "FortiSwitch"
     },
     {
      "c": "diagnose switch-controller switch-info lldp stats <switch>",
      "d": "Show LLDP statistics on a managed switch.",
+     "w": "You check LLDP packet counters.",
+     "u": "diagnose switch-controller switch-info lldp stats <switch>.",
      "t": "FortiSwitch"
     },
     {
      "c": "diagnose test application miglogd 1",
      "d": "Show log daemon status.",
+     "w": "Logs are not being written.",
+     "u": "diagnose test application miglogd 1.",
      "t": "Logging"
     },
     {
      "c": "diagnose sys csf downstream",
      "d": "Show downstream devices in the Fabric.",
+     "w": "You check devices below this FortiGate in the Fabric.",
+     "u": "Run it on its own.",
      "t": "Security Fabric"
     },
     {
      "c": "diagnose sys csf upstream",
      "d": "Show the upstream FortiGate in the Fabric.",
+     "w": "You check the FortiGate above this one in the Fabric.",
+     "u": "Run it on its own.",
      "t": "Security Fabric"
     },
     {
      "c": "diagnose debug application csfd -1",
      "d": "Debug Security Fabric communication.",
+     "w": "Security Fabric communication fails.",
+     "u": "Then diagnose debug enable. Finish with diagnose debug disable and diagnose debug reset.",
      "t": "Security Fabric"
     },
     {
      "c": "diagnose debug application fgfmd -1",
      "d": "Debug the FortiManager link (FGFM) on the FortiGate.",
+     "w": "The FortiManager link fails.",
+     "u": "Then diagnose debug enable. Finish with diagnose debug disable and diagnose debug reset.",
      "t": "Security Fabric"
     },
     {
      "c": "diagnose autoupdate versions",
      "d": "AV, IPS and other FortiGuard package versions installed.",
+     "w": "You check FortiGuard package versions.",
+     "u": "Run it on its own.",
      "p": "",
      "t": "Updates & FortiGuard"
     },
     {
      "c": "diagnose test update info",
      "d": "Show FortiGuard update info and licence status.",
+     "w": "You check update and licence status.",
+     "u": "Run it on its own.",
      "t": "Updates & FortiGuard"
     },
     {
      "c": "diagnose debug application update -1",
      "d": "Debug the FortiGuard update process.",
+     "w": "FortiGuard updates fail.",
+     "u": "Then diagnose debug enable. Finish with diagnose debug disable and diagnose debug reset.",
      "t": "Updates & FortiGuard"
     },
     {
      "c": "diagnose sniffer packet any '<filter>' 4 0 l",
      "d": "Capture packets on all interfaces. Verbosity 4 shows interface names; l is local time.",
+     "w": "You want to see packets on any interface.",
+     "u": "Use a filter such as 'host 10.0.0.5 and port 443'. Count 0 means unlimited; stop with Ctrl+C. Always filter on a busy unit.",
      "p": "",
      "t": "Packet & flow debug"
     },
     {
      "c": "diagnose debug flow filter addr <ip>",
      "d": "Choose which traffic the flow debug follows. Set a filter first.",
+     "w": "You follow a flow through the firewall.",
+     "u": "Set the filters first (addr, dport, proto). Never run flow debug with no filter on a production unit: it floods the console and loads the CPU. Then flow trace start, then diagnose debug enable.",
      "p": "",
      "t": "Packet & flow debug"
     },
     {
      "c": "diagnose debug flow show function-name enable",
      "d": "Show which kernel function each flow step comes from.",
+     "w": "You want more detail in flow debug.",
+     "u": "Use it with the filters and trace start.",
      "p": "",
      "t": "Packet & flow debug"
     },
     {
      "c": "diagnose debug flow trace start <count>",
      "d": "Start tracing <count> packets of the filtered flow (needs diagnose debug enable). Stop with diagnose debug flow trace stop.",
+     "w": "You trace a flow through the policy engine.",
+     "u": "diagnose debug flow trace start 20, then diagnose debug enable. Finish with diagnose debug flow trace stop, diagnose debug disable and diagnose debug reset.",
      "p": "",
      "t": "Packet & flow debug"
     },
     {
      "c": "diagnose debug enable",
      "d": "Turn debug output on. Nothing prints until this is run.",
+     "w": "You chose a debug target and want output.",
+     "u": "Always finish with diagnose debug disable, then diagnose debug reset.",
      "p": "",
      "t": "Packet & flow debug"
     },
     {
      "c": "diagnose debug disable",
      "d": "Stop debug output without clearing settings.",
+     "w": "You finished debugging.",
+     "u": "Then diagnose debug reset to clear all settings.",
      "p": "",
      "t": "Packet & flow debug"
     },
     {
      "c": "diagnose debug reset",
      "d": "Switch off every debug and clear its settings.",
+     "w": "You want everything back to normal.",
+     "u": "Run it after each debug session.",
      "p": "",
      "t": "Packet & flow debug"
     },
     {
      "c": "diagnose firewall iprope lookup <sip> <sport> <dip> <dport> <proto> <intf>",
      "d": "Ask which firewall policy a given flow would match.",
+     "w": "Which policy would this flow match?",
+     "u": "diagnose firewall iprope lookup <sip> <sport> <dip> <dport> <proto> <intf>.",
      "p": "",
      "t": "Packet & flow debug"
     },
     {
      "c": "diagnose debug crashlog read",
      "d": "Read crash logs after an unexpected process crash.",
+     "w": "A process crashed.",
+     "u": "Run it on its own. Send the output to support.",
      "p": "",
      "t": "Packet & flow debug"
     },
     {
      "c": "diagnose debug flow filter dport <port>",
      "d": "Limit flow trace to a destination port.",
+     "w": "You narrow flow debug to one port.",
+     "u": "diagnose debug flow filter dport 443.",
      "t": "Packet & flow debug"
     },
     {
      "c": "diagnose debug flow filter proto <number>",
      "d": "Limit flow trace to a protocol number (6 = TCP, 1 = ICMP).",
+     "w": "You narrow flow debug to one protocol.",
+     "u": "diagnose debug flow filter proto 6 (TCP) or 1 (ICMP).",
      "t": "Packet & flow debug"
     },
     {
      "c": "diagnose debug flow trace stop",
      "d": "Stop the flow trace.",
+     "w": "You finished the flow trace.",
+     "u": "Run it, then diagnose debug disable.",
      "t": "Packet & flow debug"
     },
     {
      "c": "diagnose debug console timestamp enable",
      "d": "Add timestamps to debug output.",
+     "w": "You want times on debug lines.",
+     "u": "Run it before diagnose debug enable.",
      "t": "Packet & flow debug"
     },
     {
      "c": "diagnose sniffer packet <interface> '<filter>' 6 100 a",
      "d": "Capture 100 packets with headers, payload and interface names, absolute time.",
+     "w": "You need packet payload for analysis.",
+     "u": "diagnose sniffer packet port1 'host 10.0.0.5' 6 100 a. Log the terminal output to a file, then convert it with Fortinet's fgt2eth.pl script to open it in Wireshark.",
      "t": "Packet & flow debug"
     },
     {
      "c": "diagnose debug application dnsproxy -1",
      "d": "Debug DNS proxy.",
+     "w": "DNS through the firewall fails.",
+     "u": "Then diagnose debug enable. Finish with diagnose debug disable and diagnose debug reset.",
      "t": "Packet & flow debug"
     },
     {
      "c": "diagnose debug application dhcps -1",
      "d": "Debug the DHCP server.",
+     "w": "A DHCP client does not get an address.",
+     "u": "Then diagnose debug enable. Finish with diagnose debug disable and diagnose debug reset.",
      "t": "Packet & flow debug"
     },
     {
      "c": "diagnose test application ddnscd 3",
      "d": "DDNS status: the IP and domain the FortiGate holds.",
+     "w": "DDNS does not update.",
+     "u": "diagnose test application ddnscd 3.",
      "t": "Interfaces & network"
     },
     {
      "c": "diagnose debug application ddnscd -1\ndiagnose debug enable",
      "d": "Watch DDNS updates live. Can take a few minutes; finish with diagnose debug disable.",
+     "w": "DDNS updates fail and you need details.",
+     "u": "Wait a few minutes for output. Finish with diagnose debug disable.",
      "t": "Interfaces & network"
     },
     {
      "c": "diagnose sys waninfo ipify",
      "d": "Public IP the FortiGate is seen as. Compare with the DDNS record.",
+     "w": "You want to know the public IP the firewall is seen as.",
+     "u": "Run it on its own. It needs DNS and internet access to api.ipify.org. On a multi-VDOM unit run it in global. Compare the result with the DDNS record. Check the options on your version.",
      "t": "Interfaces & network"
     }
    ]

@@ -9,161 +9,231 @@
     {
      "c": "execute ping <host>",
      "d": "Test reachability, for example the FortiGuard server name.",
+     "w": "A FortiGate or the FortiGuard server is not reachable from FortiManager.",
+     "u": "execute ping <host>. Use a name to test DNS as well.",
      "p": "p.303"
     },
     {
      "c": "execute top",
      "d": "Live list of processes by CPU and memory.",
+     "w": "FortiManager is slow and you want the busy process.",
+     "u": "Run it on its own. Press h or ? for help, q to quit. Options: execute top -d <secs> -n <max>.",
      "p": "p.241"
     },
     {
      "c": "execute iotop",
-     "d": "Processes causing heavy disk I/O. Press < or > to change the sort column.",
+     "d": "Processes causing heavy disk I/O. Add -o to show only processes doing I/O.",
+     "w": "The disk is busy and you want to know which process.",
+     "u": "execute iotop -o, or add -b -n 1 for one non-interactive snapshot.",
      "p": "p.242"
     },
     {
      "c": "execute shutdown",
-     "d": "Graceful shutdown. Use it before powering off to protect the databases.",
+     "d": "Shut down the FortiManager. Disconnects all sessions.",
+     "w": "You are powering the unit off or moving it.",
+     "u": "Run it before removing power so the databases are not damaged.",
      "p": "p.248"
     },
     {
      "c": "execute reset all-settings",
      "d": "Factory reset. Erases the config including IPs, then reboots.",
+     "w": "You are wiping the unit to start again.",
+     "u": "Factory default: erases the config including IP addresses. Disconnects all sessions and restarts. Back up first.",
      "p": "p.70"
     },
     {
      "c": "execute reset all-except-ip",
      "d": "Reset everything except IP addresses and routing, so you stay reachable.",
+     "w": "You want a clean config but must stay reachable.",
+     "u": "Resets everything except the current IP address and route information. Disconnects all sessions and restarts. Back up first.",
      "p": "p.70"
     },
     {
-     "c": "execute format disk",
-     "d": "Delete all databases and logs and repartition the disk. Type ? for the options on your model.",
+     "c": "execute format disk <RAID level> [<group>] [deep-erase] [<erase-times>]",
+     "d": "Format the disk. Erases device settings and images, VPN and Update Manager databases and all log data. IP address and routing are kept.",
+     "w": "You are rebuilding the disks and accept losing everything.",
+     "u": "Standalone only, not in an HA cluster. RAID level applies to RAID models only (use * to list). deep-erase overwrites with random data and takes longer. You are asked to confirm. Back up first.",
      "p": "p.70"
     },
     {
      "c": "execute migrate all-settings <ftp|scp|sftp> <ip:port> <filepath> <user> <password> [<ssh-cert>] [<cryptpasswd>]",
      "d": "Import a backup taken from another FortiManager. Run it on the second unit.",
+     "w": "You are moving a backup from another FortiManager.",
+     "u": "Give server type, ip:port, path and file name, user, password, then ssh-cert (scp only) and the optional encryption password (use any if none). Run it on the second unit.",
      "p": "p.68"
     },
     {
      "c": "execute fmprofile export-profile <ADOM> <profile-id> <file>",
      "d": "Export a system template (a profile) so it can be reused in another ADOM.",
+     "w": "You want to reuse a system template in another ADOM.",
+     "u": "execute fmprofile export-profile <ADOM> <profile-id> <file>.",
      "p": "p.79"
     },
     {
      "c": "execute fmprofile import-profile <ADOM> <profile-id> <path>",
      "d": "Import an exported system template. Both ADOMs should run the same firmware.",
+     "w": "You are loading an exported template.",
+     "u": "execute fmprofile import-profile <ADOM> <profile-id> <path>. Use ADOMs on the same firmware.",
      "p": "p.79"
     },
     {
      "c": "execute device replace sn <devname> <serial>",
      "d": "RMA: record the replacement FortiGate's serial against the old device name.",
+     "w": "A FortiGate was replaced after an RMA.",
+     "u": "execute device replace sn <device_name> <new_serial>. Use it after an RMA so FortiManager keeps the config for the replacement unit.",
      "p": "p.235"
     },
     {
      "c": "execute device replace pw <devname> <password>",
      "d": "Change the stored password for a managed device.",
+     "w": "The device's password changed.",
+     "u": "execute device replace pw <device_name> <new_password>. It asks y/n and changes the stored password for that device.",
      "p": "p.235"
     },
     {
-     "c": "execute fgfm reclaim-dev-tunnel [devname]",
+     "c": "execute fgfm reclaim-dev-tunnel [<device_name> [force] [admin] [password]]",
      "d": "Reclaim the management tunnel for one device, or for all if no name is given.",
+     "w": "A device tunnel seems stuck.",
+     "u": "Give a device name to reclaim one tunnel, or nothing for all. Add force to force the reclaim. Admin name and password are optional.",
      "p": "p.235"
     },
     {
      "c": "execute fmpolicy copy-adom-object <adom> <category> <key> <device> <vdom>",
      "d": "Copy an ADOM object. The course uses it to bring objects across after moving a device.",
+     "w": "You must copy an object between devices or after a move.",
+     "u": "Follow the argument order: adom, category, key, device, vdom.",
      "p": "p.190"
     },
     {
      "c": "execute fmpolicy print-device-database <ADOM> <device> <output>",
      "d": "Print the full device config held on FortiManager (15,000+ lines).",
+     "w": "You want to read what FortiManager holds for a device.",
+     "u": "The output is very long; send it to a file.",
      "p": "p.256"
     },
     {
      "c": "execute fmpolicy print-adom-database <adom> <output>",
      "d": "Print the whole ADOM database to a file.",
+     "w": "You want the whole ADOM database printed.",
+     "u": "Send it to a file with the output argument.",
      "p": "p.257"
     },
     {
      "c": "execute fmpolicy print-adom-package <adom> <template_name> <package_name> <category_name> <object_name> [<output>]",
      "d": "Print the policies in one policy package, to compare with the device database.",
+     "w": "You want to read the policies in one package.",
+     "u": "Give the ADOM, template, package, category and object names.",
      "p": "p.257"
     },
     {
      "c": "execute fmpolicy print-adom-object <adom> <category>",
      "d": "Print the objects of one category in an ADOM.",
+     "w": "You want the objects of one category.",
+     "u": "execute fmpolicy print-adom-object <adom> <category>.",
      "p": "p.257"
     },
     {
      "c": "execute fmpolicy upload-print-log [ftp|scp|sftp] <server> <port> <path> <user> <passwd>",
      "d": "Upload printed output to an FTP, SFTP or SCP server (not HTTP). Port 0 means the protocol default.",
+     "w": "You want to move the printed output off the unit.",
+     "u": "Use ftp, sftp or scp (not HTTP), with server, port, path, user and password.",
      "p": "p.256"
     },
     {
      "c": "execute reboot",
-     "d": "Restart FortiManager. Ends all sessions."
+     "d": "Restart FortiManager. Ends all sessions.",
+     "w": "After an upgrade or a hang.",
+     "u": "Type y to confirm. All sessions end."
     },
     {
      "c": "execute traceroute <host>",
-     "d": "Show the path to a host."
+     "d": "Show the path to a host.",
+     "w": "A device is unreachable and you want the path.",
+     "u": "execute traceroute <host>."
     },
     {
      "c": "execute ssh <destination> <username>",
-     "d": "SSH from FortiManager to another device."
+     "d": "SSH from FortiManager to another device.",
+     "w": "You want to log in to another device from FortiManager.",
+     "u": "execute ssh <destination> <username>."
     },
     {
      "c": "execute backup all-settings <ftp|scp|sftp> <ip:port> <filename> <user> <password> <ssh-cert> <encrypt-password>",
-     "d": "Back up the full configuration to a server."
+     "d": "Back up the full configuration to a server.",
+     "w": "Before an upgrade or a big change.",
+     "u": "ftp, scp or sftp. <ssh-cert> is only used for scp. The password cannot contain a backslash. Add an encryption password to protect the file. Check the saved file afterwards."
     },
     {
      "c": "execute restore all-settings <ftp|sftp> <ip:port> <filename> <user> <password> <encrypt-password>",
-     "d": "Restore the configuration. Restarts the unit."
+     "d": "Restore the configuration. Restarts the unit.",
+     "w": "You are rebuilding or rolling back.",
+     "u": "Replaces all current settings, including admin accounts and passwords. Disconnects all sessions and restarts. Use the same encryption password as the backup. For scp, give the ssh-cert instead of the password."
     },
     {
      "c": "execute restore image <ftp|scp|sftp> <filepath> <ip:port> <user> <password>",
-     "d": "Load a firmware image and restart."
+     "d": "Load a firmware image and restart.",
+     "w": "You are upgrading FortiManager.",
+     "u": "Loads the new firmware from an ftp, scp or sftp server (a tftp form also exists: restore image tftp <file> <ip>). Back up first. The unit reboots into the new firmware and disconnects all sessions."
     },
     {
      "c": "execute migrate fabric <adom>",
-     "d": "Move an ADOM to the Fabric type."
+     "d": "Move an ADOM to the Fabric type.",
+     "w": "You move an ADOM to the Fabric type.",
+     "u": "execute migrate fabric <adom>. Check the result in the GUI."
     },
     {
      "c": "execute fgfm resync-dev-status <device>",
-     "d": "Re-sync the status of one managed device."
+     "d": "Re-sync the status of one managed device.",
+     "w": "A device's status looks stale.",
+     "u": "execute fgfm resync-dev-status <device>."
     },
     {
      "c": "execute fmpolicy install-config <adom> <device_id> <revision>",
-     "d": "Install a configuration revision to a device."
+     "d": "Install a configuration revision to a device.",
+     "w": "You must push a saved revision to a device.",
+     "u": "Give the ADOM, device ID and revision."
     },
     {
      "c": "execute fmpolicy check-upgrade-object report",
-     "d": "Report objects that need upgrading after a version change."
+     "d": "Report objects that need upgrading after a version change.",
+     "w": "After a firmware change you check for objects needing an upgrade.",
+     "u": "execute fmpolicy check-upgrade-object report."
     },
     {
      "c": "execute fmscript list",
-     "d": "List saved scripts."
+     "d": "List saved scripts.",
+     "w": "You want to see the saved scripts.",
+     "u": "Run it on its own."
     },
     {
      "c": "execute fmscript run <adom> <script_id> <run_on> <dev|grp|pkg id>",
-     "d": "Run a script from the CLI."
+     "d": "Run a script from the CLI.",
+     "w": "You run a saved script from the CLI.",
+     "u": "run_on is one of: device, group, devicedb (device object database), adomdb (a package), globaldb. Then give the device or group name, or the package ID. Only CLI scripts can run on a database, and they must use full commands. Database runs reach the device on the next install."
     },
     {
      "c": "execute fmscript showlog <device>",
-     "d": "Show the script log for a device."
+     "d": "Show the script log for a device.",
+     "w": "You check the result of a script.",
+     "u": "execute fmscript showlog <device>."
     },
     {
      "c": "execute sql-local rebuild-db",
-     "d": "Rebuild the log database. Reboots the unit."
+     "d": "Rebuild the log database. Reboots the unit.",
+     "w": "Reports or log view are empty or wrong after a fault.",
+     "u": "Removes the SQL database and rebuilds it from log data, then reboots. FortiView, Log View, Event Management and Reports are unavailable until it finishes. Use a maintenance window. Check progress with diagnose sql status rebuild-db."
     },
     {
      "c": "execute lvm info",
-     "d": "Show disk volume information (VM)."
+     "d": "Show disk volume information (VM).",
+     "w": "A VM is running out of space.",
+     "u": "VM models only. Shows the logical volume information."
     },
     {
      "c": "execute add-vm-license <license>",
-     "d": "Load a VM licence."
+     "d": "Load a VM licence.",
+     "w": "A new FortiManager VM needs a licence.",
+     "u": "Give the licence string or file."
     }
    ]
   },
@@ -174,62 +244,88 @@
     {
      "c": "get system status",
      "d": "Version, serial, ADOM and HA status, and whether Offline Mode is on.",
+     "w": "First command on a FortiManager: version, serial, ADOM and HA status.",
+     "u": "Run it on its own. Check whether Offline Mode is on.",
      "p": "p.239"
     },
     {
      "c": "get system global",
      "d": "Global settings, including whether workspace-mode is disabled (default) or on.",
+     "w": "You need a global setting, such as workspace-mode.",
+     "u": "Run it on its own. Pipe to grep to find a word.",
      "p": "p.49"
     },
     {
      "c": "get system performance",
      "d": "CPU, memory, hard disk and flash usage. Check the Used row.",
+     "w": "The unit is slow or low on space.",
+     "u": "Run it on its own. Check the Used row.",
      "p": "p.240"
     },
     {
      "c": "get fmupdate publicnetwork",
      "d": "Is communication with the public FortiGuard network enabled? Look for status: enable.",
+     "w": "FortiGuard updates do not arrive.",
+     "u": "Look for status: enable.",
      "p": "p.303"
     },
     {
      "c": "get fmupdate service",
      "d": "Are avips, query-antispam and query-webfilter enabled?",
+     "w": "You check that update services are on.",
+     "u": "Look for avips, query-antispam and query-webfilter enabled.",
      "p": "p.303"
     },
     {
      "c": "get system ntp",
      "d": "Whether NTP sync is on.",
+     "w": "The clock is wrong.",
+     "u": "Run it on its own. Check sync with diagnose system ntp status.",
      "p": "Lab p.12"
     },
     {
      "c": "get system interface",
-     "d": "Interfaces and addresses."
+     "d": "Interfaces and addresses.",
+     "w": "You need the unit's addresses.",
+     "u": "Run it on its own."
     },
     {
      "c": "get system interface physical",
-     "d": "Physical port status."
+     "d": "Physical port status.",
+     "w": "A port seems down.",
+     "u": "Run it on its own."
     },
     {
      "c": "get system ha",
-     "d": "HA configuration."
+     "d": "HA configuration.",
+     "w": "You use an HA cluster.",
+     "u": "Run it on each unit."
     },
     {
      "c": "get system admin user",
-     "d": "Administrator accounts."
+     "d": "Administrator accounts.",
+     "w": "You audit administrator accounts.",
+     "u": "Run it on its own."
     },
     {
      "c": "get system central-management",
      "d": "On the FortiGate: who manages it, and the FortiManager serial number.",
+     "w": "On the FortiGate: you check who manages it.",
+     "u": "Run it on the FortiGate. Shows the FortiManager address and serial number.",
      "p": "Lab p.50"
     },
     {
      "c": "get system mgmt-csum",
      "d": "On the FortiGate: the checksum FortiManager compares to decide sync status.",
+     "w": "On the FortiGate: FortiManager shows it out of sync.",
+     "u": "Run it on the FortiGate. Compare the checksums with FortiManager.",
      "p": "p.100"
     },
     {
      "c": "get system fortiguard-service status",
      "d": "On the FortiGate: AV engine and signature versions, last update and expiry.",
+     "w": "On the FortiGate: you check licences and signature versions.",
+     "u": "Run it on the FortiGate.",
      "p": "p.305"
     }
    ]
@@ -241,41 +337,57 @@
     {
      "c": "show system interface",
      "d": "Interface addresses, admin access and service access.",
+     "w": "You check interface addresses and allowed access.",
+     "u": "Run it on its own.",
      "p": "Lab p.11"
     },
     {
      "c": "show system dns",
      "d": "DNS servers.",
+     "w": "You check the DNS servers.",
+     "u": "Run it on its own.",
      "p": "Lab p.12"
     },
     {
      "c": "show system ntp",
      "d": "Configured NTP server.",
+     "w": "You check the NTP server.",
+     "u": "Run it on its own.",
      "p": "Lab p.12"
     },
     {
      "c": "show system route",
      "d": "Static routes, including the default route.",
+     "w": "You check static and default routes.",
+     "u": "Run it on its own.",
      "p": "Lab p.12"
     },
     {
      "c": "show system central-management",
      "d": "On the FortiGate: FortiManager address and update/rating server list.",
+     "w": "On the FortiGate: you check the FortiManager address and update server list.",
+     "u": "Run it on the FortiGate.",
      "p": "Lab p.144"
     },
     {
      "c": "show webfilter profile default",
      "d": "On the FortiGate: see an object before importing it.",
+     "w": "On the FortiGate: you look at an object before importing it.",
+     "u": "Run it on the FortiGate and compare with what FortiManager has.",
      "p": "Lab p.135"
     },
     {
      "c": "show firewall profile-protocol-options default",
      "d": "On the FortiGate: protocol options, to compare in an import conflict.",
+     "w": "On the FortiGate: you compare an object in an import conflict.",
+     "u": "Run it on the FortiGate.",
      "p": "Lab p.135"
     },
     {
      "c": "show firewall ssl-ssh-profile no-inspection",
      "d": "On the FortiGate: SSL inspection profile, to compare in an import conflict.",
+     "w": "On the FortiGate: you compare an SSL profile in an import conflict.",
+     "u": "Run it on the FortiGate.",
      "p": "Lab p.135"
     }
    ]
@@ -287,75 +399,105 @@
     {
      "c": "config system global\n  set workspace-mode normal\nend",
      "d": "Turn on workspace locking for all ADOMs. Other values: per-adom, workflow.",
+     "w": "Admins must lock an ADOM before editing it.",
+     "u": "Other values: per-adom, workflow. Check with get system global.",
      "p": "p.50"
     },
     {
      "c": "config system global\n  set workspace-mode workflow\nend",
-     "d": "Turn on workflow mode: locking plus approval. This ends every management session.",
+     "d": "Turn on workflow mode: ADOM locking plus approval of changes.",
+     "w": "Changes need approval.",
+     "u": "Admin profiles then get an option to approve or reject workflow requests. Tell the team first, because it changes how everyone edits ADOMs. Turn it off with workspace-mode disabled.",
      "p": "p.197"
     },
     {
      "c": "config system admin setting\n  set allow_register enable\nend",
      "d": "Let unregistered devices register themselves. Default is disable.",
+     "w": "Unregistered devices must be allowed to register themselves.",
+     "u": "Default is disable. Turn it off again when you finish.",
      "p": "p.95"
     },
     {
      "c": "config system admin setting\n  set auto-update disable\nend",
      "d": "Stop FortiManager recording local FortiGate changes. Default is enable.",
+     "w": "FortiManager must not record local FortiGate changes automatically.",
+     "u": "Default is enable.",
      "p": "p.136"
     },
     {
      "c": "config system admin setting\n  set show_tcl_script enable\nend",
      "d": "Show Tcl scripts in the GUI. Tcl uses SSH, not FGFM.",
+     "w": "You use Tcl scripts.",
+     "u": "Default is disable. Tcl uses SSH, not FGFM.",
      "p": "p.142"
     },
     {
      "c": "config system admin setting\n  set show_schedule_script enable\nend",
      "d": "Allow scheduled scripts in the GUI.",
+     "w": "You want scheduled scripts in the GUI.",
+     "u": "Default is disable.",
      "p": "p.145"
     },
     {
      "c": "config system admin setting\n  set mgmt-addr <NATed IP>\n  set mgmt-fqdn <fqdn>\nend",
-     "d": "When FortiManager is behind NAT: tell FortiGates its NATed address during discovery.",
+     "d": "When FortiManager is behind NAT: set the fixed public-facing IP so FortiManager can configure it on the FortiGate (set fmg).",
+     "w": "FortiManager is behind NAT.",
+     "u": "Set mgmt-addr to the public IP (or mgmt-fqdn to a name) that FortiGates can reach.",
      "p": "p.228"
     },
     {
      "c": "config system dm\n  set fgfm-sock-timeout 360\n  set fgfm_keepalive_itvl 120\nend",
      "d": "Idle timeout before the FGFM tunnel drops, and the keepalive interval. The course says the FortiGate sends the keepalives. Both values shown are the defaults.",
+     "w": "The FGFM tunnel drops when idle.",
+     "u": "fgfm-sock-timeout (seconds) is 90 to 1800, default 360. fgfm_keepalive_itvl (seconds) is 30 to 600, default 120.",
      "p": "p.231"
     },
     {
      "c": "config system dm\n  set rollback-allow-reboot enable\nend",
      "d": "Let a FortiGate reboot to recover its old config if an install cuts off management. Default disable.",
+     "w": "An install could cut off management.",
+     "u": "Default is disable. Per the course, enabling it lets the FortiGate reboot to recover its old config if an install cuts off management. Test it in a lab first.",
      "p": "p.233"
     },
     {
      "c": "config fmupdate service\n  set avips enable\nend",
      "d": "Turn on the antivirus and IPS update service.",
+     "w": "FortiManager should serve AV and IPS updates.",
+     "u": "Turn on avips. Check with get fmupdate service.",
      "p": "p.290"
     },
     {
      "c": "config fmupdate fds-setting\n  set system-support-fgt 7.4 7.2\nend",
      "d": "Choose which FortiGate versions FortiManager downloads packages for.",
+     "w": "You choose which FortiGate versions get packages.",
+     "u": "Set the versions FortiManager downloads for.",
      "p": "p.290"
     },
     {
      "c": "config system global\n  set adom-status enable\nend",
      "d": "Turn on ADOMs (Super_User only).",
+     "w": "You want to use ADOMs.",
+     "u": "Default is disable. The course says only a Super_User can do this.",
      "p": "p.29"
     },
     {
      "c": "config system global\n  set workspace-mode per-adom\nend",
-     "d": "ADOM locking on chosen ADOMs only."
+     "d": "ADOM locking on chosen ADOMs only.",
+     "w": "You want locking on selected ADOMs only.",
+     "u": "Turns on per-ADOM locking. Then set each ADOM's locking mode in the GUI (ADOM settings)."
     },
     {
-     "c": "config system global\n  set workspace-mode disable\nend",
-     "d": "Turn workspace or workflow mode off. Logs everyone out.",
+     "c": "config system global\n  set workspace-mode disabled\nend",
+     "d": "Turn workspace or workflow mode off, so ADOM locking stops and concurrent ADOM access is allowed. This is the default.",
+     "w": "You want locking turned off.",
+     "u": "The value is disabled (not disable). FortiManager asks y/n because logged-in users may lose unsaved data. Warn the team and save work first.",
      "p": "Lab p.101"
     },
     {
      "c": "config system global\n  set object-revision-mandatory-note disable\nend",
      "d": "Stop requiring a change note on object edits.",
+     "w": "You do not want a note on every object edit.",
+     "u": "Default is enable. Set it to disable if you do not want a note on every object edit.",
      "p": "Lab p.101"
     }
    ]
@@ -367,278 +509,392 @@
     {
      "c": "diagnose dvm device list",
      "d": "All managed and unregistered devices with the STATUS line (dev-db, conf, cond, conn, pkg).",
+     "w": "You want to see all devices and their state.",
+     "u": "Read the STATUS line: dev-db, conf, cond, conn and pkg.",
      "p": "p.116"
     },
     {
-     "c": "diagnose fgfm session-list",
+     "c": "diagnose fgfm session-list <device ID>",
      "d": "Status and uptime of every FGFM tunnel, with the 169.254.x.x addresses.",
+     "w": "A device's management tunnel looks down.",
+     "u": "Give the device ID. Check the uptime of the tunnel.",
      "p": "p.118"
     },
     {
      "c": "diagnose dvm proc list",
      "d": "Running processes and pending tasks. A stuck task blocks the others.",
+     "w": "Tasks seem stuck.",
+     "u": "Run it on its own. A stuck task blocks the others.",
      "p": "p.244"
     },
     {
      "c": "diagnose dvm task repair",
      "d": "Repair the task database and keep data where possible. FortiManager restarts.",
+     "w": "The task database is corrupt.",
+     "u": "Try this before reset. The FortiManager reboots after the repair.",
      "p": "p.244"
     },
     {
      "c": "diagnose dvm task reset",
      "d": "Erase all tasks and task history. FortiManager restarts. Try repair first.",
+     "w": "Repair did not fix the tasks.",
+     "u": "Resets the task database to factory state. All tasks and task history are erased, and the FortiManager reboots. Last resort after repair.",
      "p": "p.244"
     },
     {
      "c": "diagnose dvm lockinfo",
      "d": "Show the database lock states (pending read/write, reserved, shared).",
+     "w": "An ADOM or database seems locked.",
+     "u": "Run it on its own.",
      "p": "p.244"
     },
     {
      "c": "diagnose dvm check-integrity",
-     "d": "Check and correct the device manager databases. Back up first.",
+     "d": "Check the device manager database integrity. Back up first.",
+     "w": "Device manager data looks inconsistent.",
+     "u": "Back up first, then run it on its own.",
      "p": "p.249"
     },
     {
      "c": "diagnose cdb check adom-integrity [adom]",
      "d": "Check and repair the specified ADOM's database. Back up first.",
+     "w": "An ADOM database looks wrong.",
+     "u": "diagnose cdb check adom-integrity <adom>. Back up first.",
      "p": "p.250"
     },
     {
-     "c": "diagnose cdb check adom-revision",
+     "c": "diagnose cdb check adom-revision [adom] [preview]",
      "d": "Check ADOM revision database integrity.",
+     "w": "Revision history looks wrong.",
+     "u": "Run it with preview first to see what would be removed: diagnose cdb check adom-revision <adom> preview. Back up first.",
      "p": "p.249"
     },
     {
-     "c": "diagnose cdb check policy-packages",
+     "c": "diagnose cdb check policy-packages [adom]",
      "d": "Verify dynamic mappings and remove invalid ones.",
+     "w": "Policy package mappings look wrong.",
+     "u": "Optionally give an ADOM. Per the course it also removes invalid dynamic mappings, so back up first.",
      "p": "p.250"
     },
     {
      "c": "diagnose cdb check update-devinfo logdisk-size|sslvpn-flag ...",
      "d": "Update stored device info (log disk size, or the SSL VPN flag for a device). Press ? for the options.",
+     "w": "Stored device info is wrong.",
+     "u": "Type ? for the options.",
      "p": "p.250"
     },
     {
      "c": "diagnose cdb upgrade check objcfg-integrity",
      "d": "Check object config database integrity and whether an upgrade and repair is needed.",
+     "w": "After an upgrade, you check object config integrity.",
+     "u": "Run it on its own.",
      "p": "p.250"
     },
     {
      "c": "diagnose cdb upgrade check reference-integrity",
      "d": "Check the reference table integrity.",
+     "w": "After an upgrade, you check references.",
+     "u": "Run it on its own.",
      "p": "p.250"
     },
     {
      "c": "diagnose system print df -h",
      "d": "Mounted file systems and free space. /var holds FortiManager databases.",
+     "w": "You check free disk space.",
+     "u": "Run it on its own. /var holds the databases.",
      "p": "p.243"
     },
     {
      "c": "diagnose system print partitions",
      "d": "Disk layout and status.",
+     "w": "You check the disk layout.",
+     "u": "Run it on its own.",
      "p": "p.239"
     },
     {
      "c": "diagnose debug enable",
      "d": "Send debug output to your SSH or Telnet session.",
+     "w": "After choosing what to debug.",
+     "u": "Always finish with diagnose debug disable.",
      "p": "p.245"
     },
     {
      "c": "diagnose debug timestamp enable",
      "d": "Add timestamps to debug output.",
+     "w": "You want time on debug lines.",
+     "u": "Run it before diagnose debug enable.",
      "p": "p.245"
     },
     {
      "c": "diagnose debug info",
      "d": "Show which debugs are on. Check this before enabling another.",
+     "w": "You check what is already on.",
+     "u": "Run it before turning on another debug.",
      "p": "p.245"
     },
     {
      "c": "diagnose debug reset",
      "d": "Switch all debugs off. Do this when you finish.",
+     "w": "You finish debugging.",
+     "u": "Run it to switch every debug off.",
      "p": "p.245"
     },
     {
      "c": "diagnose debug application dmapi 255",
      "d": "Device-level operations: registration, deletion, refresh, auto-updates, resync.",
+     "w": "Device operations fail: registration, deletion, refresh.",
+     "u": "Then diagnose debug enable. Finish with diagnose debug disable and diagnose debug reset.",
      "p": "p.245"
     },
     {
      "c": "diagnose debug application securityconsole 255",
      "d": "ADOM-to-device database copy and policy package import.",
+     "w": "ADOM-to-device copy or policy import fails.",
+     "u": "Then diagnose debug enable. Finish with diagnose debug disable and diagnose debug reset.",
      "p": "p.245"
     },
     {
      "c": "diagnose debug application depmanager 255",
      "d": "Registration and install processes, including scripts run directly on devices.",
+     "w": "Registration or install processes fail.",
+     "u": "Then diagnose debug enable. Finish with diagnose debug disable and diagnose debug reset.",
      "p": "p.245"
     },
     {
      "c": "diagnose debug dpm conf-trace enable",
      "d": "Extra trace for the deployment manager (used with depmanager).",
+     "w": "You need more deployment manager trace.",
+     "u": "Enable it, reproduce the problem, then turn it off with diagnose debug dpm conf-trace disable. Check with diagnose debug dpm conf-trace status.",
      "p": "p.245"
     },
     {
      "c": "diagnose debug application fgfmsd 255 <deviceName>",
      "d": "Watch the FGFM conversation on FortiManager, including the checksum compare.",
+     "w": "A device's FGFM conversation fails.",
+     "u": "diagnose debug application fgfmsd 255 <deviceName>, then diagnose debug enable.",
      "p": "p.232"
     },
     {
      "c": "diagnose debug crashlog read",
      "d": "Read the crash logs.",
+     "w": "A process crashed.",
+     "u": "Run it on its own.",
      "p": "p.239"
     },
     {
      "c": "diagnose debug klog read",
      "d": "Read the kernel logs. Useful if FortiManager runs out of memory.",
+     "w": "FortiManager runs out of memory.",
+     "u": "Run it on its own.",
      "p": "p.239"
     },
     {
-     "c": "diagnose sniffer packet <interface> <filter> <verbose> <count> <timestamp>",
+     "c": "diagnose sniffer packet <interface> <filter> <verbose 1-3> [<count>] [<timestamp>]",
      "d": "Packet capture, for example to see whether TCP 541 traffic arrives.",
+     "w": "You want to see whether traffic arrives, for example TCP 541.",
+     "u": "diagnose sniffer packet port1 'tcp port 541' 1 20. Verbose is 1 to 3 on FortiManager. Quote the filter. Leave the count out and press Ctrl+C to stop.",
      "p": "p.239"
     },
     {
      "c": "diagnose sys fsck harddisk",
      "d": "Check and repair the file system after a power failure, then reboot. Back up first.",
+     "w": "After a power failure or a disk error.",
+     "u": "Back up first. Checks and repairs the file system, then reboots the unit, which can take a long time on a large disk. Use a maintenance window.",
      "p": "p.247"
     },
     {
      "c": "diagnose sys admin-session list",
      "d": "List admin sessions. Find a stuck one holding an ADOM lock.",
+     "w": "An ADOM is locked by a stuck session.",
+     "u": "Run it, then find the session ID.",
      "p": "p.203"
     },
     {
      "c": "diagnose sys admin-session kill <session_id>",
      "d": "Kill a session. The ADOM it locked is unlocked immediately.",
+     "w": "You must free a locked ADOM.",
+     "u": "diagnose sys admin-session kill <sid>. Get the sid from diagnose sys admin-session list. The user is logged out. Per the course the ADOM lock they held is released.",
      "p": "p.203"
     },
     {
      "c": "diagnose test deploymanager reloadconf <devid>",
      "d": "Show where a failed reload breaks (revision history to device-level DB).",
+     "w": "A device reload fails.",
+     "u": "diagnose test deploymanager reloadconf <devid>.",
      "p": "p.262"
     },
     {
      "c": "diagnose fmupdate view-serverlist [fds|fgd]",
      "d": "Upstream FortiGuard servers in use and the Server Override Mode (Loose or Strict).",
+     "w": "You check which FortiGuard servers are used.",
+     "u": "diagnose fmupdate view-serverlist fds|fgd.",
      "p": "p.298"
     },
     {
      "c": "diagnose fmupdate update-status [fds|fct|fgd]",
      "d": "Current UpullStat: Connected, Syncing, Synced or Out-of-sync.",
+     "w": "You check the update state.",
+     "u": "diagnose fmupdate update-status fds|fct|fgd. Look for Connected, Syncing or Synced.",
      "p": "p.299"
     },
     {
      "c": "diagnose fmupdate dbcontract",
      "d": "Contract info for each FortiGate. 99 means expired or trial.",
+     "w": "You check contract status of FortiGates.",
+     "u": "Run it on its own. 99 means expired or trial.",
      "p": "p.304"
     },
     {
      "c": "diagnose dvm adom list",
      "d": "ADOMs, with their type and version.",
+     "w": "You list ADOMs with type and version.",
+     "u": "Run it on its own.",
      "p": "Lab p.18"
     },
     {
      "c": "diagnose dvm dbstatus",
-     "d": "Status of the device manager database."
-    },
-    {
-     "c": "diagnose dvm lock",
-     "d": "Device manager lock states."
+     "d": "Status of the device manager database.",
+     "w": "You check the device manager database.",
+     "u": "Run it on its own."
     },
     {
      "c": "diagnose dvm task list <adom> <type>",
-     "d": "Entries in the task database."
+     "d": "Entries in the task database.",
+     "w": "You list tasks in the task database.",
+     "u": "diagnose dvm task list <adom> <type>."
     },
     {
      "c": "diagnose fgfm cluster-session-list <device_id>",
-     "d": "Tunnel sessions for a cluster."
+     "d": "Tunnel sessions for a cluster.",
+     "w": "You check tunnels for a cluster.",
+     "u": "diagnose fgfm cluster-session-list <device_id>."
     },
     {
      "c": "diagnose fgfm install-session",
-     "d": "Installation sessions in progress."
+     "d": "Installation sessions in progress.",
+     "w": "You check installs in progress.",
+     "u": "Run it on its own."
     },
     {
      "c": "diagnose fgfm object-list",
-     "d": "FGFM object list."
+     "d": "FGFM object list.",
+     "w": "You inspect the FGFM objects.",
+     "u": "Run it on its own."
     },
     {
      "c": "diagnose fmupdate updatenow <fds|fgd> ...",
-     "d": "Trigger an update now. Type ? for the options."
+     "d": "Trigger an update now. Type ? for the options.",
+     "w": "You want an update now.",
+     "u": "diagnose fmupdate updatenow fds|fgd and the options. Type ? for them."
     },
     {
      "c": "diagnose fmupdate service-restart <fds|fgd|fmtr|fwm>",
-     "d": "Restart a FortiGuard download service."
+     "d": "Restart a FortiGuard download service.",
+     "w": "A download service is stuck.",
+     "u": "diagnose fmupdate service-restart <fds|fgd|fmtr|fwm>. It restarts only the named service, so updates pause briefly."
     },
     {
      "c": "diagnose fmupdate view-linkd-log <fct|fds|fgd>",
-     "d": "Log of the download service."
+     "d": "Log of the download service.",
+     "w": "Downloads fail and you want the log.",
+     "u": "diagnose fmupdate view-linkd-log fct|fds|fgd."
     },
     {
      "c": "diagnose fmupdate fgd-dbver",
-     "d": "FortiGuard database versions."
+     "d": "FortiGuard database versions.",
+     "w": "You check FortiGuard database versions.",
+     "u": "Run it on its own."
     },
     {
      "c": "diagnose fmupdate vm-license",
-     "d": "FortiGate VM licences held."
+     "d": "FortiGate VM licences held.",
+     "w": "You check FortiGate VM licences held.",
+     "u": "Run it on its own."
     },
     {
      "c": "diagnose fmnetwork interface list",
-     "d": "Interface status."
+     "d": "Interface status.",
+     "w": "You check interface state.",
+     "u": "Run it on its own."
     },
     {
      "c": "diagnose fmnetwork arp list",
-     "d": "ARP table."
+     "d": "ARP table.",
+     "w": "You check the ARP table.",
+     "u": "Run it on its own."
     },
     {
      "c": "diagnose system process list",
-     "d": "Running processes."
+     "d": "Running processes.",
+     "w": "You want to confirm a process runs.",
+     "u": "Run it on its own, or give a string to filter the list."
     },
     {
      "c": "diagnose system print netstat",
-     "d": "Network connections."
+     "d": "Network connections.",
+     "w": "You check network connections.",
+     "u": "Run it on its own."
     },
     {
      "c": "diagnose system disk health",
-     "d": "Disk health."
+     "d": "Disk health.",
+     "w": "A disk alarm.",
+     "u": "Run it on its own."
     },
     {
      "c": "diagnose system ntp status",
-     "d": "Is the clock actually synchronised?"
+     "d": "Is the clock actually synchronised?",
+     "w": "The clock may be wrong.",
+     "u": "Run it on its own."
     },
     {
      "c": "diagnose ha stats",
-     "d": "HA statistics."
+     "d": "HA statistics.",
+     "w": "You check HA statistics.",
+     "u": "Run it on each unit."
     },
     {
      "c": "diagnose ha check-data start",
-     "d": "Check that HA members hold matching data."
+     "d": "Check that HA members hold matching data.",
+     "w": "You check that HA members hold the same data.",
+     "u": "diagnose ha check-data start."
     },
     {
      "c": "diagnose ha force-resync",
-     "d": "Force an HA configuration re-sync."
+     "d": "Force an HA configuration re-sync.",
+     "w": "HA members are out of sync.",
+     "u": "Forces an HA config resync. Check afterwards with diagnose ha stats."
     },
     {
      "c": "diagnose log device",
-     "d": "Log storage used per device."
+     "d": "Log storage used per device.",
+     "w": "You check log storage used per device.",
+     "u": "Run it on its own."
     },
     {
      "c": "diagnose debug disable",
-     "d": "Stop debug output. Run it when you finish debugging."
+     "d": "Stop debug output. Run it when you finish debugging.",
+     "w": "You finish debugging.",
+     "u": "Run it, then diagnose debug reset."
     },
     {
      "c": "diagnose debug application fgfmd 255",
-     "d": "On the FortiGate: watch the FGFM conversation (then diagnose debug enable)."
+     "d": "On the FortiGate: watch the FGFM conversation (then diagnose debug enable).",
+     "w": "On the FortiGate: the tunnel to FortiManager fails.",
+     "u": "Run it on the FortiGate, then diagnose debug enable. Finish with diagnose debug disable."
     },
     {
      "c": "diagnose debug cli 8",
      "d": "On the FortiGate: see the commands FortiManager sends while you add it.",
+     "w": "On the FortiGate: you want to see what FortiManager sends.",
+     "u": "Run it on the FortiGate, then diagnose debug enable.",
      "p": "p.106"
     },
     {
      "c": "diagnose debug application update -1",
      "d": "On the FortiGate: watch an update (then diagnose debug enable, execute update-now).",
+     "w": "On the FortiGate: an update fails.",
+     "u": "Run it on the FortiGate, then diagnose debug enable and execute update-now.",
      "p": "p.305"
     }
    ]
