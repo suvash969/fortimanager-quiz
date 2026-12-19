@@ -323,21 +323,21 @@
      "c": "execute log dlp-files clear <device_name> <archive type>",
      "d": "Delete archived DLP files for a device.",
      "w": "You need space back, or a policy says archived content must go.",
-     "u": "Archive type: all, email, im, ftp, http or mms.",
+     "u": "Archive type: all, email, im, ftp, http or mms. Permanently deletes archived DLP files. Check your retention policy first.",
      "p": ""
     },
     {
      "c": "execute log ips-pkt clear <device_name>",
      "d": "Delete stored IPS packet captures for a device.",
      "w": "IPS packet archives are using disk space.",
-     "u": "execute log ips-pkt clear <device_name>.",
+     "u": "Permanently deletes stored IPS packet captures. Export first if you need them as evidence.",
      "p": ""
     },
     {
      "c": "execute log quarantine-files clear <device_name>",
      "d": "Delete quarantined files stored for a device.",
      "w": "You need to clear quarantine storage.",
-     "u": "execute log quarantine-files clear <device_name>.",
+     "u": "Permanently deletes quarantined files. Check you do not need them for an investigation.",
      "p": ""
     },
     {
@@ -393,28 +393,28 @@
      "c": "execute dmserver <clearrev|delrev|revlist|showconfig|showdev|showrev> ...",
      "d": "Device manager revision and database tools.",
      "w": "You need to inspect or tidy device revisions from the CLI.",
-     "u": "Start with execute dmserver revlist or showdev. delrev and clearrev delete data, so back up first.",
+     "u": "clearrev <devname>, delrev <device_name> <startrev> <endrev>, revlist <device_name>, showrev <device_name> <revision> (-1 = latest). showconfig reads live from the device, so it fails if the device is unreachable. delrev and clearrev delete data: back up first.",
      "p": ""
     },
     {
      "c": "execute fmprofile <list-profiles|copy-to-device|import-from-device|delete-profile> ...",
      "d": "List, copy or delete FortiGate profiles managed by FortiManager.",
      "w": "You move or remove a profile from the CLI.",
-     "u": "Start with execute fmprofile list-profiles. Export and import are also in this list.",
+     "u": "list-profiles <adom_name> shows profiles. delete-profile <adom> <profile-id> removes a profile for good. export-profile and import-profile also exist.",
      "p": ""
     },
     {
      "c": "execute fmscript <list|run|run-task|showlog|import|clean-sched|copy|delete> ...",
      "d": "Manage and run CLI scripts from the shell.",
      "w": "You run or check a script without the GUI.",
-     "u": "Run: execute fmscript run <adom> <script_id> <run_on> <id>. Check the result: execute fmscript showlog <device>.",
+     "u": "Run: execute fmscript run <adom> <script name> <run_on> <dev/grp/pkg id>. run_on is device, group, devicedb, adomdb or globaldb. run-task runs it in the background and returns a task ID. Scripts run on a database need full, unabbreviated CLI. Test on one device first. Check the result: execute fmscript showlog <device>.",
      "p": ""
     },
     {
      "c": "execute remove <endpoints-endusers|gui-data-cache|gui-logview-settings|reports <device-id>|resync>",
      "d": "Remove stored data such as the GUI cache, Log View settings or reports.",
      "w": "The GUI shows stale data or you need to clear stored reports.",
-     "u": "Pick one keyword. execute remove gui-data-cache clears the GUI cache.",
+     "u": "Pick one keyword. reports <device-id> removes all reports for that device. gui-logview-settings resets Log View settings for ALL users (it asks y/n). gui-data-cache clears the GUI cache.",
      "p": ""
     },
     {
@@ -477,35 +477,35 @@
      "c": "execute raid <add-disk|delete-disk> <disk index>",
      "d": "Add or remove a RAID disk on a hardware unit.",
      "w": "You replace a failed disk.",
-     "u": "execute raid add-disk <disk index>. Hardware models only. Check the disk index first.",
+     "u": "Hardware models only. execute raid add-disk <disk index>. delete-disk degrades the array, so use it only on the failed disk.",
      "p": ""
     },
     {
      "c": "execute software-raid <add-disk|delete-disk> [<disk ID>]",
      "d": "Add or remove a disk in a software RAID set.",
      "w": "You replace a failed disk on a software RAID model.",
-     "u": "Warning: the command prompts about data loss. Read it first.",
+     "u": "Only for hybrid-storage hardware models. SSDs are not hot-swappable: delete the faulty disk, replace it, reboot, then add the new disk. With no disk ID, add-disk lists disks not in the array and delete-disk lists disks safe to remove. Do not remove unlisted disks.",
      "p": ""
     },
     {
      "c": "execute erase-disk flash <erase-times>",
      "d": "Securely erase the flash disk, overwriting 1 to 35 times.",
      "w": "You retire or return a unit and must wipe it.",
-     "u": "Data is destroyed. Back up first. Default is 1 overwrite.",
+     "u": "Overwrites the whole flash drive. The FortiManager will no longer boot and needs a firmware reinstall. It asks for confirmation. Back up first. Erase times 1-35, default 1.",
      "p": ""
     },
     {
      "c": "execute bootimage <primary|secondary>",
      "d": "Choose the firmware image used at the next boot.",
      "w": "A firmware upgrade fails and you want to boot the other image.",
-     "u": "execute bootimage secondary, then reboot.",
+     "u": "Hardware models only. With no argument it shows the image last booted from. Reboot with execute reboot. If there is no secondary image, it says so.",
      "p": ""
     },
     {
      "c": "execute benchmark io-perf <custom|rand-read|rand-rw|rand-write|seq-read|seq-rw|seq-write|show-last-result> ...",
      "d": "Run a disk I/O benchmark and show the last result.",
      "w": "Slow logs or database work and you want to test disk speed.",
-     "u": "Add reboot to some tests. The test is heavy, so use a quiet time.",
+     "u": "Adding reboot to a preset test REBOOTS the appliance. The test is heavy, so use a quiet time. show-last-result takes the same operation names. Custom example: rw=randrw numjobs=8 bs=4 size=4 runtime=60.",
      "p": ""
     },
     {
@@ -533,21 +533,21 @@
      "c": "execute reset all-shutdown",
      "d": "Reset to factory settings and shut down.",
      "w": "You retire a unit and want it off after the reset.",
-     "u": "Destroys the config. Back up first.",
+     "u": "Destroys the config and disconnects all sessions. The unit stays off until powered on. Back up first.",
      "p": ""
     },
     {
      "c": "execute reset gui-db",
      "d": "Reset the GUI database. Custom display settings are lost.",
      "w": "The GUI misbehaves or shows corrupt settings.",
-     "u": "Run it, then log in again and re-set any display preferences.",
+     "u": "Disconnects all sessions and restarts the unit. Custom GUI display settings are lost.",
      "p": ""
     },
     {
      "c": "execute reset adom-settings <adom> <version> <mr> <ostype>",
-     "d": "Reset the settings of one ADOM.",
+     "d": "Reset the settings of one ADOM (documented for FortiAnalyzer only).",
      "w": "One ADOM's settings are broken and you want a clean start.",
-     "u": "Needs ADOM name, version, major release and OS type. Back up first.",
+     "u": "Needs ADOM name, version, major release and OS type. Like all execute reset commands, it disconnects all sessions and restarts the unit. Back up first.",
      "p": ""
     },
     {
@@ -561,14 +561,14 @@
      "c": "execute lvm extend",
      "d": "Extend the LVM logical volume.",
      "w": "You grew the VM disk and FortiManager needs to use the space.",
-     "u": "Run it after adding disk space. Check first with execute lvm info.",
+     "u": "VM models only. Attach a disk first, then run extend. LVM allows up to 15 log disks. Check with execute lvm info.",
      "p": ""
     },
     {
      "c": "execute lvm hwinfo",
      "d": "Show LVM hardware information.",
      "w": "You check disks behind the LVM volume.",
-     "u": "Run it on its own.",
+     "u": "VM models only. Run it on its own.",
      "p": ""
     },
     {
@@ -580,9 +580,9 @@
     },
     {
      "c": "execute fgfm verify-migrate-license",
-     "d": "Check whether a licence migration can work.",
+     "d": "Verify the licence migration.",
      "w": "You plan to replace the FortiManager.",
-     "u": "Run it with no arguments before migrate-license.",
+     "u": "Run it with no arguments.",
      "p": ""
     },
     {
@@ -624,7 +624,7 @@
      "c": "execute sql-report list-schedule <adom> [sched-only|autocache-only|detail]",
      "d": "Show scheduled reports for an ADOM.",
      "w": "You check what is scheduled or cached.",
-     "u": "Add an option to narrow the list.",
+     "u": "Add an option to narrow the list. A trailing detail is also allowed.",
      "p": ""
     }
    ]
@@ -722,14 +722,14 @@
     },
     {
      "c": "get fmupdate analyzer virusreport",
-     "d": "Show virus reports forwarded to FDS.",
+     "d": "Show the virus report setting under fmupdate analyzer.",
      "w": "You check update manager settings.",
      "u": "Run it as shown.",
      "p": ""
     },
     {
      "c": "get fmupdate av-ips advanced-log",
-     "d": "Show AV and IPS update settings.",
+     "d": "Show whether FDS update activity is logged: log-fortigate (AV/IPS updates sent to FortiGates) and log-server (update packages received by the built-in FDS).",
      "w": "You check update manager settings.",
      "u": "Run it as shown.",
      "p": ""
@@ -750,28 +750,28 @@
     },
     {
      "c": "get fmupdate fct-services",
-     "d": "Show FortiClient update service settings (status, port).",
+     "d": "Show FortiClient update service settings.",
      "w": "You check update manager settings.",
      "u": "Run it as shown.",
      "p": ""
     },
     {
      "c": "get fmupdate fds-setting",
-     "d": "Show FortiGuard Distribution Server settings (schedule, SSL, override).",
+     "d": "Show FortiGuard Distribution Server (FDS) settings.",
      "w": "You check update manager settings.",
      "u": "Run it as shown.",
      "p": ""
     },
     {
      "c": "get fmupdate fgd-setting",
-     "d": "Show FortiGuard run settings (cache timeouts, intervals, logging).",
+     "d": "Show FortiGuard run settings.",
      "w": "You check update manager settings.",
      "u": "Run it as shown.",
      "p": ""
     },
     {
      "c": "get fmupdate fwm-setting",
-     "d": "Show firmware management settings (retry, timeout, disk check).",
+     "d": "Show firmware management update settings.",
      "w": "You check update manager settings.",
      "u": "Run it as shown.",
      "p": ""
@@ -897,7 +897,7 @@
     },
     {
      "c": "get system dm",
-     "d": "Show device manager settings (FGFM timers, rollback).",
+     "d": "Show device manager settings.",
      "w": "You check this setting from the CLI without the GUI.",
      "u": "Run it as shown. Use show system dm to see only what you changed.",
      "p": ""
@@ -941,7 +941,7 @@
      "c": "get system ha-status",
      "d": "Show HA status.",
      "w": "You check this setting from the CLI without the GUI.",
-     "u": "Run it as shown. Use show system ha-status to see only what you changed.",
+     "u": "Run it as shown. It shows live HA status (cluster ID, role, health). Use get system ha for the HA settings.",
      "p": ""
     },
     {
@@ -960,14 +960,14 @@
     },
     {
      "c": "get system locallog",
-     "d": "Show local logging.",
+     "d": "Show local log settings. It has sub-tables, for example get system locallog disk setting.",
      "w": "You check this setting from the CLI without the GUI.",
      "u": "Run it as shown. Use show system locallog to see only what you changed.",
      "p": ""
     },
     {
      "c": "get system log",
-     "d": "Show log settings.",
+     "d": "Show log settings. It has sub-tables.",
      "w": "You check this setting from the CLI without the GUI.",
      "u": "Run it as shown. Use show system log to see only what you changed.",
      "p": ""
@@ -1002,7 +1002,7 @@
     },
     {
      "c": "get system report",
-     "d": "Show report settings.",
+     "d": "Show report settings. It has sub-tables.",
      "w": "You check this setting from the CLI without the GUI.",
      "u": "Run it as shown. Use show system report to see only what you changed.",
      "p": ""
@@ -1037,7 +1037,7 @@
     },
     {
      "c": "get system snmp",
-     "d": "Show SNMP settings.",
+     "d": "Show SNMP settings. It has sub-tables (community, sysinfo, user).",
      "w": "You check this setting from the CLI without the GUI.",
      "u": "Run it as shown. Use show system snmp to see only what you changed.",
      "p": ""
@@ -1783,7 +1783,7 @@
      "c": "diagnose fwmanager service-restart",
      "d": "Restart the firmware manager service.",
      "w": "Firmware manager is stuck.",
-     "u": "Run it as shown.",
+     "u": "Running firmware upgrades or schedules may be interrupted. Check there are none first.",
      "p": ""
     },
     {
@@ -1797,14 +1797,14 @@
      "c": "diagnose ha data-check-report <read|delete>",
      "d": "Read or delete the HA data check report.",
      "w": "You read the result of check-data.",
-     "u": "Run it as shown.",
+     "u": "read shows the report. delete removes it, so read first.",
      "p": ""
     },
     {
      "c": "diagnose ha force-vrrp-election",
      "d": "Force a new VRRP election.",
      "w": "You test failover in VRRP mode.",
-     "u": "Expect a role change.",
+     "u": "Expect a role change and a short outage. Use it only in a maintenance window.",
      "p": ""
     },
     {
@@ -1865,9 +1865,9 @@
     },
     {
      "c": "diagnose cdb check adom-rebuild [adom]",
-     "d": "Check ADOM rebuild state.",
+     "d": "Rebuild the ADOM database.",
      "w": "An ADOM looks broken after an upgrade.",
-     "u": "Add an ADOM name to limit it.",
+     "u": "Add an ADOM name. This rebuilds the ADOM, so use it when TAC asks or after a backup.",
      "p": ""
     },
     {
@@ -1881,7 +1881,7 @@
      "c": "diagnose cdb manual-fix adom <adom> <repair action>",
      "d": "Run a manual repair on an ADOM database.",
      "w": "TAC tells you to fix a known ADOM fault.",
-     "u": "Actions: cli-templates-path, fw-policy-match-vip, generate-adom-ca.",
+     "u": "Actions: cli-templates-path, fw-policy-match-vip, generate-adom-ca. Changes the ADOM database. Back up first.",
      "p": ""
     },
     {
@@ -1900,7 +1900,7 @@
     },
     {
      "c": "diagnose cdb upgrade pending-list",
-     "d": "List database upgrade steps still pending.",
+     "d": "List database upgrades scheduled for the next reboot.",
      "w": "An upgrade did not finish.",
      "u": "Run it as shown.",
      "p": ""
@@ -1923,7 +1923,7 @@
      "c": "diagnose dlp-archives statistics <show|flush>",
      "d": "Show or clear DLP archive statistics.",
      "w": "You read archive counters.",
-     "u": "Run it as shown.",
+     "u": "show reads the counters. flush clears them for good.",
      "p": ""
     },
     {
@@ -1958,21 +1958,21 @@
      "c": "diagnose fmnetwork netstat list [-r]",
      "d": "Show network connections and listening ports.",
      "w": "You check whether a service listens.",
-     "u": "Add -r to resolve names.",
+     "u": "Add -r to show only resolved addresses.",
      "p": ""
     },
     {
      "c": "diagnose fmnetwork netstat tcp [-r]",
      "d": "Show TCP connections.",
      "w": "You check for TCP 541 (FGFM) sessions.",
-     "u": "Add -r to resolve names.",
+     "u": "Add -r to show only resolved addresses.",
      "p": ""
     },
     {
      "c": "diagnose fmnetwork netstat udp [-r]",
      "d": "Show UDP sockets.",
      "w": "You check UDP services.",
-     "u": "Add -r to resolve names.",
+     "u": "Add -r to show only resolved addresses.",
      "p": ""
     },
     {
@@ -1990,24 +1990,24 @@
      "p": ""
     },
     {
-     "c": "diagnose fmupdate view-service-info",
+     "c": "diagnose fmupdate view-service-info <fds|fgd>",
      "d": "Show update service information.",
      "w": "You check what update services are active.",
-     "u": "Run it as shown.",
+     "u": "Pick fds or fgd.",
      "p": ""
     },
     {
-     "c": "diagnose fmupdate show-bandwidth <fct|fds|fgd>",
+     "c": "diagnose fmupdate show-bandwidth <fct|fgt|fml|faz> <1h|6h|12h|24h|7d|30d>",
      "d": "Show update bandwidth use.",
      "w": "Updates use too much bandwidth.",
-     "u": "Pick one service.",
+     "u": "Pick the client type and a time window.",
      "p": ""
     },
     {
-     "c": "diagnose fmupdate test <fct|fds|fgd> ...",
-     "d": "Run an update service test.",
+     "c": "diagnose fmupdate test <fgd-url-rating|fgd-test-client|ping-server|fds-contract> <string>",
+     "d": "Run an update test (FortiGuard URL rating, test client, ping server or contract check).",
      "w": "You test the update path to FortiGuard.",
-     "u": "Pick the service.",
+     "u": "Pick one test, then add its arguments.",
      "p": ""
     },
     {
@@ -2035,7 +2035,7 @@
      "c": "diagnose debug application sqlreportd <integer> <filter>",
      "d": "Debug the SQL report daemon.",
      "w": "Reports fail or run empty.",
-     "u": "Level 0-8.",
+     "u": "Give a debug level. Default is 0.",
      "p": ""
     },
     {
@@ -2077,7 +2077,7 @@
      "c": "diagnose debug coredump upload <daemon> <service> <ip> <username> <password> <directory>",
      "d": "Upload a daemon's core dumps to a server.",
      "w": "TAC needs the core file.",
-     "u": "Service is ftp or sftp.",
+     "u": "The password shows in the CLI history. Ask TAC which service value to use.",
      "p": ""
     },
     {
@@ -2091,7 +2091,7 @@
      "c": "diagnose debug crashlog clear",
      "d": "Delete backtrace and core files.",
      "w": "You clear old crash data.",
-     "u": "Run it as shown.",
+     "u": "Deletes backtrace and core files for good. Upload them to TAC first (diagnose debug coredump upload).",
      "p": ""
     },
     {
@@ -2238,7 +2238,7 @@
      "c": "diagnose dvm remove autoupdate-log <device id>",
      "d": "Remove auto-update logs for a device.",
      "w": "Old logs fill the database.",
-     "u": "Run it as shown.",
+     "u": "Deletes the auto-update log files for that device ID. They cannot be recovered, so confirm the ID first.",
      "p": ""
     },
     {
@@ -2273,7 +2273,7 @@
      "c": "diagnose dvm workflow workflow-db-reset <adom> [skip-restart]",
      "d": "Reset the workflow database for an ADOM.",
      "w": "Workflow is stuck.",
-     "u": "Destroys workflow sessions. Use with care.",
+     "u": "Destroys workflow sessions and restarts FortiManager unless skip-restart is set. Use with care.",
      "p": ""
     },
     {
@@ -2334,9 +2334,9 @@
     },
     {
      "c": "diagnose report clean <ldap-cache|report-queue>",
-     "d": "Clear the LDAP cache or report queue.",
+     "d": "Clear the LDAP cache or the SQL report queue.",
      "w": "The report queue is blocked.",
-     "u": "Run it as shown.",
+     "u": "Clearing report-queue drops queued reports.",
      "p": ""
     },
     {
@@ -2425,23 +2425,23 @@
     },
     {
      "c": "diagnose sql upload <ftp|sftp> <host> <directory> <user_name> <password>",
-     "d": "Upload SQL debug data to a server.",
+     "d": "Upload sqlplugind messages and pgsvr logs to an FTP or SFTP server.",
      "w": "TAC asks for SQL logs.",
-     "u": "Run it as shown.",
+     "u": "The password is typed on the command line. Use a throwaway account.",
      "p": ""
     },
     {
      "c": "diagnose svctools export local",
-     "d": "Export config locally for a service tool.",
-     "w": "You export before a change.",
-     "u": "Run it as shown.",
+     "d": "Export the FortiAnalyzer-feature config (per ADOM) to local storage.",
+     "w": "TAC asks for a service-tools export. Only applies when FortiAnalyzer features are enabled.",
+     "u": "Run it per ADOM. It is not a general config backup.",
      "p": ""
     },
     {
      "c": "diagnose svctools run local filename",
      "d": "Run a local JSON file.",
      "w": "TAC gives you a fix file.",
-     "u": "Use only a file you trust.",
+     "u": "Use only a file you trust. Check the exact argument with ? on the box.",
      "p": ""
     },
     {
@@ -2497,21 +2497,21 @@
      "c": "diagnose system disk info",
      "d": "Show disk SMART information.",
      "w": "You suspect a failing disk.",
-     "u": "Run it as shown.",
+     "u": "Hardware models only. On a FortiManager VM only diagnose system disk usage works.",
      "p": ""
     },
     {
      "c": "diagnose system disk errors",
      "d": "Show disk SMART error logs.",
      "w": "Disk errors appear in logs.",
-     "u": "Run it as shown.",
+     "u": "Hardware models only. On a FortiManager VM only diagnose system disk usage works.",
      "p": ""
     },
     {
      "c": "diagnose system disk attributes",
      "d": "Show vendor SMART attributes.",
      "w": "Deeper disk check.",
-     "u": "Run it as shown.",
+     "u": "Hardware models only. On a FortiManager VM only diagnose system disk usage works.",
      "p": ""
     },
     {
@@ -2615,15 +2615,15 @@
     {
      "c": "diagnose system process kill <signal> <pid>",
      "d": "Kill a process with a signal.",
-     "w": "A process hangs.",
-     "u": "Find the pid with process list.",
+     "w": "A process hangs and you know its process ID.",
+     "u": "Example: diagnose system process kill -9 1234. Killing the wrong process can stop FortiManager services.",
      "p": ""
     },
     {
      "c": "diagnose system process killall <signal> <module>",
      "d": "Kill all processes of a module.",
      "w": "A module hangs.",
-     "u": "Use with care.",
+     "u": "Module is one of: Scriptmgr, deploymgr, fgfm, httpd, securityconsole. Kills every process of that module and can drop admin or device sessions. Use with care.",
      "p": ""
     },
     {
@@ -2707,7 +2707,7 @@
      "c": "diagnose test sftp auth <sftp server> <username> <password> <directory>",
      "d": "Test SFTP login for scheduled backup.",
      "w": "The backup to SFTP fails.",
-     "u": "Directory defaults to /.",
+     "u": "Directory defaults to /. The password is typed on the command line.",
      "p": ""
     },
     {
@@ -2728,14 +2728,14 @@
      "c": "diagnose upload clear log <all|original|backup|mirror 1|mirror 2|mirror 3>",
      "d": "Clear queued log uploads.",
      "w": "The upload queue is blocked.",
-     "u": "Run it as shown.",
+     "u": "Queued log uploads are discarded and not retried. Pick the queue you need.",
      "p": ""
     },
     {
      "c": "diagnose upload clear report",
      "d": "Clear queued report uploads.",
      "w": "Report uploads are blocked.",
-     "u": "Run it as shown.",
+     "u": "Discards all queued report uploads.",
      "p": ""
     }
    ]
